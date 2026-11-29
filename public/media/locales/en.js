@@ -1807,7 +1807,7 @@ const frToEn = {
     "Un site responsive qui réunit les trois activités, avec horaires, services et prise de contact directe.": "A responsive site that brings the three activities together, with opening hours, services and direct contact.",
     "Le résultat": "The result",
     "Une seule adresse pour le garage, alignée avec la fiche Google, et des informations à jour partout.": "One address for the garage, aligned with its Google listing, and up-to-date information everywhere.",
-    "Boutique d’aquariophilie & création d’aquariums à Lausanne": "Aquarium shop & custom aquariums in Lausanne",
+    "Boutique d’aquariophilie & aquariums à Lausanne": "Aquarium shop & custom aquariums in Lausanne",
     "Présenter l’entretien et la création d’aquariums sur mesure, tout en gérant le catalogue d’espèces en autonomie.": "Showcase custom aquarium creation and maintenance while managing the species catalog independently.",
     "Un site sur mesure avec catalogue d’espèces, fiches détaillées et espace gérant sécurisé pour tout mettre à jour sans coder.": "A custom website with a species catalog, detailed profiles and a secure manager portal to update everything without coding.",
     "Une vitrine en ligne complète hébergée sur VPS dédié, administrable en autonomie par la boutique.": "A complete online storefront hosted on a dedicated VPS, managed independently by the shop.",
