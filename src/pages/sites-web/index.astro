@@ -99,6 +99,25 @@ import ContactCta from '../../components/ContactCta.astro';
                     </div>
                 </a>
 
+                <a class="wm-bento-cell" href="https://bionimaux.ch" target="_blank" rel="noopener" style="display: flex; flex-direction: column;">
+                    <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+                        <span style="display: inline-flex; color: var(--accent);"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z"/><path d="M18 12v.5"/><path d="M16 17.93a9.77 9.77 0 0 1 0-11.86"/><path d="M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33"/></svg></span>
+                        <div>
+                            <h2 style="color: var(--text-heading); font-size: 1.2rem; margin: 0 0 4px 0;" data-i18n="Bionimaux">Bionimaux</h2>
+                            <p style="color: var(--accent); font-size: 0.85rem; font-weight: 600; margin: 0;" data-i18n="Site client &amp; espace gérant">Site client &amp; espace gérant</p>
+                            <p style="color: var(--text-muted); font-size: 0.8rem; margin: 0;" data-i18n="Novembre 2026">Novembre 2026</p>
+                        </div>
+                    </div>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; margin-bottom: 20px; flex-grow: 1;" data-i18n="Site de la boutique d'aquariophilie à Lausanne : création et entretien d'aquariums, catalogue d'espèces avec fiches détaillées et espace gérant sur mesure pour administrer le contenu en autonomie.">
+                        Site de la boutique d'aquariophilie à Lausanne : création et entretien d'aquariums, catalogue d'espèces avec fiches détaillées et espace gérant sur mesure pour administrer le contenu en autonomie.
+                    </p>
+                    <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                        <span style="background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); padding: 4px 10px; border-radius: 4px; font-size: 0.75rem; color: var(--text-main);">Next.js</span>
+                        <span style="background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); padding: 4px 10px; border-radius: 4px; font-size: 0.75rem; color: var(--text-main);">PostgreSQL</span>
+                        <span style="background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); padding: 4px 10px; border-radius: 4px; font-size: 0.75rem; color: var(--text-main);" data-i18n="Espace gérant">Espace gérant</span>
+                    </div>
+                </a>
+
                 <div class="wm-bento-cell" style="display: flex; align-items: center; justify-content: center; min-height: 200px; border: 1px dashed rgba(255,255,255,0.2); background: transparent;">
                     <div style="text-align: center;">
                         <div style="font-size: 2rem; color: var(--accent); margin-bottom: 10px;">+</div>
@@ -118,7 +137,7 @@ import ContactCta from '../../components/ContactCta.astro';
         "name": "Sites Web",
         "description": "Collection de sites web développés par Thomas Mayoraz",
         "url": "https://mayoraz-net.ch/sites-web/",
-        "numberOfItems": 3,
+        "numberOfItems": 4,
         "itemListElement": [
             {
                 "@type": "ListItem",
@@ -141,6 +160,15 @@ import ContactCta from '../../components/ContactCta.astro';
             {
                 "@type": "ListItem",
                 "position": 3,
+                "item": {
+                    "@type": "WebSite",
+                    "name": "Bionimaux",
+                    "url": "https://bionimaux.ch"
+                }
+            },
+            {
+                "@type": "ListItem",
+                "position": 4,
                 "item": {
                     "@type": "WebSite",
                     "name": "Portfolio Thomas Mayoraz",
