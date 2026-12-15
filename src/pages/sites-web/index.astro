@@ -118,13 +118,31 @@ import ContactCta from '../../components/ContactCta.astro';
                     </div>
                 </a>
 
-                <div class="wm-bento-cell" style="display: flex; align-items: center; justify-content: center; min-height: 200px; border: 1px dashed rgba(255,255,255,0.2); background: transparent;">
-                    <div style="text-align: center;">
-                        <div style="font-size: 2rem; color: var(--accent); margin-bottom: 10px;">+</div>
-                        <p style="color: var(--text-muted); font-size: 0.9rem;" data-i18n="Prochain projet en cours...">Prochain projet en cours...</p>
+                <a class="wm-bento-cell" href="/contact/" style="display: flex; flex-direction: column; justify-content: center; background: rgba(79,143,255,0.08); border-color: rgba(79,143,255,0.35);">
+                    <h2 style="color: var(--text-heading); font-size: 1.2rem; margin: 0 0 8px 0;">Vous voulez un site comme celui-ci ?</h2>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; margin-bottom: 14px;">Un site pour votre commerce, votre cabinet ou votre activité, pensé pour le téléphone et simple à faire vivre. Dites-moi ce dont vous avez besoin, je vous réponds rapidement avec une maquette gratuite.</p>
+                    <span style="color: var(--accent); font-weight: 600; font-size: 0.95rem;">Contactez-moi →</span>
+                </a>
+            </div>
+            <section class="wm-card" style="padding: 30px; margin: 40px 0 10px; text-align: left;">
+                <h2 style="color: var(--text-heading); font-size: 1.3rem; margin-bottom: 8px;">Pas besoin d'un site complet ?</h2>
+                <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; margin-bottom: 18px;">Des interventions courtes, à prix clair, pour les entreprises qui ont déjà une présence en ligne.</p>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 14px;">
+                    <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); padding: 16px; border-radius: 8px;">
+                        <h3 style="color: var(--text-heading); font-size: 1rem; margin: 0 0 6px 0;">Fiche Google à jour</h3>
+                        <p style="color: var(--text-muted); font-size: 0.85rem; line-height: 1.5; margin: 0;">Horaires, photos, description et liens corrects pour qu'on vous trouve et qu'on vous appelle.</p>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); padding: 16px; border-radius: 8px;">
+                        <h3 style="color: var(--text-heading); font-size: 1rem; margin: 0 0 6px 0;">Bilan de votre site</h3>
+                        <p style="color: var(--text-muted); font-size: 0.85rem; line-height: 1.5; margin: 0;">Lenteur, affichage mobile, sécurité : un rapport court et concret avec les corrections à faire.</p>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); padding: 16px; border-radius: 8px;">
+                        <h3 style="color: var(--text-heading); font-size: 1rem; margin: 0 0 6px 0;">Entretien de votre site</h3>
+                        <p style="color: var(--text-muted); font-size: 0.85rem; line-height: 1.5; margin: 0;">Mises à jour, sauvegardes et petites modifications, sans avoir à y penser.</p>
                     </div>
                 </div>
-            </div>
+                <p style="margin-top: 18px;"><a class="btn-outline" href="/contact/" style="display: inline-flex;">Demander un devis gratuit</a></p>
+            </section>
             <ContactCta />
         </main>
     </div>
