@@ -1,14 +1,14 @@
 {
-  "name": "Thomas Mayoraz — Sites web & dépannage informatique",
+  "name": "Thomas Mayoraz — sites web, homelab et PC",
   "short_name": "Mayoraz",
-  "description": "Sites web, dépannage informatique et PC sur mesure à Lausanne.",
+  "description": "Portfolio de Thomas Mayoraz : sites web, homelab et PC montés à Lausanne.",
   "lang": "fr",
   "dir": "ltr",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#14120F",
-  "theme_color": "#14120F",
+  "background_color": "#F4F3EF",
+  "theme_color": "#0E0E0E",
   "icons": [
     {
       "src": "/icon-192.png",
