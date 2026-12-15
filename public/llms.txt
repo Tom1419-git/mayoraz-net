@@ -1,11 +1,11 @@
 # Thomas Mayoraz
 
-> Apprenti informaticien (voie infrastructure, maturité pro) à l'ETML Lausanne, Suisse. Conceveur et exploitant d'un homelab de niveau production (Proxmox, 11 conteneurs LXC) supervisé par Vektor, un assistant d'exploitation IA qu'il a développé. Portfolio : https://mayoraz-net.ch
+> Apprenti informaticien (voie infrastructure, maturité pro) à l'ETML Lausanne, Suisse. Conceveur et exploitant d'un homelab exploité comme une petite infra de production (Proxmox, une vingtaine de conteneurs LXC) supervisé par Vektor, un assistant d'exploitation IA qu'il a développé. Portfolio : https://mayoraz-net.ch
 
 ## Pages principales
 
-- [Accueil](https://mayoraz-net.ch/): services informatiques à Lausanne — développement web, montage PC, dépannage.
-- [Homelab](https://mayoraz-net.ch/homelab/): infrastructure de production — Proxmox, assistant IA Vektor, SSO Authelia, failover Cloudflare (16 vhosts), indexeur DHT bitmagnet (~200 000 torrents), observabilité Prometheus/Grafana/Loki, backups chiffrés 3-2-1 (RTO ~12 min, restaurations drillées).
+- [Accueil](https://mayoraz-net.ch/): portfolio — sites web, homelab et PC montés à Lausanne.
+- [Homelab](https://mayoraz-net.ch/homelab/): infra de production à la maison — Proxmox (~20 LXC + 1 VM), VPS d'entrée relié par NetBird, SSO Authentik, bascules de secours automatiques (SSO, audio), sauvegardes chiffrées testées, supervision Prometheus/Grafana/Loki, assistant IA Vektor.
 - [À propos](https://mayoraz-net.ch/a-propos/): parcours, compétences systèmes/sécurité/haute disponibilité et développement.
 - [Sites web](https://mayoraz-net.ch/sites-web/): réalisations web (vitrines et applications).
 - [Projets C#](https://mayoraz-net.ch/projets-csharp/): applications desktop et outils en C#.
@@ -18,7 +18,7 @@
 
 ## Projets open source
 
-- [Vektor](https://github.com/Tom1419-git/vektor): assistant d'exploitation IA pour homelab (bot Telegram), actions système en langage naturel avec double confirmation obligatoire (whitelist SSH forced-command), mémoire vectorielle PostgreSQL + pgvector, gestionnaire d'updates Docker, 157 tests automatisés en CI.
+- [Vektor](https://github.com/Tom1419-git/vektor): assistant d'exploitation IA pour homelab (bot Telegram), actions système en langage naturel avec double confirmation obligatoire (whitelist SSH forced-command), mémoire vectorielle PostgreSQL + pgvector, gestionnaire d'updates Docker, LLM local (Qwen 2.5 14B via Ollama), tests en CI et déploiement continu.
 
 ## Contact
 

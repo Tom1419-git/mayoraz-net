@@ -25,12 +25,12 @@
       "Raspberry Pi OS"
     ],
     "networking": [
-      "DNS (Pi-hole, unbound, DoH)",
+      "DNS (AdGuard Home, DoH)",
       "DHCP",
       "NetBird VPN",
       "Cloudflare Tunnel",
       "Caddy",
-      "SSO Authelia"
+      "SSO Authentik"
     ],
     "automation_and_containers": [
       "Docker",
@@ -78,7 +78,7 @@
         "GitHub Actions",
         "pytest"
       ],
-      "description": "Assistant d'exploitation IA pour mon homelab : actions système en langage naturel avec double confirmation obligatoire (whitelist SSH forced-command), gestionnaire d'updates Docker, mémoire vectorielle, 157 tests en CI et déploiement automatique par watcher"
+      "description": "Assistant d'exploitation IA pour mon homelab : actions système en langage naturel avec double confirmation obligatoire (whitelist SSH forced-command), gestionnaire d'updates Docker, mémoire vectorielle, LLM local (Qwen 2.5 14B via Ollama), tests en CI et déploiement automatique par watcher"
     },
     {
       "name": "Homelab",
@@ -86,25 +86,16 @@
       "tech": [
         "Proxmox",
         "Docker",
-        "SSO Authelia",
-        "Cloudflare Tunnel",
+        "NetBird",
+        "Caddy",
+        "SSO Authentik",
+        "CrowdSec",
         "Prometheus",
         "Grafana",
-        "Loki"
+        "Loki",
+        "restic"
       ],
-      "description": "Infrastructure de production 24/7 : 11 LXC dédiés, SSO 2FA, backups chiffrés 3-2-1 (RTO ~12 min drillé), auto-réparation (auto-healing, watchdog DNS), tunnel Cloudflare failover 16 vhosts, VPS edge chez Mystral.ch"
-    },
-    {
-      "name": "bitmagnet (indexeur DHT)",
-      "url": "https://mayoraz-net.ch/homelab/",
-      "tech": [
-        "Docker",
-        "PostgreSQL",
-        "GraphQL",
-        "Python",
-        "systemd"
-      ],
-      "description": "Indexeur self-hosted ~200 000 torrents via crawler DHT, exposé en Torznab pour la stack média, avec taggage automatique quotidien (langue, films/séries) et supervision par heartbeat"
+      "description": "Petite infra de production exploitée seul : Proxmox (~20 LXC + 1 VM), VPS d'entrée relié par NetBird, SSO Authentik avec copie de secours restaurée en moins d'une minute, conteneurs de secours automatiques, sauvegardes quotidiennes chiffrées avec tests de restauration, supervision Prometheus/Grafana/Loki/Uptime Kuma."
     },
     {
       "name": "Site Portfolio",

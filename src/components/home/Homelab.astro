@@ -12,8 +12,8 @@ const names: Record<string, string> = {
     <div>
       <p class="sw-eyebrow">02 — Homelab</p>
       <h2 class="sw-title" data-i18n="Mon infra, à la maison">Mon infra, à la maison</h2>
-      <p class="sw-lead" data-i18n="Un serveur Proxmox, des dizaines de conteneurs, une authentification unique et des alertes sur Telegram. C'est là que j'apprends, que je casse et que je répare.">
-        Un serveur Proxmox, des dizaines de conteneurs, une authentification unique et des alertes sur Telegram. C'est là que j'apprends, que je casse et que je répare.
+      <p class="sw-lead" data-i18n="Un serveur Proxmox, une vingtaine de conteneurs, une connexion unique et des alertes sur Telegram. C'est là que j'apprends, que je casse et que je répare.">
+        Un serveur Proxmox, une vingtaine de conteneurs, une connexion unique et des alertes sur Telegram. C'est là que j'apprends, que je casse et que je répare.
       </p>
       <ul class="lab-stack" aria-label="Outils du homelab">
         {stack.map((s) => (
@@ -30,7 +30,7 @@ const names: Record<string, string> = {
       <div class="lab-term-bar"><i></i><i></i><i></i><span>thomas@lab: ~</span></div>
 <pre><span class="p">➜</span> <span class="k">ssh</span> lab
 <span class="p">➜</span> <span class="k">docker</span> ps --format '&#123;&#123;.Names&#125;&#125;'
-authelia
+authentik
 grafana
 jellyfin
 n8n
