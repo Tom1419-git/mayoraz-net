@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<!-- Image d'aperçu de partage (Open Graph, 1200 × 630) dans la DA Suisse.
+     Rendue en capture par generate.mjs ; les polices viennent de node_modules. -->
+<style>
+  @font-face { font-family: 'Inter'; src: url('../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; }
+  @font-face { font-family: 'Mono'; src: url('../../node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2') format('woff2'); font-weight: 100 800; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    position: relative;
+    font-family: 'Inter', sans-serif;
+    color: #0E0E0E;
+    background:
+      repeating-linear-gradient(90deg, transparent 0 59px, rgba(14,14,14,.06) 59px 60px),
+      repeating-linear-gradient(0deg, transparent 0 59px, rgba(14,14,14,.06) 59px 60px),
+      #F4F3EF;
+    padding: 64px 72px 56px;
+    display: flex;
+    flex-direction: column;
+    -webkit-font-smoothing: antialiased;
+  }
+  .disc { position: absolute; width: 380px; height: 380px; right: -110px; top: -150px; border-radius: 50%; background: #E8461A; }
+  .top { position: relative; display: flex; justify-content: space-between; align-items: center; }
+  .eyebrow { font-family: 'Mono', monospace; font-size: 24px; color: #B5340B; }
+  .badge { display: flex; align-items: center; gap: 12px; font-size: 22px; font-weight: 500; color: #0E0E0E; background: #F4F3EF; padding: 10px 18px; border: 1.5px solid #0E0E0E; border-radius: 6px; }
+  .badge i { width: 12px; height: 12px; border-radius: 50%; background: #20B25B; }
+  h1 { margin-top: auto; font-size: 112px; line-height: .92; font-weight: 650; letter-spacing: -0.05em; }
+  h1 em { font-style: normal; color: #E8461A; }
+  h1 span { display: block; color: #8F8B82; font-size: 64px; letter-spacing: -0.04em; margin-top: 14px; line-height: 1; }
+  .facts { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 44px; border-top: 2px solid #0E0E0E; }
+  .facts div { padding-top: 16px; }
+  .facts dt { font-family: 'Mono', monospace; font-size: 17px; color: #57554F; }
+  .facts dd { font-size: 24px; font-weight: 550; margin-top: 4px; }
+</style>
+</head>
+<body>
+  <div class="disc"></div>
+  <div class="top">
+    <p class="eyebrow">// mayoraz-net.ch</p>
+  </div>
+  <h1>Thomas Mayoraz<em>.</em><span>Je construis des sites et des serveurs.</span></h1>
+  <dl class="facts">
+    <div><dt>Basé à</dt><dd>Lausanne, VD</dd></div>
+    <div><dt>Web</dt><dd>Sites sur mesure</dd></div>
+    <div><dt>Infra</dt><dd>Homelab Proxmox</dd></div>
+    <div><dt>Hardware</dt><dd>PC montés main</dd></div>
+  </dl>
+</body>
+</html>
