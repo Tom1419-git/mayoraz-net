@@ -1,0 +1,102 @@
+---
+// Couverture de la carte « mayoraz-net.ch » : une mini fenêtre de navigateur qui
+// reprend le hero du site. Dessinée en HTML/CSS, elle suit le thème clair/sombre.
+---
+<div class="site-cover" aria-hidden="true">
+  <div class="sc-window">
+    <div class="sc-bar">
+      <i></i><i></i><i></i>
+      <span class="sc-url">mayoraz-net.ch</span>
+    </div>
+    <div class="sc-page">
+      <div class="sc-nav"><b>Thomas Mayoraz<em>.</em></b><span></span><span></span><span></span><span class="sc-btn"></span></div>
+      <p class="sc-eyebrow">// Lausanne — informaticien</p>
+      <p class="sc-title">Thomas Mayoraz.<br><span>Je construis des sites<br>et des serveurs.</span></p>
+      <div class="sc-facts"><span></span><span></span><span></span><span></span></div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .site-cover {
+    position: relative;
+    color: var(--head);
+    text-decoration: none;
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: end center;
+    padding: 26px 26px 0;
+    overflow: hidden;
+    background:
+      repeating-linear-gradient(90deg, transparent 0 31px, var(--line) 31px 32px),
+      repeating-linear-gradient(0deg, transparent 0 31px, var(--line) 31px 32px),
+      var(--bg-alt);
+  }
+  .site-cover::after {
+    content: '';
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    right: -60px;
+    top: -70px;
+    border-radius: 50%;
+    background: var(--accent-fill);
+    opacity: .9;
+  }
+  .sc-window {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 420px);
+    background: var(--bg);
+    border: 1px solid var(--line-strong);
+    border-bottom: none;
+    border-radius: 8px 8px 0 0;
+    box-shadow: var(--shadow);
+    transition: transform .4s cubic-bezier(.2,.8,.2,1);
+  }
+  :global(.pcard:hover) .sc-window { transform: translateY(-6px); }
+  .sc-bar {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  .sc-bar i { width: 7px; height: 7px; border-radius: 50%; background: var(--line-strong); }
+  .sc-url {
+    margin: 0 auto;
+    padding: 2px 12px;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    color: var(--muted);
+    background: var(--tint);
+    border-radius: 4px;
+  }
+  .sc-page { padding: 10px 16px 18px; }
+  .sc-nav { display: flex; align-items: center; gap: 8px; margin-bottom: 18px; }
+  .sc-nav b { font-size: 8.5px; color: var(--head); margin-right: auto; letter-spacing: -.02em; }
+  .sc-nav em { font-style: normal; color: var(--accent-fill); }
+  .sc-nav span { width: 18px; height: 3px; border-radius: 2px; background: var(--line-strong); }
+  .sc-nav .sc-btn { width: 26px; height: 9px; border-radius: 2px; background: var(--head); }
+  .sc-eyebrow { font-family: var(--font-mono); font-size: 7.5px; color: var(--accent-ink); margin: 0 0 6px; }
+  .sc-title {
+    margin: 0;
+    font-size: 22px;
+    line-height: .98;
+    font-weight: 600;
+    letter-spacing: -.04em;
+    color: var(--head);
+  }
+  .sc-title span { color: var(--dim); text-decoration: none; }
+  .site-cover p { text-decoration: none; }
+  .sc-facts {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 16px;
+    padding-top: 8px;
+    border-top: 1px solid var(--head);
+  }
+  .sc-facts span { height: 4px; border-radius: 2px; background: var(--line-strong); }
+</style>

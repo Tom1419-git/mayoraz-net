@@ -1,0 +1,25 @@
+---
+import ProjectCard from '../ProjectCard.astro';
+import { webProjects } from '../../data/projects';
+---
+<section class="sw-section" id="projets">
+  <div class="sw-head">
+    <div>
+      <p class="sw-eyebrow">01 — <span data-i18n="Projets">Projets</span></p>
+      <h2 class="sw-title" data-i18n="Ce que j'ai construit">Ce que j'ai construit</h2>
+    </div>
+    <a href="/sites-web/" class="sw-more"><span data-i18n="Tous les sites web">Tous les sites web</span> →</a>
+  </div>
+
+  <div class="project-grid">
+    {webProjects.map((p, i) => <ProjectCard project={p} eager={i === 0} />)}
+  </div>
+
+  <nav class="home-other" aria-label="Autres projets">
+    <span data-i18n="Aussi :">Aussi :</span>
+    <a href="/projets-csharp/" data-i18n="Projets C#">Projets C#</a>
+    <a href="/autres-projets/" data-i18n="Autres projets">Autres projets</a>
+    <a href="/tutoriels/" data-i18n="Tutoriels">Tutoriels</a>
+    <a href="/jeu/" data-i18n="Quiz IT">Quiz IT</a>
+  </nav>
+</section>

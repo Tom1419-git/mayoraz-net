@@ -1,0 +1,42 @@
+---
+// Aperçu du homelab. Le terminal est décoratif : l'état réel des services
+// est sur status.mayoraz-net.ch (lien juste à côté).
+const stack = ['proxmox', 'docker', 'ubuntu', 'cloudflare', 'n8n', 'jellyfin', 'caddy', 'git'];
+const names: Record<string, string> = {
+  proxmox: 'Proxmox', docker: 'Docker', ubuntu: 'Ubuntu', cloudflare: 'Cloudflare',
+  n8n: 'n8n', jellyfin: 'Jellyfin', caddy: 'Caddy', git: 'Git',
+};
+---
+<section class="sw-section sw-band" id="homelab">
+  <div class="home-lab">
+    <div>
+      <p class="sw-eyebrow">02 — Homelab</p>
+      <h2 class="sw-title" data-i18n="Mon infra, à la maison">Mon infra, à la maison</h2>
+      <p class="sw-lead" data-i18n="Un serveur Proxmox, des dizaines de conteneurs, une authentification unique et des alertes sur Telegram. C'est là que j'apprends, que je casse et que je répare.">
+        Un serveur Proxmox, des dizaines de conteneurs, une authentification unique et des alertes sur Telegram. C'est là que j'apprends, que je casse et que je répare.
+      </p>
+      <ul class="lab-stack" aria-label="Outils du homelab">
+        {stack.map((s) => (
+          <li title={names[s]}><img src={`/media/img/stack/${s}.svg`} alt={names[s]} width="24" height="24" loading="lazy" decoding="async" /></li>
+        ))}
+      </ul>
+      <div class="lab-links">
+        <a class="sw-link" href="/homelab/"><span data-i18n="Voir le homelab">Voir le homelab</span> →</a>
+        <a class="sw-more" href="https://status.mayoraz-net.ch" target="_blank" rel="noopener"><span data-i18n="Statut en direct">Statut en direct</span> ↗</a>
+      </div>
+    </div>
+
+    <div class="lab-term" aria-hidden="true">
+      <div class="lab-term-bar"><i></i><i></i><i></i><span>thomas@lab: ~</span></div>
+<pre><span class="p">➜</span> <span class="k">ssh</span> lab
+<span class="p">➜</span> <span class="k">docker</span> ps --format '&#123;&#123;.Names&#125;&#125;'
+authelia
+grafana
+jellyfin
+n8n
+uptime-kuma
+proxmox-backup
+<span class="p">➜</span> <span class="cursor"></span></pre>
+    </div>
+  </div>
+</section>

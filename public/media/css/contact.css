@@ -93,7 +93,7 @@
 .contact-form input[type="tel"],
 .contact-form select,
 .contact-form textarea {
-    background: rgba(255, 255, 255, 0.04);
+    background: var(--tint);
     border: 1px solid var(--glass-border);
     border-radius: 8px;
     padding: 11px 16px;
@@ -114,8 +114,8 @@
 .contact-form textarea:focus {
     outline: none;
     border-color: var(--accent);
-    background: rgba(217, 165, 102, 0.05);
-    box-shadow: 0 0 0 3px rgba(217, 165, 102, 0.10);
+    background: rgba(var(--accent-rgb), 0.05);
+    box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.10);
 }
 
 .contact-form textarea {
@@ -161,7 +161,7 @@
     padding: 7px 14px;
     border-radius: 20px;
     border: 1px solid var(--glass-border);
-    background: rgba(255, 255, 255, 0.04);
+    background: var(--tint);
     color: var(--text-muted);
     font-size: 0.85rem;
     font-family: 'Inter', sans-serif;
@@ -172,11 +172,11 @@
 .chip:hover {
     border-color: var(--accent);
     color: var(--accent);
-    background: rgba(217, 165, 102, 0.07);
+    background: rgba(var(--accent-rgb), 0.07);
 }
 .chip.active {
     border-color: var(--accent);
-    background: rgba(217, 165, 102, 0.12);
+    background: rgba(var(--accent-rgb), 0.12);
     color: var(--accent);
     font-weight: 600;
 }
@@ -209,7 +209,7 @@
     padding: 8px 16px;
     border-radius: 20px;
     border: 1px solid var(--glass-border);
-    background: rgba(255, 255, 255, 0.04);
+    background: var(--tint);
     color: var(--text-muted);
     font-size: 0.88rem;
     cursor: pointer;
@@ -222,7 +222,7 @@
 }
 .radio-pill input[type="radio"]:checked + span {
     border-color: var(--accent);
-    background: rgba(217, 165, 102, 0.12);
+    background: rgba(var(--accent-rgb), 0.12);
     color: var(--accent);
     font-weight: 600;
 }
@@ -236,7 +236,7 @@
     padding: 22px;
     border: 2px dashed var(--glass-border);
     border-radius: 10px;
-    background: rgba(255, 255, 255, 0.02);
+    background: var(--tint);
     cursor: pointer;
     transition: all 0.2s ease;
     text-align: center;
@@ -245,7 +245,7 @@
 .file-upload-label:hover,
 .file-upload-label.dragover {
     border-color: var(--accent);
-    background: rgba(217, 165, 102, 0.05);
+    background: rgba(var(--accent-rgb), 0.05);
     color: var(--accent);
 }
 .file-input { display: none; }
@@ -313,7 +313,7 @@
     width: 32px;
     height: 32px;
     border-radius: 8px;
-    background: rgba(217, 165, 102, 0.08);
+    background: rgba(var(--accent-rgb), 0.08);
     color: var(--accent);
     flex-shrink: 0;
     margin-top: 2px;
@@ -343,7 +343,7 @@ a.contact-info-value:hover { color: var(--accent); }
     padding: 5px 12px;
     border: 1px solid var(--glass-border);
     border-radius: 999px;
-    background: rgba(217, 165, 102, 0.07);
+    background: rgba(var(--accent-rgb), 0.07);
     color: var(--accent);
     font-family: inherit;
     font-size: 0.85rem;
@@ -359,7 +359,7 @@ a.contact-info-value:hover { color: var(--accent); }
 }
 .btn-call:hover {
     border-color: var(--accent);
-    background: rgba(217, 165, 102, 0.12);
+    background: rgba(var(--accent-rgb), 0.12);
 }
 .btn-call svg { flex-shrink: 0; }
 
@@ -451,7 +451,7 @@ a.contact-info-value:hover { color: var(--accent); }
     justify-content: space-between;
     gap: 10px;
     width: 100%;
-    background: rgba(255, 255, 255, 0.03);
+    background: var(--tint);
     border: 1px dashed var(--glass-border);
     border-radius: 8px;
     padding: 11px 14px;

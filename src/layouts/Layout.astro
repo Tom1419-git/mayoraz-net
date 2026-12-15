@@ -1,6 +1,7 @@
 ---
 import { ClientRouter } from 'astro:transitions';
 import '@fontsource-variable/inter';
+import '@fontsource-variable/jetbrains-mono';
 
 export interface Props {
 	title: string;
@@ -34,7 +35,22 @@ const buildHash = Date.now().toString(36);
     <link rel="icon" type="image/x-icon" href="/favicon.ico?v=20261108" sizes="any" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261108" />
     <link rel="manifest" href="/manifest.webmanifest?v=20261108" />
-    <meta name="theme-color" content="#14120F" />
+    <meta name="theme-color" content="#F4F3EF" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0E1013" media="(prefers-color-scheme: dark)" />
+    <!-- Thème : suit l'appareil par défaut ; un choix manuel (bouton de la nav) est
+         gardé dans localStorage et réappliqué avant le premier rendu et après
+         chaque navigation (ClientRouter remplace les attributs de <html>). -->
+    <script is:inline>
+      (() => {
+        const apply = (doc) => {
+          const t = localStorage.getItem('theme');
+          if (t === 'light' || t === 'dark') doc.documentElement.dataset.theme = t;
+          else delete doc.documentElement.dataset.theme;
+        };
+        apply(document);
+        document.addEventListener('astro:before-swap', (e) => apply(e.newDocument));
+      })();
+    </script>
     
     <!-- Preload Fonts -->
 
@@ -101,31 +117,32 @@ const buildHash = Date.now().toString(36);
     <nav class="main-nav">
         <div class="nav-overlay" id="nav-overlay"></div>
         <div class="nav-container">
-            <a class='logo' href="/">Thomas Mayoraz</a>
+            <a class="logo" href="/">Thomas Mayoraz<span class="logo-dot">.</span></a>
             <ul class="nav-links" id="nav-links">
-                <li><a href="/" data-i18n="Accueil">Accueil</a></li>
-                <li><a href='/a-propos/' data-i18n="À propos">À propos</a></li>
-                <li><a href='/offre-pme/' data-i18n="Offre PME">Offre PME</a></li>
                 <li class="nav-dropdown">
                     <button class="nav-dropbtn" type="button" aria-haspopup="true" aria-expanded="false" data-i18n="Projets">Projets</button>
                     <ul class="nav-dropdown-menu">
                         <li><a href="/sites-web/" data-i18n="Sites Web">Sites Web</a></li>
+                        <li><a href="/builds-pc/" data-i18n="Builds PC">Builds PC</a></li>
                         <li><a href="/projets-csharp/" data-i18n="Projets C#">Projets C#</a></li>
                         <li><a href="/autres-projets/" data-i18n="Autres Projets">Autres Projets</a></li>
-                        <li><a href="/builds-pc/" data-i18n="Builds PC">Builds PC</a></li>
-                        <li><a href="/homelab/" data-i18n="Homelab">Homelab</a></li>
                     </ul>
                 </li>
+                <li><a href="/homelab/" data-i18n="Homelab">Homelab</a></li>
                 <li><a href="/tutoriels/" data-i18n="Tutoriels">Tutoriels</a></li>
-                <li><a href='/contact/' data-i18n="Contact">Contact</a></li>
+                <li><a href='/a-propos/' data-i18n="À propos">À propos</a></li>
                 <li class="nav-lang-item"><select id="lang-select" class="lang-select" aria-label="Changer de langue" data-i18n-aria="Changer de langue">
                     <option value="FR">FR</option>
                     <option value="EN">EN</option>
                 </select></li>
-                <li class="nav-search-item"><button id="search-toggle" class="theme-toggle" aria-label="Recherche globale (Cmd+K)" data-i18n-aria="Recherche globale (Cmd+K)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-top: 3px;"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></button></li>
+                <li class="nav-search-item"><button id="search-toggle" class="theme-toggle" aria-label="Recherche globale (Cmd+K)" data-i18n-aria="Recherche globale (Cmd+K)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></button></li>
+                <li class="nav-theme-item"><button id="theme-switch" class="theme-toggle" type="button" aria-label="Basculer le thème clair ou sombre" data-i18n-aria="Basculer le thème clair ou sombre">
+                    <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                </button></li>
             </ul>
-            <div style="display:flex; align-items:center; gap:10px;">
-                <a href="/contact/" class="nav-cta" data-i18n="Me Contacter">Me Contacter</a>
+            <div class="nav-actions">
+                <a href="/contact/" class="nav-cta" data-i18n="Contact">Contact</a>
                 <button class="burger" id="burger" type="button"
                         aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-links">
                     <span></span><span></span><span></span>
@@ -139,19 +156,25 @@ const buildHash = Date.now().toString(36);
         <slot />
         </main>
 
-        <footer>
-            <p>&copy; {new Date().getFullYear()} Thomas Mayoraz | <a href="https://status.mayoraz-net.ch" target="_blank" rel="noopener noreferrer" class="status-badge"><span id="status-indicator"></span><span id="status-text" data-i18n="Vérification...">Vérification...</span></a> <a href="/build.json" target="_blank" rel="noopener noreferrer" class="status-badge deploy-badge" id="deploy-badge" style="display: none;"><span id="deploy-indicator" aria-hidden="true"></span><span id="deploy-text" data-i18n="Déploiement réussi">Déploiement réussi</span></a></p>
-            <nav>
-              <a href="/" data-i18n="Accueil">Accueil</a>
-              <a href="/a-propos/" data-i18n="À propos">À propos</a>
-              <a href="/tutoriels/" data-i18n="Tutoriels">Tutoriels</a>
-              <a href="/contact/" data-i18n="Contact">Contact</a>
-              <a href="/confidentialite/" data-i18n="Confidentialité">Confidentialité</a>
-              <a href="/cgu/" data-i18n="CGU">CGU</a>
-              <!--email_off-->
-              <a href="mailto:contact@mayoraz-net.ch">contact@mayoraz-net.ch</a>
-              <!--/email_off-->
-            </nav>
+        <footer class="site-footer">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a class="logo" href="/">Thomas Mayoraz<span class="logo-dot">.</span></a>
+                    <p data-i18n="Informaticien · Lausanne">Informaticien · Lausanne</p>
+                </div>
+                <nav class="footer-nav" aria-label="Pied de page">
+                    <a href="/sites-web/" data-i18n="Sites Web">Sites Web</a>
+                    <a href="/homelab/" data-i18n="Homelab">Homelab</a>
+                    <a href="/tutoriels/" data-i18n="Tutoriels">Tutoriels</a>
+                    <a href="/a-propos/" data-i18n="À propos">À propos</a>
+                    <a href="/contact/" data-i18n="Contact">Contact</a>
+                    <a href="https://github.com/Tom1419-git" target="_blank" rel="noopener">GitHub</a>
+                </nav>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; {new Date().getFullYear()} Thomas Mayoraz · <a href="/confidentialite/" data-i18n="Confidentialité">Confidentialité</a> · <a href="/cgu/" data-i18n="CGU">CGU</a></p>
+                <p class="footer-badges"><a href="https://status.mayoraz-net.ch" target="_blank" rel="noopener noreferrer" class="status-badge"><span id="status-indicator"></span><span id="status-text" data-i18n="Vérification...">Vérification...</span></a> <a href="/build.json" target="_blank" rel="noopener noreferrer" class="status-badge deploy-badge" id="deploy-badge" style="display: none;"><span id="deploy-indicator" aria-hidden="true"></span><span id="deploy-text" data-i18n="Déploiement réussi">Déploiement réussi</span></a></p>
+            </div>
         </footer>
 
     </div>

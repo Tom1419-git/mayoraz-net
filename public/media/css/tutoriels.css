@@ -90,7 +90,7 @@
 .panel pre code {
     background: none;
     padding: 0;
-    color: #64ffda;
+    color: var(--term-text);
 }
 
 /* Difficulty/category tags */

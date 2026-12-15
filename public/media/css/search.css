@@ -67,7 +67,7 @@
 }
 
 .search-kbd {
-    background: rgba(255, 255, 255, 0.1);
+    background: var(--tint-strong);
     color: var(--text-muted);
     font-size: 0.7rem;
     padding: 4px 8px;
@@ -98,7 +98,7 @@
 }
 
 .search-result-item.active {
-    background: rgba(217, 165, 102, 0.12);
+    background: rgba(var(--accent-rgb), 0.12);
 }
 
 .search-result-item.active .res-title {
@@ -125,7 +125,7 @@
 }
 
 .search-results mark {
-    background: rgba(217, 165, 102, 0.26);
+    background: rgba(var(--accent-rgb), 0.26);
     color: var(--text-heading);
     border-radius: 3px;
     padding: 0 1px;

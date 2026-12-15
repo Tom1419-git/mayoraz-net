@@ -15,8 +15,7 @@ export default defineConfig({
     // Page de confirmation : noindex + hors sitemap (contenu mince, pas un objectif SEO)
     // + /contact/merci/ et /jeu-trex/ : noindex déclarés, elles ne doivent PAS être
     //   dans le sitemap (sinon GSC signale « Submitted URL marked 'noindex' »).
-    filter: (page) => !page.includes('/offre-pme/merci/')
-                     && !page.includes('/contact/merci/')
+    filter: (page) => !page.includes('/contact/merci/')
                      && !page.includes('/jeu-trex/'),
     serialize: (item) => {
       const lastmod = lastmodFor(item.url);

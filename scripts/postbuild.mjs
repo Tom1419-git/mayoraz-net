@@ -35,12 +35,15 @@ console.log(`[postbuild] CSS minifié : ${cssFiles.length} fichier(s), ${(savedB
 // 2. Police
 // Le latin est le seul sous-ensemble chargé par les visiteurs ; précharger un
 // sous-ensemble cyrillique serait une requête inutile.
+// Le nom du fichier est cherché dans dist/_astro : selon la taille du CSS, Astro
+// l'insère dans la page ou le sort dans une feuille externe.
 const FONT = /\/_astro\/inter-latin-wght-normal\.[A-Za-z0-9_-]+\.woff2/;
+const fontFile = fs.readdirSync(path.join(DIST, '_astro')).find((n) => /^inter-latin-wght-normal\.[A-Za-z0-9_-]+\.woff2$/.test(n));
 let pages = 0;
 for (const file of walk(DIST, (n) => n.endsWith('.html'))) {
     let html = fs.readFileSync(file, 'utf8');
     if (html.includes('rel="preload" as="font"')) continue;
-    const match = html.match(FONT);
+    const match = html.match(FONT) || (fontFile && html.includes('/_astro/') ? [`/_astro/${fontFile}`] : null);
     if (!match) continue;
     const tag = `<link rel="preload" as="font" type="font/woff2" href="${match[0]}" crossorigin>`;
     // Le charset doit rester la première balise : on précharge juste après.
