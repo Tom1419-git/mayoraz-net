@@ -1,0 +1,32 @@
+---
+import { Image } from 'astro:assets';
+import setupImg from '../../assets/img/builds-pc/pc-setup1.webp';
+
+const specs = [
+  ['Processeur', 'AMD Ryzen 7 7700X'],
+  ['Carte graphique', 'AMD Radeon RX 6750 XT'],
+  ['Mémoire', '32 Go DDR5 6000 MT/s'],
+  ['Refroidissement', 'Lian-Li Galahad II 360'],
+  ['Boîtier', 'Hyte Y60'],
+];
+---
+<section class="sw-section" id="setup">
+  <div class="home-setup">
+    <a class="setup-photo" href="/builds-pc/" tabindex="-1" aria-hidden="true">
+      <Image src={setupImg} alt="" width={640} loading="lazy" />
+    </a>
+    <div>
+      <p class="sw-eyebrow">03 — <span data-i18n="Builds PC">Builds PC</span></p>
+      <h2 class="sw-title" data-i18n="Monté à la main">Monté à la main</h2>
+      <p class="sw-lead" data-i18n="Ma machine de tous les jours : développement, virtualisation et un peu de jeu. Choisie pièce par pièce, montée et testée moi-même.">
+        Ma machine de tous les jours : développement, virtualisation et un peu de jeu. Choisie pièce par pièce, montée et testée moi-même.
+      </p>
+      <dl class="setup-specs">
+        {specs.map(([k, v]) => (
+          <div><dt data-i18n={k}>{k}</dt><dd>{v}</dd></div>
+        ))}
+      </dl>
+      <a class="sw-link" href="/builds-pc/"><span data-i18n="Voir la galerie">Voir la galerie</span> →</a>
+    </div>
+  </div>
+</section>

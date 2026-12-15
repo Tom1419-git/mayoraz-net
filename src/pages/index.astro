@@ -1,32 +1,21 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import ContactCta from '../components/ContactCta.astro';
 import Hero from '../components/home/Hero.astro';
-import TrustBar from '../components/home/TrustBar.astro';
-import Services from '../components/home/Services.astro';
-import CaseStudies from '../components/home/CaseStudies.astro';
-import Method from '../components/home/Method.astro';
-import Stack from '../components/home/Stack.astro';
-
-const buildHash = Date.now().toString(36);
+import Projects from '../components/home/Projects.astro';
+import Homelab from '../components/home/Homelab.astro';
+import Setup from '../components/home/Setup.astro';
+import About from '../components/home/About.astro';
+import Contact from '../components/home/Contact.astro';
 ---
 <Layout
-  title="Sites web & dépannage informatique à Lausanne | Thomas Mayoraz"
-  description="Sites web rapides, dépannage informatique et PC sur mesure pour les PME et particuliers de Lausanne. Un interlocuteur unique, réponse sous 24 h, devis gratuit."
+  title="Thomas Mayoraz — sites web, homelab et PC sur mesure à Lausanne"
+  description="Portfolio de Thomas Mayoraz, apprenti informaticien à Lausanne : sites web pour des commerces de la région, homelab auto-hébergé et PC montés à la main."
   cssFile="/media/css/index.css"
 >
   <Hero />
-  <TrustBar />
-  <Services />
-  <CaseStudies />
-  <Method />
-  <ContactCta
-    title="Un projet en tête ?"
-    text="Site web, dépannage ou PC sur mesure : décrivez-moi votre besoin, je vous réponds sous 24 h avec une proposition claire."
-  />
-  <Stack />
-
-  <Fragment slot="scripts">
-    <script is:inline src={`/media/js/typewriter.js?v=${buildHash}`} defer></script>
-  </Fragment>
+  <Projects />
+  <Homelab />
+  <Setup />
+  <About />
+  <Contact />
 </Layout>

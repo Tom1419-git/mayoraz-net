@@ -1,10 +1,34 @@
 // media/js/theme.js
 
+// Thème effectif : choix manuel (data-theme) sinon réglage de l'appareil.
+function currentTheme() {
+    const forced = document.documentElement.dataset.theme;
+    if (forced === 'light' || forced === 'dark') return forced;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
 document.addEventListener('astro:page-load', () => {
-    // 1. Grafana : l'embed reste sur le thème sombre, comme le reste du site.
+    // 0. Bouton clair/sombre. Si le choix revient au réglage de l'appareil,
+    //    on oublie la préférence : le site suit à nouveau le système.
+    const themeSwitch = document.getElementById('theme-switch');
+    if (themeSwitch) {
+        themeSwitch.addEventListener('click', () => {
+            const next = currentTheme() === 'dark' ? 'light' : 'dark';
+            const system = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            if (next === system) {
+                localStorage.removeItem('theme');
+                delete document.documentElement.dataset.theme;
+            } else {
+                localStorage.setItem('theme', next);
+                document.documentElement.dataset.theme = next;
+            }
+        });
+    }
+
+    // 1. Grafana : l'embed suit le thème du site.
     document.querySelectorAll('iframe').forEach(iframe => {
         if (iframe.src.includes('grafana') && iframe.src.includes('theme=')) {
-            iframe.src = iframe.src.replace(/theme=[^&]+/, 'theme=dark');
+            iframe.src = iframe.src.replace(/theme=[^&]+/, 'theme=' + currentTheme());
         }
     });
 

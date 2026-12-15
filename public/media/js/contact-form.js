@@ -34,30 +34,6 @@ document.addEventListener('astro:page-load', () => {
             });
         }
 
-        // ── Intention conservée depuis une offre (?offre=vitrine…) ────────
-        // Les boutons de /offre-pme/ arrivent avec ?offre=… : on présélectionne
-        // le service et on garde l'offre d'origine dans la demande reçue.
-        const offre = new URLSearchParams(location.search).get('offre');
-        const serviceSelect = document.getElementById('service');
-        if (offre && serviceSelect) {
-            const correspondance = {
-                'maquette': 'maquette-gratuite',
-                'vitrine': 'site-web-entreprise',
-                'vitrine-plus': 'site-web-entreprise',
-                'boutique': 'site-web-entreprise'
-            };
-            const valeur = correspondance[offre];
-            if (valeur) {
-                serviceSelect.value = valeur;
-                serviceSelect.dispatchEvent(new Event('change', { bubbles: true }));
-            }
-            const champOffre = document.createElement('input');
-            champOffre.type = 'hidden';
-            champOffre.name = 'offre';
-            champOffre.value = offre;
-            serviceSelect.form.appendChild(champOffre);
-        }
-
         // ── Compteur de caractères ────────────────────────────────────────
         const textarea  = document.getElementById('message');
         const charCount = document.getElementById('char-count');
