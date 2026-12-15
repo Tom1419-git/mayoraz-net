@@ -64,6 +64,8 @@ document.addEventListener('astro:page-load', () => {
                 const key = el.getAttribute('data-i18n');
                 if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
                     el.placeholder = key;
+                } else if (el.tagName === 'IMG') {
+                    el.alt = key;
                 } else {
                     el.textContent = key;
                 }
@@ -103,6 +105,8 @@ document.addEventListener('astro:page-load', () => {
             if (val) {
                 if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
                     el.placeholder = val;
+                } else if (el.tagName === 'IMG') {
+                    el.alt = val;
                 } else {
                     el.textContent = val;
                 }
