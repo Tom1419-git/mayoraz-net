@@ -3696,6 +3696,12 @@ pre code { color: var(--term-text) !important; background: none !important; }
 .cl-a { color: var(--accent-fill); text-align: right; transition: transform .2s; }
 .contact-list a:hover .cl-v { color: var(--accent-ink); padding-left: 6px; }
 .contact-list a:hover .cl-a { transform: translate(3px, -3px); }
+/* Liste de projets (WorkList.astro) */
+.work-status { align-self: flex-start; margin-top: 6px; font-family: var(--font-mono); font-size: .7rem; color: var(--ok); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); padding: 3px 8px; }
+.work-act { margin-top: 18px; }
+.work-act.sw-btn { padding: 10px 16px; font-size: .88rem; }
+a.work-act.sw-link { display: inline-block; }
+.work-next { margin: 22px 0 0; font-family: var(--font-mono); font-size: .8rem; color: var(--muted); }
 @media (max-width: 900px) {
     .about-photo, .about-mark { width: 180px; }
     .am-letters { font-size: 4.4rem; }

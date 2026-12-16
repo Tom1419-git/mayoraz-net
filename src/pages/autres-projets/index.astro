@@ -1,158 +1,72 @@
 ---
-import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
-import ContactCta from '../../components/ContactCta.astro';
+import WorkList from '../../components/WorkList.astro';
+
+const description = "Mes projets techniques : plateforme de gestion pour un cabinet dentaire, virtualisation Windows 11 et Ubuntu, script PowerShell de collecte, MQTT sur VM et guides.";
+
+const projects = [
+  {
+    title: 'Cabinet Dentaire Tivoli', kind: 'Plateforme de gestion', date: 'Février 2026',
+    text: "Développement d'une solution logicielle complète pour un cabinet dentaire. Réalisation d'une plateforme de gestion des patients et création d'un modèle de facturation automatisé sur mesure pour optimiser l'administration du cabinet.",
+    tags: [{ label: 'PHP' }, { label: 'SQL' }, { label: 'Base de données', i18n: true }, { label: 'NAS Synology' }],
+  },
+  {
+    title: 'Virtualisation Win11 & Ubuntu', kind: 'Projet de Virtualisation', date: 'Janvier 2025',
+    text: "Rapport complet sur la création et configuration de deux machines virtuelles (Windows 11 et Ubuntu) avec VirtualBox. Guide détaillé d'installation, configuration réseau, partage de fichiers et optimisation des performances.",
+    tags: [{ label: 'VirtualBox' }, { label: 'Windows 11' }, { label: 'Ubuntu' }],
+    link: { href: '/contact/', label: 'Documentation sur demande' },
+  },
+  {
+    title: 'Script PowerShell de Collecte', kind: 'Automatisation', date: 'Juin 2025',
+    text: "Script PowerShell avancé permettant la collecte de données système sur plusieurs machines via le remoting. Fonctionnalités incluant la génération de rapports, l'export en CSV et la détection d'anomalies. Documentation complète incluse.",
+    tags: [{ label: 'PowerShell' }, { label: 'Remoting' }],
+    link: { href: '/contact/', label: 'Script sur demande' },
+  },
+  {
+    title: 'Projet MQTT sur VM', kind: 'IoT & Messagerie', date: 'Avril 2025',
+    text: "Implémentation d'un système de messagerie MQTT entre plusieurs machines virtuelles. Rapport détaillant l'installation de Mosquitto MQTT, la configuration des brokers/clients, la sécurité et des cas d'utilisation pratiques avec exemples de code.",
+    tags: [{ label: 'MQTT' }, { label: 'Mosquitto' }],
+    link: { href: '/contact/', label: 'Rapport sur demande' },
+  },
+  {
+    title: 'Guide VirtualBox', kind: 'Présentation', date: 'Décembre 2024',
+    text: "Présentation PowerPoint complète guidant pas à pas l'installation et la configuration de VirtualBox. Contenu visuel avec captures d'écran, astuces d'optimisation et bonnes pratiques. Parfait pour former des débutants à la virtualisation.",
+    tags: [{ label: 'VirtualBox' }, { label: 'PowerPoint' }],
+    link: { href: '/contact/', label: 'Présentation sur demande' },
+  },
+  {
+    title: 'Guide Office 365', kind: 'Documentation', date: 'Janvier 2025',
+    text: "Documentation complète sur Word, Excel, Outlook et PowerPoint incluant des guides détaillés, astuces et bonnes pratiques. Le fichier ZIP contient des exemples pratiques, des modèles réutilisables et des démonstrations étape par étape.",
+    tags: [{ label: 'Office 365' }],
+    link: { href: '/contact/', label: 'Guide Office 365 sur demande' },
+  },
+];
 ---
 
-<Layout title="Autres Projets - Thomas Mayoraz | Services Informatiques Lausanne" data-i18n="Autres Projets - Thomas Mayoraz | Services Informatiques Lausanne" description="Découvrez mes projets techniques incluant des rapports de virtualisation, scripts PowerShell, implémentations MQTT et guides détaillés.">
-    <div class="wm-container" style="padding-top: 60px;">
-        <header style="margin-bottom: 40px; text-align: center;">
-            <div class="profile-section">
-                <p class="wm-section-eyebrow" data-i18n="Projets techniques">Projets techniques</p>
-                <h1 class="wm-section-title" data-i18n-html="Autres <span class='accent'>Projets</span>">Autres <span class="accent">Projets</span></h1>
-                <p style="color: var(--text-muted); margin: 10px auto 20px; max-width: 600px;" data-i18n="Virtualisation, Scripts & Guides Techniques">Virtualisation, Scripts &amp; Guides Techniques</p>
-                <a class="btn-outline" href="/" style="display: inline-flex;" data-i18n="← Retour au Portfolio">← Retour au Portfolio</a>
-            </div>
-        </header>
+<Layout title="Autres projets — Thomas Mayoraz" description={description}>
 
-        <main style="max-width: 1000px; margin: 0 auto 60px;">
-            <section class="wm-card" style="padding: 30px; margin-bottom: 40px; text-align: center;">
-                <p style="color: var(--text-heading); line-height: 1.7; font-size: 1.1rem; margin-bottom: 0;" data-i18n="Découvrez mes projets techniques incluant de la virtualisation, des scripts PowerShell, des implémentations MQTT et des guides détaillés. Chaque projet est présenté ici en résumé ; la documentation complète est disponible sur simple demande.">Découvrez mes projets techniques incluant de la virtualisation, des scripts PowerShell, des implémentations MQTT et des guides détaillés. Chaque projet est présenté ici en résumé ; la documentation complète est disponible sur simple demande.</p>
-            </section>
+  <section class="sw-section page-intro">
+    <p class="sw-eyebrow">// <span data-i18n="Projets techniques">Projets techniques</span></p>
+    <h1 class="sw-title page-title" data-i18n-html="Autres projets,<br><span class='hero-dim'>scripts et guides.</span>">Autres projets,<br><span class="hero-dim">scripts et guides.</span></h1>
+    <p class="sw-lead" data-i18n="Découvrez mes projets techniques incluant de la virtualisation, des scripts PowerShell, des implémentations MQTT et des guides détaillés. Chaque projet est présenté ici en résumé ; la documentation complète est disponible sur simple demande.">Découvrez mes projets techniques incluant de la virtualisation, des scripts PowerShell, des implémentations MQTT et des guides détaillés. Chaque projet est présenté ici en résumé ; la documentation complète est disponible sur simple demande.</p>
+  </section>
 
-            <div class="wm-bento-grid" style="grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));">
-                
-                <div class="wm-bento-cell" style="display: flex; flex-direction: column;">
-                    <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
-                        <span style="display: inline-flex; color: var(--accent);"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a7 7 0 0 0-7 7c0 2 .6 3.6 1.5 5 .6 1 1.5 3 1.8 5h.4c1 0 1.9-.7 2.1-1.7l.2-1.1c.3-1.4 1.6-2.2 3-2.2s2.7.8 3 2.2l.2 1.1c.2 1 1.1 1.7 2.1 1.7h.4c.3-2 1.2-4 1.8-5 .9-1.4 1.5-3 1.5-5a7 7 0 0 0-7-7z"/><path d="M8 12h.01M16 12h.01"/></svg></span>
-                        <div>
-                            <h3 style="color: var(--text-heading); font-size: 1.2rem; margin: 0 0 4px 0;" data-i18n="Cabinet Dentaire Tivoli">Cabinet Dentaire Tivoli</h3>
-                            <p style="color: var(--accent); font-size: 0.85rem; font-weight: 600; margin: 0;" data-i18n="Plateforme de gestion">Plateforme de gestion</p>
-                            <p style="color: var(--text-muted); font-size: 0.8rem; margin: 0;" data-i18n="Février 2026">Février 2026</p>
-                        </div>
-                    </div>
-                    <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; margin-bottom: 20px; flex-grow: 1;" data-i18n="Développement d'une solution logicielle complète pour un cabinet dentaire. Réalisation d'une plateforme de gestion des patients et création d'un modèle de facturation automatisé sur mesure pour optimiser l'administration du cabinet.">
-                        Développement d'une solution logicielle complète pour un cabinet dentaire. Réalisation d'une plateforme de gestion des patients et création d'un modèle de facturation automatisé sur mesure pour optimiser l'administration du cabinet.
-                    </p>
-                    <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px;">
-                        <span style="background: var(--tint); border: 1px solid var(--glass-border); padding: 4px 10px; border-radius: 4px; font-size: 0.75rem; color: var(--text-main);">PHP</span>
-                        <span style="background: var(--tint); border: 1px solid var(--glass-border); padding: 4px 10px; border-radius: 4px; font-size: 0.75rem; color: var(--text-main);">SQL</span>
-                        <span style="background: var(--tint); border: 1px solid var(--glass-border); padding: 4px 10px; border-radius: 4px; font-size: 0.75rem; color: var(--text-main);" data-i18n="Base de données">Base de données</span>
-                        <span style="background: var(--tint); border: 1px solid var(--glass-border); padding: 4px 10px; border-radius: 4px; font-size: 0.75rem; color: var(--text-main);">NAS Synology</span>
-                    </div>
-                </div>
-
-                <div class="wm-bento-cell" style="display: flex; flex-direction: column;">
-                    <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
-                        <span style="display: inline-flex; color: var(--accent);"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="8" rx="2"/><rect x="2" y="13" width="20" height="8" rx="2"/><line x1="6" y1="7" x2="6.01" y2="7"/><line x1="6" y1="17" x2="6.01" y2="17"/></svg></span>
-                        <div>
-                            <h3 style="color: var(--text-heading); font-size: 1.2rem; margin: 0 0 4px 0;" data-i18n="Virtualisation Win11 & Ubuntu">Virtualisation Win11 & Ubuntu</h3>
-                            <p style="color: var(--accent); font-size: 0.85rem; font-weight: 600; margin: 0;" data-i18n="Projet de Virtualisation">Projet de Virtualisation</p>
-                            <p style="color: var(--text-muted); font-size: 0.8rem; margin: 0;" data-i18n="Janvier 2025">Janvier 2025</p>
-                        </div>
-                    </div>
-                    <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; margin-bottom: 20px; flex-grow: 1;" data-i18n="Rapport complet sur la création et configuration de deux machines virtuelles (Windows 11 et Ubuntu) avec VirtualBox. Guide détaillé d'installation, configuration réseau, partage de fichiers et optimisation des performances.">
-                        Rapport complet sur la création et configuration de deux machines virtuelles (Windows 11 et Ubuntu) avec VirtualBox. Guide détaillé d'installation, configuration réseau, partage de fichiers et optimisation des performances.
-                    </p>
-                    <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px;">
-                        <span style="background: var(--tint); border: 1px solid var(--glass-border); padding: 4px 10px; border-radius: 4px; font-size: 0.75rem; color: var(--text-main);">VirtualBox</span>
-                        <span style="background: var(--tint); border: 1px solid var(--glass-border); padding: 4px 10px; border-radius: 4px; font-size: 0.75rem; color: var(--text-main);">Windows 11</span>
-                        <span style="background: var(--tint); border: 1px solid var(--glass-border); padding: 4px 10px; border-radius: 4px; font-size: 0.75rem; color: var(--text-main);">Ubuntu</span>
-                    </div>
-                    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-                        <a href="/contact/" style="display: inline-block; padding: 6px 12px; background: rgba(var(--accent-rgb), 0.10); border: 1px solid rgba(var(--accent-rgb), 0.30); border-radius: 6px; color: var(--accent); font-size: 0.85rem; font-weight: 500; text-decoration: none;" data-i18n="Documentation sur demande">Documentation sur demande</a>
-                    </div>
-                </div>
-
-                <div class="wm-bento-cell" style="display: flex; flex-direction: column;">
-                    <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
-                        <span style="display: inline-flex; color: var(--accent);"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="16" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg></span>
-                        <div>
-                            <h3 style="color: var(--text-heading); font-size: 1.2rem; margin: 0 0 4px 0;" data-i18n="Script PowerShell de Collecte">Script PowerShell de Collecte</h3>
-                            <p style="color: var(--accent); font-size: 0.85rem; font-weight: 600; margin: 0;" data-i18n="Automatisation">Automatisation</p>
-                            <p style="color: var(--text-muted); font-size: 0.8rem; margin: 0;" data-i18n="Juin 2025">Juin 2025</p>
-                        </div>
-                    </div>
-                    <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; margin-bottom: 20px; flex-grow: 1;" data-i18n="Script PowerShell avancé permettant la collecte de données système sur plusieurs machines via le remoting. Fonctionnalités incluant la génération de rapports, l'export en CSV et la détection d'anomalies. Documentation complète incluse.">
-                        Script PowerShell avancé permettant la collecte de données système sur plusieurs machines via le remoting. Fonctionnalités incluant la génération de rapports, l'export en CSV et la détection d'anomalies. Documentation complète incluse.
-                    </p>
-                    <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px;">
-                        <span style="background: var(--tint); border: 1px solid var(--glass-border); padding: 4px 10px; border-radius: 4px; font-size: 0.75rem; color: var(--text-main);">PowerShell</span>
-                        <span style="background: var(--tint); border: 1px solid var(--glass-border); padding: 4px 10px; border-radius: 4px; font-size: 0.75rem; color: var(--text-main);">Remoting</span>
-                    </div>
-                    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-                        <a href="/contact/" style="display: inline-block; padding: 6px 12px; background: rgba(var(--accent-rgb), 0.10); border: 1px solid rgba(var(--accent-rgb), 0.30); border-radius: 6px; color: var(--accent); font-size: 0.85rem; font-weight: 500; text-decoration: none;" data-i18n="Script sur demande">Script sur demande</a>
-                    </div>
-                </div>
-
-                <div class="wm-bento-cell" style="display: flex; flex-direction: column;">
-                    <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
-                        <span style="display: inline-flex; color: var(--accent);"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg></span>
-                        <div>
-                            <h3 style="color: var(--text-heading); font-size: 1.2rem; margin: 0 0 4px 0;" data-i18n="Projet MQTT sur VM">Projet MQTT sur VM</h3>
-                            <p style="color: var(--accent); font-size: 0.85rem; font-weight: 600; margin: 0;" data-i18n="IoT & Messagerie">IoT &amp; Messagerie</p>
-                            <p style="color: var(--text-muted); font-size: 0.8rem; margin: 0;" data-i18n="Avril 2025">Avril 2025</p>
-                        </div>
-                    </div>
-                    <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; margin-bottom: 20px; flex-grow: 1;" data-i18n="Implémentation d'un système de messagerie MQTT entre plusieurs machines virtuelles. Rapport détaillant l'installation de Mosquitto MQTT, la configuration des brokers/clients, la sécurité et des cas d'utilisation pratiques avec exemples de code.">
-                        Implémentation d'un système de messagerie MQTT entre plusieurs machines virtuelles. Rapport détaillant l'installation de Mosquitto MQTT, la configuration des brokers/clients, la sécurité et des cas d'utilisation pratiques avec exemples de code.
-                    </p>
-                    <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px;">
-                        <span style="background: var(--tint); border: 1px solid var(--glass-border); padding: 4px 10px; border-radius: 4px; font-size: 0.75rem; color: var(--text-main);">MQTT</span>
-                        <span style="background: var(--tint); border: 1px solid var(--glass-border); padding: 4px 10px; border-radius: 4px; font-size: 0.75rem; color: var(--text-main);">Mosquitto</span>
-                    </div>
-                    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-                        <a href="/contact/" style="display: inline-block; padding: 6px 12px; background: rgba(var(--accent-rgb), 0.10); border: 1px solid rgba(var(--accent-rgb), 0.30); border-radius: 6px; color: var(--accent); font-size: 0.85rem; font-weight: 500; text-decoration: none;" data-i18n="Rapport sur demande">Rapport sur demande</a>
-                    </div>
-                </div>
-
-                <div class="wm-bento-cell" style="display: flex; flex-direction: column;">
-                    <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
-                        <span style="display: inline-flex; color: var(--accent);"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
-                        <div>
-                            <h3 style="color: var(--text-heading); font-size: 1.2rem; margin: 0 0 4px 0;" data-i18n="Guide VirtualBox">Guide VirtualBox</h3>
-                            <p style="color: var(--accent); font-size: 0.85rem; font-weight: 600; margin: 0;" data-i18n="Présentation">Présentation</p>
-                            <p style="color: var(--text-muted); font-size: 0.8rem; margin: 0;" data-i18n="Décembre 2024">Décembre 2024</p>
-                        </div>
-                    </div>
-                    <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; margin-bottom: 20px; flex-grow: 1;" data-i18n="Présentation PowerPoint complète guidant pas à pas l'installation et la configuration de VirtualBox. Contenu visuel avec captures d'écran, astuces d'optimisation et bonnes pratiques. Parfait pour former des débutants à la virtualisation.">
-                        Présentation PowerPoint complète guidant pas à pas l'installation et la configuration de VirtualBox. Contenu visuel avec captures d'écran, astuces d'optimisation et bonnes pratiques. Parfait pour former des débutants à la virtualisation.
-                    </p>
-                    <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px;">
-                        <span style="background: var(--tint); border: 1px solid var(--glass-border); padding: 4px 10px; border-radius: 4px; font-size: 0.75rem; color: var(--text-main);">VirtualBox</span>
-                        <span style="background: var(--tint); border: 1px solid var(--glass-border); padding: 4px 10px; border-radius: 4px; font-size: 0.75rem; color: var(--text-main);">PowerPoint</span>
-                    </div>
-                    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-                        <a href="/contact/" style="display: inline-block; padding: 6px 12px; background: rgba(var(--accent-rgb), 0.10); border: 1px solid rgba(var(--accent-rgb), 0.30); border-radius: 6px; color: var(--accent); font-size: 0.85rem; font-weight: 500; text-decoration: none;" data-i18n="Présentation sur demande">Présentation sur demande</a>
-                    </div>
-                </div>
-
-                <div class="wm-bento-cell" style="display: flex; flex-direction: column;">
-                    <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
-                        <span style="display: inline-flex; color: var(--accent);"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
-                        <div>
-                            <h3 style="color: var(--text-heading); font-size: 1.2rem; margin: 0 0 4px 0;" data-i18n="Guide Office 365">Guide Office 365</h3>
-                            <p style="color: var(--accent); font-size: 0.85rem; font-weight: 600; margin: 0;" data-i18n="Documentation">Documentation</p>
-                            <p style="color: var(--text-muted); font-size: 0.8rem; margin: 0;" data-i18n="Janvier 2025">Janvier 2025</p>
-                        </div>
-                    </div>
-                    <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; margin-bottom: 20px; flex-grow: 1;" data-i18n="Documentation complète sur Word, Excel, Outlook et PowerPoint incluant des guides détaillés, astuces et bonnes pratiques. Le fichier ZIP contient des exemples pratiques, des modèles réutilisables et des démonstrations étape par étape.">
-                        Documentation complète sur Word, Excel, Outlook et PowerPoint incluant des guides détaillés, astuces et bonnes pratiques. Le fichier ZIP contient des exemples pratiques, des modèles réutilisables et des démonstrations étape par étape.
-                    </p>
-                    <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px;">
-                        <span style="background: var(--tint); border: 1px solid var(--glass-border); padding: 4px 10px; border-radius: 4px; font-size: 0.75rem; color: var(--text-main);">Office 365</span>
-                    </div>
-                    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-                        <a href="/contact/" style="display: inline-block; padding: 6px 12px; background: rgba(var(--accent-rgb), 0.10); border: 1px solid rgba(var(--accent-rgb), 0.30); border-radius: 6px; color: var(--accent); font-size: 0.85rem; font-weight: 500; text-decoration: none;" data-i18n="Guide Office 365 sur demande">Guide Office 365 sur demande</a>
-                    </div>
-                </div>
-
-                <div class="wm-bento-cell" style="display: flex; align-items: center; justify-content: center; min-height: 200px; border: 1px dashed rgba(255,255,255,0.2); background: transparent;">
-                    <p style="color: var(--text-muted); font-size: 0.95rem; font-style: italic; margin: 0;" data-i18n="Nouveaux projets techniques en préparation...">Nouveaux projets techniques en préparation...</p>
-                </div>
-
-            </div>
-            <ContactCta />
-        </main>
+  <section class="sw-section sw-band" aria-labelledby="other-title">
+    <div class="sw-head">
+      <div>
+        <p class="sw-eyebrow">01 — <span data-i18n="Projets">Projets</span></p>
+        <h2 class="sw-title" id="other-title" data-i18n="Virtualisation, Scripts & Guides Techniques">Virtualisation, Scripts & Guides Techniques</h2>
+      </div>
     </div>
+    <WorkList items={projects} />
+    <p class="work-next" data-i18n="Nouveaux projets techniques en préparation...">Nouveaux projets techniques en préparation...</p>
+
+    <aside class="site-ask">
+      <div>
+        <h2 data-i18n="Envie de lire un rapport ?">Envie de lire un rapport ?</h2>
+        <p data-i18n="Les documents complets ne sont pas publiés : demandez-les, je vous les envoie volontiers.">Les documents complets ne sont pas publiés : demandez-les, je vous les envoie volontiers.</p>
+      </div>
+      <a class="sw-btn sw-btn--accent" href="/contact/"><span data-i18n="M'écrire">M'écrire</span> →</a>
+    </aside>
+  </section>
 </Layout>
