@@ -61,32 +61,11 @@ main { padding: 0; }
 
 /* ── À propos ── */
 .home-about { display: grid; grid-template-columns: 260px 1fr; gap: 60px; align-items: center; }
-.about-photo { width: 260px; height: 260px; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--line); background: var(--card); }
-.about-mark {
-    position: relative; width: 260px; aspect-ratio: 1; overflow: hidden;
-    display: flex; flex-direction: column; justify-content: space-between; padding: 20px 22px;
-    border: 1px solid var(--line); border-radius: var(--radius);
-    background:
-        repeating-linear-gradient(90deg, transparent 0 25px, var(--line) 25px 26px),
-        repeating-linear-gradient(0deg, transparent 0 25px, var(--line) 25px 26px),
-        var(--card);
-}
-.about-mark::before { content: ''; position: absolute; width: 150px; height: 150px; right: -48px; top: -48px; border-radius: 50%; background: var(--accent-fill); }
-.am-letters { position: relative; margin-top: auto; font-size: 6.4rem; line-height: .8; font-weight: 700; letter-spacing: -0.07em; color: var(--head); }
-.am-letters em { font-style: normal; color: var(--accent-fill); }
-.am-meta { position: relative; order: -1; font-family: var(--font-mono); font-size: 0.7rem; line-height: 1.5; color: var(--muted); }
 .about-link { display: inline-block; margin-top: 24px; }
 
 /* ── Contact ── */
 .home-contact { display: grid; grid-template-columns: 1.1fr 1fr; gap: 72px; align-items: start; }
 .contact-cta { margin-top: 28px; }
-.contact-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--head); }
-.contact-list a, .contact-list .cl-row { display: grid; grid-template-columns: 96px 1fr 24px; align-items: center; padding: 19px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
-.cl-k { font-family: var(--font-mono); font-size: 0.76rem; color: var(--muted); }
-.cl-v { color: var(--head); font-weight: 500; transition: color .2s, padding .2s; overflow-wrap: anywhere; }
-.cl-a { color: var(--accent-fill); text-align: right; transition: transform .2s; }
-.contact-list a:hover .cl-v { color: var(--accent-ink); padding-left: 6px; }
-.contact-list a:hover .cl-a { transform: translate(3px, -3px); }
 
 /* ── Mobile ── */
 @media (max-width: 900px) {
@@ -94,8 +73,6 @@ main { padding: 0; }
     .hero-facts { grid-template-columns: 1fr 1fr; row-gap: 8px; margin-top: 56px; }
     .home-lab, .home-setup, .home-contact { grid-template-columns: 1fr; gap: 40px; }
     .home-about { grid-template-columns: 1fr; gap: 28px; }
-    .about-photo, .about-mark { width: 180px; }
-    .am-letters { font-size: 4.4rem; }
     .setup-photo { aspect-ratio: 4 / 3; }
 }
 @media (max-width: 480px) {

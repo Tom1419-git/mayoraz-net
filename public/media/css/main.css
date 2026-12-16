@@ -3664,3 +3664,42 @@ pre code { color: var(--term-text) !important; background: none !important; }
 .site-ask { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; margin-top: 56px; padding: 30px 0; border-top: 1px solid var(--head); border-bottom: 1px solid var(--line); }
 .site-ask h2 { display: block; text-align: left; margin: 0; font-size: 1.4rem; letter-spacing: -0.03em; }
 .site-ask p { margin: 6px 0 0; color: var(--muted); }
+
+/* Blocs partagés des pages Suisse (homelab, à propos, projets…) */
+.tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 16px 0 0; }
+.tags li { font-family: var(--font-mono); font-size: .74rem; color: var(--text); padding: 4px 9px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--card); }
+.details { margin: 0; border-top: 1px solid var(--head); }
+.detail { display: grid; grid-template-columns: 300px 1fr; gap: 32px; padding: 26px 0; border-bottom: 1px solid var(--line); }
+.detail dt { display: flex; flex-direction: column; gap: 4px; }
+.detail-k { font-family: var(--font-mono); font-size: .76rem; color: var(--accent-ink); }
+.detail-t { font-size: 1.15rem; font-weight: 600; letter-spacing: -0.02em; color: var(--head); }
+.detail dd { margin: 0; }
+.detail dd p { margin: 0; color: var(--text); line-height: 1.65; max-width: 70ch; }
+.about-photo { width: 260px; height: 260px; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--line); background: var(--card); }
+.about-mark {
+    position: relative; width: 260px; aspect-ratio: 1; overflow: hidden;
+    display: flex; flex-direction: column; justify-content: space-between; padding: 20px 22px;
+    border: 1px solid var(--line); border-radius: var(--radius);
+    background:
+        repeating-linear-gradient(90deg, transparent 0 25px, var(--line) 25px 26px),
+        repeating-linear-gradient(0deg, transparent 0 25px, var(--line) 25px 26px),
+        var(--card);
+}
+.about-mark::before { content: ''; position: absolute; width: 150px; height: 150px; right: -48px; top: -48px; border-radius: 50%; background: var(--accent-fill); }
+.am-letters { position: relative; margin-top: auto; font-size: 6.4rem; line-height: .8; font-weight: 700; letter-spacing: -0.07em; color: var(--head); }
+.am-letters em { font-style: normal; color: var(--accent-fill); }
+.am-meta { position: relative; order: -1; font-family: var(--font-mono); font-size: 0.7rem; line-height: 1.5; color: var(--muted); }
+.contact-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--head); }
+.contact-list a, .contact-list .cl-row { display: grid; grid-template-columns: 96px 1fr 24px; align-items: center; padding: 19px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+.cl-k { font-family: var(--font-mono); font-size: 0.76rem; color: var(--muted); }
+.cl-v { color: var(--head); font-weight: 500; transition: color .2s, padding .2s; overflow-wrap: anywhere; }
+.cl-a { color: var(--accent-fill); text-align: right; transition: transform .2s; }
+.contact-list a:hover .cl-v { color: var(--accent-ink); padding-left: 6px; }
+.contact-list a:hover .cl-a { transform: translate(3px, -3px); }
+@media (max-width: 900px) {
+    .about-photo, .about-mark { width: 180px; }
+    .am-letters { font-size: 4.4rem; }
+}
+@media (max-width: 760px) {
+    .detail { grid-template-columns: 1fr; gap: 12px; }
+}
