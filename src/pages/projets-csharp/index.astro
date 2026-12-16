@@ -1,125 +1,63 @@
 ---
-import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
-import ContactCta from '../../components/ContactCta.astro';
+import WorkList from '../../components/WorkList.astro';
+
+const description = "Mes projets en C# : des jeux console (Puissance 4, Mastermind) réalisés pendant mon apprentissage d'informaticien à l'ETML, téléchargeables en .exe.";
+
+const projects = [
+  {
+    title: 'Puissance 4', kind: 'Application Console', date: 'Octobre 2024', status: 'TERMINÉ',
+    text: "Jeu de Puissance 4 classique développé en C# pour la console. Deux joueurs s'affrontent pour aligner 4 jetons de leur couleur horizontalement, verticalement ou en diagonale. Le jeu inclut une grille interactive, la détection des victoires et la gestion des tours.",
+    tags: [{ label: 'C#' }, { label: 'Console App', i18n: true }, { label: 'Jeu', i18n: true }, { label: 'Logique', i18n: true }],
+    link: { href: '/projets-csharp/puissance4/Puissance4.exe', label: 'Télécharger .exe', download: true },
+  },
+  {
+    title: 'Mastermind', kind: 'Application Console', date: 'Juin 2025', status: 'TERMINÉ',
+    text: "Implémentation complète du jeu Mastermind en C#. Le joueur doit deviner une combinaison secrète de couleurs en un nombre limité d'essais. L'application fournit des indices après chaque tentative et gère différents niveaux de difficulté.",
+    tags: [{ label: 'C#' }, { label: 'Console App', i18n: true }, { label: 'Algorithmique', i18n: true }, { label: 'Jeu', i18n: true }],
+    link: { href: '/projets-csharp/mastermind/Mastermind.exe', label: 'Télécharger .exe', download: true },
+  },
+];
+
+const listLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Projets C#",
+  "description": "Projets développés en C# par Thomas Mayoraz",
+  "url": "https://mayoraz-net.ch/projets-csharp/",
+  "numberOfItems": projects.length,
+  "itemListElement": projects.map((p, i) => ({
+    "@type": "ListItem", "position": i + 1,
+    "item": { "@type": "SoftwareApplication", "name": p.title, "applicationCategory": "Game", "operatingSystem": "Windows" }
+  }))
+};
 ---
 
-<Layout title="Projets C# - Thomas Mayoraz | Services Informatiques Lausanne" data-i18n="Projets C# - Thomas Mayoraz | Services Informatiques Lausanne" description="Mes projets de développement en C# : applications console, jeux et solutions logicielles. Thomas Mayoraz, expert en services informatiques à Lausanne.">
-    <div class="wm-container" style="padding-top: 60px;">
-        <header style="margin-bottom: 40px; text-align: center;">
-            <div class="profile-section">                <p class="wm-section-eyebrow" data-i18n="Projets C#">Projets C#</p>
-                <h1 class="wm-section-title" data-i18n-html="Mes développements et applications en <span class='accent'>C#</span>">Mes développements et applications en <span class="accent">C#</span></h1>
-                <a class="btn-outline" href="/" style="display: inline-flex; margin-top: 10px;" data-i18n="← Retour au Portfolio">← Retour au Portfolio</a>
-            </div>
-        </header>
+<Layout title="Projets C# — Thomas Mayoraz" description={description}>
+  <script type="application/ld+json" set:html={JSON.stringify(listLd)} />
 
-        <main style="max-width: 1000px; margin: 0 auto 60px;">
-            <section class="wm-card" style="padding: 30px; margin-bottom: 40px; text-align: center;">
-                <p style="color: var(--text-heading); line-height: 1.7; font-size: 1.1rem; margin-bottom: 0;" data-i18n="Découvrez mes projets développés en C#, des applications console aux interfaces graphiques. Chaque projet représente un défi technique relevé et une compétence acquise.">Découvrez mes projets développés en C#, des applications console aux interfaces graphiques. Chaque projet représente un défi technique relevé et une compétence acquise.</p>
-            </section>
+  <section class="sw-section page-intro">
+    <p class="sw-eyebrow">// <span data-i18n="Projets C#">Projets C#</span></p>
+    <h1 class="sw-title page-title" data-i18n-html="Du code C#,<br><span class='hero-dim'>qui se joue.</span>">Du code C#,<br><span class="hero-dim">qui se joue.</span></h1>
+    <p class="sw-lead" data-i18n="Découvrez mes projets développés en C#, des applications console aux interfaces graphiques. Chaque projet représente un défi technique relevé et une compétence acquise.">Découvrez mes projets développés en C#, des applications console aux interfaces graphiques. Chaque projet représente un défi technique relevé et une compétence acquise.</p>
+  </section>
 
-            <div class="wm-bento-grid" style="grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));">
-                <div class="wm-bento-cell" style="display: flex; flex-direction: column;">
-                    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px;">
-                        <div style="display: flex; align-items: center; gap: 15px;">
-                            <span style="display: inline-flex; color: var(--accent);"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/></svg></span>
-                            <div>
-                                <h3 style="color: var(--text-heading); font-size: 1.2rem; margin: 0 0 4px 0;" data-i18n="Puissance 4">Puissance 4</h3>
-                                <p style="color: var(--accent); font-size: 0.85rem; font-weight: 600; margin: 0;" data-i18n="Application Console">Application Console</p>
-                                <p style="color: var(--text-muted); font-size: 0.8rem; margin: 0;" data-i18n="Octobre 2024">Octobre 2024</p>
-                            </div>
-                        </div>
-                        <span style="background: rgba(16, 185, 129, 0.1); color: var(--ok); border: 1px solid rgba(16, 185, 129, 0.2); padding: 4px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: 700;" data-i18n="TERMINÉ">TERMINÉ</span>
-                    </div>
-                    <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; margin-bottom: 20px; flex-grow: 1;" data-i18n="Jeu de Puissance 4 classique développé en C# pour la console. Deux joueurs s'affrontent pour aligner 4 jetons de leur couleur horizontalement, verticalement ou en diagonale. Le jeu inclut une grille interactive, la détection des victoires et la gestion des tours.">
-                        Jeu de Puissance 4 classique développé en C# pour la console. Deux joueurs s'affrontent pour aligner 4 jetons de leur couleur horizontalement, verticalement ou en diagonale. Le jeu inclut une grille interactive, la détection des victoires et la gestion des tours.
-                    </p>
-                    <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px;">
-                        <span style="background: var(--tint); border: 1px solid var(--glass-border); padding: 4px 10px; border-radius: 4px; font-size: 0.75rem; color: var(--text-main);">C#</span>
-                        <span style="background: var(--tint); border: 1px solid var(--glass-border); padding: 4px 10px; border-radius: 4px; font-size: 0.75rem; color: var(--text-main);" data-i18n="Console App">Console App</span>
-                        <span style="background: var(--tint); border: 1px solid var(--glass-border); padding: 4px 10px; border-radius: 4px; font-size: 0.75rem; color: var(--text-main);" data-i18n="Jeu">Jeu</span>
-                        <span style="background: var(--tint); border: 1px solid var(--glass-border); padding: 4px 10px; border-radius: 4px; font-size: 0.75rem; color: var(--text-main);" data-i18n="Logique">Logique</span>
-                    </div>
-                    <div style="display: flex;">
-                        <a href="./puissance4/Puissance4.exe" class="btn-accent" style="width: 100%; justify-content: center; display: inline-flex;" download="" data-i18n="Télécharger .exe">
-                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-right: 6px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                            <span data-i18n="Télécharger .exe">Télécharger .exe</span>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="wm-bento-cell" style="display: flex; flex-direction: column;">
-                    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px;">
-                        <div style="display: flex; align-items: center; gap: 15px;">
-                            <span style="display: inline-flex; color: var(--accent);"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
-                            <div>
-                                <h3 style="color: var(--text-heading); font-size: 1.2rem; margin: 0 0 4px 0;" data-i18n="Mastermind">Mastermind</h3>
-                                <p style="color: var(--accent); font-size: 0.85rem; font-weight: 600; margin: 0;" data-i18n="Application Console">Application Console</p>
-                                <p style="color: var(--text-muted); font-size: 0.8rem; margin: 0;" data-i18n="Juin 2025">Juin 2025</p>
-                            </div>
-                        </div>
-                        <span style="background: rgba(16, 185, 129, 0.1); color: var(--ok); border: 1px solid rgba(16, 185, 129, 0.2); padding: 4px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: 700;" data-i18n="TERMINÉ">TERMINÉ</span>
-                    </div>
-                    <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; margin-bottom: 20px; flex-grow: 1;" data-i18n="Implémentation complète du jeu Mastermind en C#. Le joueur doit deviner une combinaison secrète de couleurs en un nombre limité d'essais. L'application fournit des indices après chaque tentative et gère différents niveaux de difficulté.">
-                        Implémentation complète du jeu Mastermind en C#. Le joueur doit deviner une combinaison secrète de couleurs en un nombre limité d'essais. L'application fournit des indices après chaque tentative et gère différents niveaux de difficulté.
-                    </p>
-                    <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px;">
-                        <span style="background: var(--tint); border: 1px solid var(--glass-border); padding: 4px 10px; border-radius: 4px; font-size: 0.75rem; color: var(--text-main);">C#</span>
-                        <span style="background: var(--tint); border: 1px solid var(--glass-border); padding: 4px 10px; border-radius: 4px; font-size: 0.75rem; color: var(--text-main);" data-i18n="Console App">Console App</span>
-                        <span style="background: var(--tint); border: 1px solid var(--glass-border); padding: 4px 10px; border-radius: 4px; font-size: 0.75rem; color: var(--text-main);" data-i18n="Algorithmique">Algorithmique</span>
-                        <span style="background: var(--tint); border: 1px solid var(--glass-border); padding: 4px 10px; border-radius: 4px; font-size: 0.75rem; color: var(--text-main);" data-i18n="Jeu">Jeu</span>
-                    </div>
-                    <div style="display: flex;">
-                        <a href="./mastermind/Mastermind.exe" class="btn-accent" style="width: 100%; justify-content: center; display: inline-flex;" download="" data-i18n="Télécharger .exe">
-                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-right: 6px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                            <span data-i18n="Télécharger .exe">Télécharger .exe</span>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="wm-bento-cell" style="display: flex; align-items: center; justify-content: center; min-height: 200px; border: 1px dashed rgba(255,255,255,0.2); background: transparent;">
-                    <div style="text-align: center;">
-                        <div style="font-size: 2rem; color: var(--accent); margin-bottom: 10px;">+</div>
-                        <p style="color: var(--text-muted); font-size: 0.9rem;" data-i18n="Prochain projet C# en développement...">Prochain projet C# en développement...</p>
-                    </div>
-                </div>
-            </div>
-            <ContactCta />
-        </main>
+  <section class="sw-section sw-band" aria-labelledby="cs-title">
+    <div class="sw-head">
+      <div>
+        <p class="sw-eyebrow">01 — <span data-i18n="Projets">Projets</span></p>
+        <h2 class="sw-title" id="cs-title" data-i18n="Mes développements et applications en C#">Mes développements et applications en C#</h2>
+      </div>
     </div>
-    
-    <Fragment slot="scripts">
-        <script type="application/ld+json" is:inline>
-    {
-        "@context": "https://schema.org",
-        "@type": "ItemList",
-        "name": "Projets C#",
-        "description": "Collection de projets développés en C# par Thomas Mayoraz",
-        "url": "https://mayoraz-net.ch/projets-csharp/",
-        "numberOfItems": 2,
-        "itemListElement": [
-            {
-                "@type": "ListItem",
-                "position": 1,
-                "item": {
-                    "@type": "SoftwareApplication",
-                    "name": "Puissance 4",
-                    "applicationCategory": "Game",
-                    "operatingSystem": "Windows"
-                }
-            },
-            {
-                "@type": "ListItem",
-                "position": 2,
-                "item": {
-                    "@type": "SoftwareApplication",
-                    "name": "Mastermind",
-                    "applicationCategory": "Game",
-                    "operatingSystem": "Windows"
-                }
-            }
-        ]
-    }
-    </script>
-    </Fragment>
+    <WorkList items={projects} />
+    <p class="work-next" data-i18n="Prochain projet C# en développement...">Prochain projet C# en développement...</p>
+
+    <aside class="site-ask">
+      <div>
+        <h2 data-i18n="Une question sur le code ?">Une question sur le code ?</h2>
+        <p data-i18n="Un bout de logique, un choix d'implémentation : écrivez-moi, j'aime bien en parler.">Un bout de logique, un choix d'implémentation : écrivez-moi, j'aime bien en parler.</p>
+      </div>
+      <a class="sw-btn sw-btn--accent" href="/contact/"><span data-i18n="M'écrire">M'écrire</span> →</a>
+    </aside>
+  </section>
 </Layout>

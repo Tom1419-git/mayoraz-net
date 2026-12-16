@@ -1,0 +1,36 @@
+---
+// Liste de projets en lignes « .detail » (DA Suisse), partagée par
+// /projets-csharp/ et /autres-projets/. Chaque texte FR sert de clé i18n.
+interface Item {
+  title: string;
+  kind: string;
+  date: string;
+  text: string;
+  tags: { label: string; i18n?: boolean }[];
+  status?: string;
+  link?: { href: string; label: string; download?: boolean };
+}
+const { items } = Astro.props as { items: Item[] };
+---
+<dl class="details work-list">
+  {items.map((p) => (
+    <div class="detail">
+      <dt>
+        <span class="detail-k"><span data-i18n={p.kind}>{p.kind}</span> · <span data-i18n={p.date}>{p.date}</span></span>
+        <span class="detail-t" data-i18n={p.title}>{p.title}</span>
+        {p.status && <span class="work-status" data-i18n={p.status}>{p.status}</span>}
+      </dt>
+      <dd>
+        <p data-i18n={p.text}>{p.text}</p>
+        <ul class="tags">
+          {p.tags.map((t) => t.i18n ? <li data-i18n={t.label}>{t.label}</li> : <li>{t.label}</li>)}
+        </ul>
+        {p.link && (
+          p.link.download
+            ? <a class="sw-btn sw-btn--primary work-act" href={p.link.href} download=""><span data-i18n={p.link.label}>{p.link.label}</span> ↓</a>
+            : <a class="sw-link work-act" href={p.link.href}><span data-i18n={p.link.label}>{p.link.label}</span> →</a>
+        )}
+      </dd>
+    </div>
+  ))}
+</dl>
