@@ -5,114 +5,104 @@ import setup1Img from '../../assets/img/builds-pc/pc-setup1.webp';
 import setup2Img from '../../assets/img/builds-pc/pc-setup2.webp';
 import setup3Img from '../../assets/img/builds-pc/pc-setup3.webp';
 import Layout from '../../layouts/Layout.astro';
-import ContactCta from '../../components/ContactCta.astro';
+
+const description = "Mon PC de tous les jours, choisi pièce par pièce et monté moi-même : Ryzen 7 7700X, Radeon RX 6750 XT, 32 Go de DDR5, watercooling 360 mm dans un Hyte Y60.";
+
+const slides = [
+  { img: setup1Img, alt: 'Mon Setup Actuel - Vue 1', width: 1120 },
+  { img: setup2Img, alt: 'Mon Setup Actuel - Vue 2', width: 1120 },
+  { img: setup3Img, alt: 'Mon Setup Actuel - Vue 3', width: 760 },
+];
+
+const specs = [
+  ['Boîtier', 'Hyte Y60'],
+  ['Processeur', 'AMD Ryzen 7 7700X'],
+  ['Carte Mère', 'Gigabyte B650E AORUS Elite X AX ICE'],
+  ['Carte Graphique', 'AMD Radeon RX 6750 XT'],
+  ['Mémoire Vive', 'Kingston 32GB DDR5 6000MT/s CL30'],
+  ['Refroidissement', 'Lian-Li GALAHAD II 360 Trinity Perf.'],
+  ['Ventilation', '6x Lian-Li UNI FAN SL-INF 120 ARGB'],
+  ['Alimentation', 'Enermax Revo. DF2 850W 80+ Gold'],
+  ['Stockage', '1 To NVMe SSD + 128 Go SSD'],
+];
+
+const buildLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Builds PC",
+  "description": "Configurations PC assemblées par Thomas Mayoraz",
+  "url": "https://mayoraz-net.ch/builds-pc/",
+  "numberOfItems": 1,
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "item": { "@type": "Thing", "name": "Mon setup actuel", "description": "Ryzen 7 7700X, Radeon RX 6750 XT, 32 Go DDR5, Hyte Y60" } }
+  ]
+};
 ---
 
-<Layout title="Builds PC - Thomas Mayoraz | Services Informatiques Lausanne" data-i18n="Builds PC - Thomas Mayoraz | Services Informatiques Lausanne" description="Mes configurations PC personnalisées : gaming, workstation et home server. Thomas Mayoraz, expert en services informatiques à Lausanne.">
-    <div class="wm-container" style="padding-top: 60px;">
-        <header style="margin-bottom: 40px; text-align: center;">
-            <div class="profile-section">                <p class="wm-section-eyebrow" data-i18n="Mes Builds PC">Mes Builds PC</p>
-                <h1 class="wm-section-title" data-i18n-html="Configurations personnalisées et <span class='accent'>optimisées</span>">Configurations personnalisées et <span class="accent">optimisées</span></h1>
-                <a class="btn-outline" href="/" style="display: inline-flex; margin-top: 10px;" data-i18n="← Retour au Portfolio">← Retour au Portfolio</a>
-            </div>
-        </header>
+<Layout title="Builds PC — Thomas Mayoraz" description={description} cssFile="/media/css/builds-pc.css">
+  <script type="application/ld+json" set:html={JSON.stringify(buildLd)} />
 
-        <main style="max-width: 1200px; margin: 0 auto 60px;">
-            <section class="wm-card" style="padding: 30px; margin-bottom: 40px; text-align: center;">
-                <p style="color: var(--text-heading); line-height: 1.7; font-size: 1.1rem; margin-bottom: 0;" data-i18n="Découvrez mes configurations PC personnalisées, assemblées avec soin pour différents usages : gaming, workstation et home server. Chaque build est optimisé pour son usage spécifique.">Découvrez mes configurations PC personnalisées, assemblées avec soin pour différents usages : gaming, workstation et home server. Chaque build est optimisé pour son usage spécifique.</p>
-            </section>
-            
-            <div style="display: grid; grid-template-columns: 1fr; gap: 40px;">
-                <div class="wm-card" style="display: grid; grid-template-columns: 1fr; gap: 0; padding: 0; overflow: hidden;">
-                    <div class="build-card-grid">
-                        <div class="build-image carousel-container">
-                            <div class="carousel-slide active">
-                                <Image src={setup1Img} alt="Mon Setup Actuel - Vue 1" data-i18n="Mon Setup Actuel - Vue 1" loading="eager" fetchpriority="high" layout="constrained" width={1120} />
-                            </div>
-                            <div class="carousel-slide">
-                                <Image src={setup2Img} alt="Mon Setup Actuel - Vue 2" data-i18n="Mon Setup Actuel - Vue 2" loading="lazy" layout="constrained" width={1120} />
-                            </div>
-                            <div class="carousel-slide">
-                                <Image src={setup3Img} alt="Mon Setup Actuel - Vue 3" data-i18n="Mon Setup Actuel - Vue 3" loading="lazy" layout="constrained" width={760} />
-                            </div>
-                            <button class="carousel-btn prev-btn" aria-label="Image précédente" data-i18n-aria="Image précédente">❮</button>
-                            <button class="carousel-btn next-btn" aria-label="Image suivante" data-i18n-aria="Image suivante">❯</button>
-                            <div class="carousel-dots">
-                                <span class="dot active" role="button" tabindex="0" aria-label="Aller à l'image 1" data-i18n-aria="Aller à l'image 1"></span>
-                                <span class="dot" role="button" tabindex="0" aria-label="Aller à l'image 2" data-i18n-aria="Aller à l'image 2"></span>
-                                <span class="dot" role="button" tabindex="0" aria-label="Aller à l'image 3" data-i18n-aria="Aller à l'image 3"></span>
-                            </div>
-                        </div>
-                        <div style="padding: 40px; display: flex; flex-direction: column; justify-content: center;">
-                            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px;">
-                                <div>
-                                    <h3 style="color: var(--text-heading); font-size: 1.8rem; margin: 0 0 8px 0;" data-i18n="Mon Setup Actuel">Mon Setup Actuel</h3>
-                                    <p style="color: var(--text-muted); font-size: 1rem; margin: 0;" data-i18n="Configuration personnelle">Configuration personnelle</p>
-                                </div>
-                                <span style="background: rgba(16, 185, 129, 0.1); color: var(--ok); border: 1px solid rgba(16, 185, 129, 0.2); padding: 4px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: 700;" data-i18n="ACTIF">ACTIF</span>
-                            </div>
-                            <p style="color: var(--text-muted); font-size: 1rem; line-height: 1.7; margin-bottom: 30px;" data-i18n="Ma machine principale quotidienne, optimisée pour le développement, la productivité et le gaming fluide. Équipée des dernières technologies AMD pour des performances optimales sans compromis.">
-                                Ma machine principale quotidienne, optimisée pour le développement, la productivité et le gaming fluide. Équipée des dernières technologies AMD pour des performances optimales sans compromis.
-                            </p>
-                            <ul class="build-specs-list">
-                                <li style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--glass-border); padding-bottom: 8px;"><span style="color: var(--text-muted); font-weight: 600;" data-i18n="Boîtier">Boîtier</span> <span style="color: var(--text-main); text-align: right;">Hyte Y60</span></li>
-                                <li style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--glass-border); padding-bottom: 8px;"><span style="color: var(--text-muted); font-weight: 600;" data-i18n="Processeur">Processeur</span> <span style="color: var(--text-main); text-align: right;">AMD Ryzen 7 7700X</span></li>
-                                <li style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--glass-border); padding-bottom: 8px;"><span style="color: var(--text-muted); font-weight: 600;" data-i18n="Carte Mère">Carte Mère</span> <span style="color: var(--text-main); text-align: right;">Gigabyte B650E AORUS Elite X AX ICE</span></li>
-                                <li style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--glass-border); padding-bottom: 8px;"><span style="color: var(--text-muted); font-weight: 600;" data-i18n="Carte Graphique">Carte Graphique</span> <span style="color: var(--text-main); text-align: right;">AMD Radeon RX 6750 XT</span></li>
-                                <li style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--glass-border); padding-bottom: 8px;"><span style="color: var(--text-muted); font-weight: 600;" data-i18n="Mémoire Vive">Mémoire Vive</span> <span style="color: var(--text-main); text-align: right;">Kingston 32GB DDR5 6000MT/s CL30</span></li>
-                                <li style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--glass-border); padding-bottom: 8px;"><span style="color: var(--text-muted); font-weight: 600;" data-i18n="Refroidissement">Refroidissement</span> <span style="color: var(--text-main); text-align: right;">Lian-Li GALAHAD II 360 Trinity Perf.</span></li>
-                                <li style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--glass-border); padding-bottom: 8px;"><span style="color: var(--text-muted); font-weight: 600;" data-i18n="Ventilation">Ventilation</span> <span style="color: var(--text-main); text-align: right;">6x Lian-Li UNI FAN SL-INF 120 ARGB</span></li>
-                                <li style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--glass-border); padding-bottom: 8px;"><span style="color: var(--text-muted); font-weight: 600;" data-i18n="Alimentation">Alimentation</span> <span style="color: var(--text-main); text-align: right;">Enermax Revo. DF2 850W 80+ Gold</span></li>
-                                <li style="display: flex; justify-content: space-between;"><span style="color: var(--text-muted); font-weight: 600;" data-i18n="Stockage">Stockage</span> <span style="color: var(--text-main); text-align: right;">1 To NVMe SSD + 128 Go SSD</span></li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
+  <section class="sw-section page-intro">
+    <p class="sw-eyebrow">// <span data-i18n="Builds PC">Builds PC</span></p>
+    <h1 class="sw-title page-title" data-i18n-html="Monté à la main,<br><span class='hero-dim'>pièce par pièce.</span>">Monté à la main,<br><span class="hero-dim">pièce par pièce.</span></h1>
+    <p class="sw-lead" data-i18n="Découvrez mes configurations PC personnalisées, assemblées avec soin pour différents usages : gaming, workstation et home server. Chaque build est optimisé pour son usage spécifique.">Découvrez mes configurations PC personnalisées, assemblées avec soin pour différents usages : gaming, workstation et home server. Chaque build est optimisé pour son usage spécifique.</p>
+  </section>
 
-            <!-- Modal Gallery -->
-            <div id="imageModal" class="modal-gallery">
-                <button id="modalClose" class="modal-close" aria-label="Fermer la galerie">&times;</button>
-                <button id="modalPrev" class="modal-nav prev" aria-label="Image précédente">❮</button>
-                <img id="modalImage" class="modal-content" src="" alt="Aperçu agrandi">
-                <button id="modalNext" class="modal-nav next" aria-label="Image suivante">❯</button>
-            </div>
-
-            <ContactCta />
-        </main>
+  <!-- 01 — Setup actuel -->
+  <section class="sw-section sw-band" aria-labelledby="setup-title">
+    <div class="sw-head">
+      <div>
+        <p class="sw-eyebrow">01 — <span data-i18n="Configuration personnelle">Configuration personnelle</span></p>
+        <h2 class="sw-title" id="setup-title" data-i18n="Mon Setup Actuel">Mon Setup Actuel</h2>
+      </div>
+      <span class="bp-status"><span class="bp-dot" aria-hidden="true"></span><span data-i18n="ACTIF">ACTIF</span></span>
     </div>
-    
-    <Fragment slot="scripts">
-        <script type="application/ld+json" is:inline>
-    {
-        "@context": "https://schema.org",
-        "@type": "ItemList",
-        "name": "Builds PC",
-        "description": "Collection de configurations PC assemblées par Thomas Mayoraz",
-        "url": "https://mayoraz-net.ch/builds-pc/",
-        "numberOfItems": 1,
-        "itemListElement": [
-            {
-                "@type": "ListItem",
-                "position": 1,
-                "item": {
-                    "@type": "Thing",
-                    "name": "PC Gaming",
-                    "description": "Configuration haut de gamme pour le gaming"
-                }
-            },
-            {
-                "@type": "ListItem",
-                "position": 2,
-                "item": {
-                    "@type": "Thing",
-                    "name": "Workstation",
-                    "description": "Station de travail pour développement et création"
-                }
-            }
-        ]
-    }
-    </script>
-<script is:inline src={`/media/js/builds-carousel.js?v=${buildHash}`} defer></script>
-    </Fragment>
+
+    <div class="bp-grid">
+      <div class="build-image carousel-container">
+        {slides.map((s, i) => (
+          <div class:list={['carousel-slide', { active: i === 0 }]}>
+            <Image src={s.img} alt={s.alt} data-i18n={s.alt} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} layout="constrained" width={s.width} />
+          </div>
+        ))}
+        <button class="carousel-btn prev-btn" aria-label="Image précédente" data-i18n-aria="Image précédente">←</button>
+        <button class="carousel-btn next-btn" aria-label="Image suivante" data-i18n-aria="Image suivante">→</button>
+        <div class="carousel-dots">
+          {slides.map((_, i) => (
+            <span class:list={['dot', { active: i === 0 }]} role="button" tabindex="0" aria-label={`Aller à l'image ${i + 1}`} data-i18n-aria={`Aller à l'image ${i + 1}`}></span>
+          ))}
+        </div>
+      </div>
+
+      <div class="bp-info">
+        <p class="bp-text" data-i18n="Ma machine principale quotidienne, optimisée pour le développement, la productivité et le gaming fluide. Équipée des dernières technologies AMD pour des performances optimales sans compromis.">Ma machine principale quotidienne, optimisée pour le développement, la productivité et le gaming fluide. Équipée des dernières technologies AMD pour des performances optimales sans compromis.</p>
+        <dl class="bp-specs">
+          {specs.map(([k, v]) => (
+            <div><dt data-i18n={k}>{k}</dt><dd>{v}</dd></div>
+          ))}
+        </dl>
+      </div>
+    </div>
+
+    <aside class="site-ask">
+      <div>
+        <h2 data-i18n="Une question sur le montage ?">Une question sur le montage ?</h2>
+        <p data-i18n="Un choix de pièce, un conseil pour votre propre build : écrivez-moi, j'aime bien en parler.">Un choix de pièce, un conseil pour votre propre build : écrivez-moi, j'aime bien en parler.</p>
+      </div>
+      <a class="sw-btn sw-btn--accent" href="/contact/"><span data-i18n="M'écrire">M'écrire</span> →</a>
+    </aside>
+  </section>
+
+  <!-- Galerie plein écran (pilotée par builds-carousel.js). Hors de .sw-band :
+       son clip-path crée un contexte d'empilement qui la placerait sous la nav. -->
+  <div id="imageModal" class="modal-gallery">
+    <button id="modalClose" class="modal-close" aria-label="Fermer la galerie" data-i18n-aria="Fermer la galerie">&times;</button>
+    <button id="modalPrev" class="modal-nav prev" aria-label="Image précédente" data-i18n-aria="Image précédente">←</button>
+    <img id="modalImage" class="modal-content" src="" alt="Aperçu agrandi" data-i18n="Aperçu agrandi">
+    <button id="modalNext" class="modal-nav next" aria-label="Image suivante" data-i18n-aria="Image suivante">→</button>
+  </div>
+
+  <Fragment slot="scripts">
+    <script is:inline src={`/media/js/builds-carousel.js?v=${buildHash}`} defer></script>
+  </Fragment>
 </Layout>

@@ -1,0 +1,30 @@
+/* Page Builds PC — DA Suisse. Le carrousel et la galerie gardent leur base dans main.css. */
+
+.bp-status { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: .78rem; color: var(--ok); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); padding: 6px 10px; }
+.bp-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--live); }
+
+.bp-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: stretch; }
+
+/* Carrousel : les photos sont en portrait, l'image suit la hauteur de la fiche */
+.bp-grid .build-image.carousel-container { aspect-ratio: auto; min-height: 460px; max-height: none; align-self: stretch; border: 1px solid var(--line); border-radius: var(--radius); background: var(--term-bg); }
+.bp-grid .carousel-btn { width: 40px; height: 40px; padding: 0; display: grid; place-items: center; border-radius: var(--radius); background: color-mix(in srgb, #0E1013 70%, transparent); color: #fff; font-size: 1rem; }
+.bp-grid .carousel-btn:hover { background: var(--accent-fill); color: var(--on-accent); }
+.bp-grid .dot { width: 22px; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, .55); }
+.bp-grid .dot.active { background: var(--accent-fill); }
+
+.bp-info { display: flex; flex-direction: column; }
+.bp-text { margin: 0 0 28px; color: var(--text); line-height: 1.7; max-width: 60ch; }
+.bp-specs { margin: 0; border-top: 1px solid var(--head); }
+.bp-specs > div { display: grid; grid-template-columns: 160px 1fr; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+.bp-specs dt { font-family: var(--font-mono); font-size: .78rem; color: var(--muted); align-self: center; }
+.bp-specs dd { margin: 0; font-weight: 500; color: var(--head); }
+
+.modal-nav { border-radius: var(--radius); }
+
+@media (max-width: 900px) {
+  .bp-grid { grid-template-columns: 1fr; gap: 36px; }
+  .bp-grid .build-image.carousel-container { min-height: 0; aspect-ratio: 3 / 4; max-height: 80vh; }
+}
+@media (max-width: 480px) {
+  .bp-specs > div { grid-template-columns: 1fr; gap: 2px; }
+}

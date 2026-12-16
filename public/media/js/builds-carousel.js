@@ -19,6 +19,9 @@
                 var container = document.querySelector('.carousel-container');
                 var modal = document.getElementById('imageModal');
                 if (!container || !modal) return;
+                // Le conteneur du Layout porte un view-transition-name (contexte
+                // d'empilement) : sans ce déplacement, la nav passe au-dessus.
+                if (modal.parentElement !== document.body) document.body.appendChild(modal);
 
                 var ctl = new AbortController();
                 window.__buildsPcCtl = ctl;
