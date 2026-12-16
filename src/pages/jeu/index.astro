@@ -2,24 +2,21 @@
 const buildHash = Date.now().toString(36);
 import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
-import ContactCta from '../../components/ContactCta.astro';
 ---
 
-<Layout title="Thomas Mayoraz - Quiz Tech | Testez vos connaissances informatiques" description="Quiz interactif sur l'informatique avec Thomas Mayoraz. Testez vos connaissances en programmation, sécurité, hardware et technologies web. 15 questions techniques pour évaluer votre niveau." cssFile="/media/css/jeu.css">
-    <header style="margin-bottom: 20px;">
-            <div class="profile-section">                <h1 data-i18n="Quiz Tech">Quiz Tech</h1>
-                <p class="subtitle" data-i18n="Testez vos connaissances informatiques">Testez vos connaissances informatiques</p>
-                <a class="back-nav" href="/" data-i18n="← Retour à l'accueil">← Retour à l'accueil</a>
-                <a class="back-nav" href="/jeu-trex/" style="margin-left: 10px;" data-i18n="Vous préférez jouer ? Essayez T-Rex">Vous préférez jouer ? Essayez T-Rex</a>
-            </div>
-        </header>
+<Layout title="Quiz Tech — Thomas Mayoraz" description="Quiz interactif sur l'informatique avec Thomas Mayoraz. Testez vos connaissances en programmation, sécurité, hardware et technologies web. 15 questions techniques pour évaluer votre niveau." cssFile="/media/css/jeu.css">
+  <section class="sw-section page-intro game-intro">
+    <p class="sw-eyebrow">// <span data-i18n="Jeu">Jeu</span></p>
+    <h1 class="sw-title page-title"><span data-i18n="Quiz Tech">Quiz Tech</span><br><span class="hero-dim" data-i18n="Testez vos connaissances informatiques">Testez vos connaissances informatiques</span></h1>
+    <p class="game-links"><a class="sw-link" href="/jeu-trex/"><span data-i18n="Vous préférez jouer ? Essayez T-Rex">Vous préférez jouer ? Essayez T-Rex</span> →</a></p>
+  </section>
 
         <div id="intro-container" class="intro-box">
     <h2 data-i18n="Prêt pour le défi ?">Prêt pour le défi ?</h2>
     <p data-i18n="15 questions techniques tirées au hasard. Un classement remis à zéro chaque minuit.">15 questions techniques tirées au hasard. Un classement remis à zéro chaque minuit.</p>
     <input type="text" id="pseudo-input" class="pseudo-input" placeholder="Entrez votre pseudo..." data-i18n-placeholder="Entrez votre pseudo..." maxlength="15" aria-label="Ton pseudo">
     <br>
-    <button id="start-quiz-btn" class="btn-primary" style="width: 80%; display: inline-block;" data-i18n="Commencer le Quiz">Commencer le Quiz</button>
+    <button id="start-quiz-btn" class="btn-primary start-quiz-btn" data-i18n="Commencer le Quiz">Commencer le Quiz</button>
 </div>
 
 <div id="quiz-container" style="display: none;">
@@ -58,7 +55,13 @@ import ContactCta from '../../components/ContactCta.astro';
     <div id="all-answers"></div>
 </div>
 
-    <ContactCta title="Un projet ou un défi tech ?" text="Après le quiz, passez à la pratique : je développe des sites web, des applications et des infrastructures homelab. Discutons du vôtre." />
+    <aside class="site-ask">
+      <div>
+        <h2 data-i18n="Un projet ou un défi tech ?">Un projet ou un défi tech ?</h2>
+        <p data-i18n="Une question vous a fait tiquer, ou vous voulez en proposer une : écrivez-moi.">Une question vous a fait tiquer, ou vous voulez en proposer une : écrivez-moi.</p>
+      </div>
+      <a class="sw-btn sw-btn--accent" href="/contact/"><span data-i18n="M'écrire">M'écrire</span> →</a>
+    </aside>
     
     <Fragment slot="scripts">
         <script type="application/ld+json" is:inline>

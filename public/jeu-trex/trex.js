@@ -226,14 +226,9 @@ restartBtn.addEventListener('click', resetGame);
 const diffBtns = document.querySelectorAll('.diff-btn');
 diffBtns.forEach(btn => {
     btn.addEventListener('click', () => {
-        diffBtns.forEach(b => {
-            b.style.background = 'transparent';
-            b.style.color = b.dataset.speed === "5.5" ? '#ff4500' : '#1e90ff';
-            b.classList.remove('active');
-        });
+        // L'apparence (actif / inactif) est gérée en CSS par la classe .active
+        diffBtns.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        btn.style.background = btn.dataset.speed === "5.5" ? '#ff4500' : '#1e90ff';
-        btn.style.color = '#fff';
         INITIAL_SPEED = parseFloat(btn.dataset.speed);
     });
 });

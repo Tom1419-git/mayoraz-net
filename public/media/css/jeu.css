@@ -356,3 +356,6 @@
     color: var(--text-muted);
     margin-top: 15px;
 }
+/* DA Suisse : en-tête et bouton sans styles inline */
+.game-links { margin: 22px 0 0; }
+.start-quiz-btn { width: 80%; display: inline-block; }
