@@ -317,7 +317,7 @@ p {
     transition: transform 0.3s ease;
 }
 
-.nav-dropdown:hover .nav-dropbtn::after,
+.nav-dropbtn:hover::after,
 .nav-dropdown.open .nav-dropbtn::after {
     transform: scaleX(1);
 }
@@ -338,7 +338,7 @@ p {
     position: absolute;
     top: calc(100% + 10px);
     left: 50%;
-    transform: translateX(-50%) translateY(8px);
+    transform: translateX(-50%) translateY(6px);
     min-width: 190px;
     background: var(--bg-card, rgba(20, 20, 30, 0.95));
     border: 1px solid var(--glass-border);
@@ -348,18 +348,38 @@ p {
     margin: 0;
     opacity: 0;
     visibility: hidden;
-    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+    /* Fermeture : visibility attend la fin du fondu pour rester cliquable jusqu'au bout */
+    transition: opacity 0.16s ease, transform 0.16s ease, visibility 0s linear 0.16s;
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     z-index: 1001;
 }
 
-.nav-dropdown:hover .nav-dropdown-menu,
-.nav-dropdown.open .nav-dropdown-menu {
+/* Ouverture pilotée par nav-dropdown.js (.open). :focus-within reste un
+   filet de sécurité au clavier si le script ne se charge pas. */
+.nav-dropdown.open .nav-dropdown-menu,
+.nav-dropdown:not([data-dd-wired]):focus-within .nav-dropdown-menu {
     opacity: 1;
     visibility: visible;
     transform: translateX(-50%) translateY(0);
+    transition: opacity 0.16s ease, transform 0.16s ease, visibility 0s;
+}
+
+/* Pont invisible entre le bouton et le menu : la souris peut descendre
+   (même en diagonale) sans traverser de vide qui fermerait le menu. */
+.nav-dropdown-menu::before {
+    content: "";
+    position: absolute;
+    left: -24px;
+    right: -24px;
+    top: -11px;   /* = l'écart de 10px sous le bouton, sans le chevaucher */
+    height: 11px;
+}
+
+.nav-dropdown-menu a:focus-visible {
+    outline: 2px solid var(--accent-fill);
+    outline-offset: -2px;
 }
 
 .nav-dropdown-menu a {
@@ -402,6 +422,8 @@ p {
         display: block;
         transform: none;
     }
+
+    .nav-dropdown-menu::before { display: none; }
 
     .nav-dropbtn {
         width: 100%;
