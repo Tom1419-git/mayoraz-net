@@ -82,3 +82,12 @@ kbd {
 
 .game-container:fullscreen { display: flex; flex-direction: column; justify-content: center; align-items: center; background: var(--bg-main, #0f172a); }
 .game-container:fullscreen #gameCanvas { width: auto; height: 100vh; max-width: 100%; object-fit: contain; }
+
+/* DA Suisse : en-tête et contrôles sans styles inline */
+.game-links { margin: 22px 0 0; }
+.score-right { display: flex; gap: 15px; align-items: center; }
+#fullscreen-btn { background: none; border: 0; padding: 0; display: flex; align-items: center; color: var(--accent-ink); cursor: pointer; }
+.game-overlay p[data-i18n="Appuyez sur Espace"] { margin-bottom: 20px; }
+.difficulty-selector { margin: 15px 0; display: flex; gap: 10px; justify-content: center; }
+.diff-btn { padding: 6px 16px; border-radius: var(--radius-sm); border: 1px solid var(--accent-fill); background: transparent; color: var(--accent-ink); font: inherit; cursor: pointer; }
+.diff-btn.active { background: var(--accent-fill); color: var(--on-accent); }
