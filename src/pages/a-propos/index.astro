@@ -1,118 +1,117 @@
 ---
-import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
+
+const description = "Thomas Mayoraz, apprenti informaticien (voie Infra avec Maturité) à l'ETML de Lausanne : parcours, compétences et homelab de niveau production.";
+
+const skills = [
+  { k: 'Réseau', title: 'Administration Réseau & Serveurs', level: 90 },
+  { k: 'Matériel', title: 'Hardware, Montage PC & Dépannage', level: 95 },
+  { k: 'Systèmes', title: 'Systèmes, Sécurité & Haute Disponibilité', level: 85 },
+  { k: 'Code', title: 'Développement & Automatisation (Python, CI/CD)', level: 75 },
+];
+
+const secrets = [
+  { k: 'Konami Code :', html: false, v: 'Haut, Haut, Bas, Bas, Gauche, Droite, Gauche, Droite, B, A' },
+  { k: 'Terminal caché :', html: true, v: "Appuyez sur <code>Shift + F10</code> n'importe où sur le site" },
+];
 ---
 
-<Layout title="À Propos - Thomas Mayoraz | Services Informatiques Lausanne" description="Découvrez mon parcours, mes compétences et ma passion pour l'informatique. Thomas Mayoraz, expert en services informatiques à Lausanne." cssFile="/media/css/a-propos.css">
-    <div class="wm-container" style="padding-top: 60px;">
-        <header style="margin-bottom: 40px; text-align: center;">
-            <div class="profile-section">
-                <p class="wm-section-eyebrow" data-i18n="Apprenti informaticien passionné">Apprenti informaticien passionné</p>
-                <h1 class="wm-section-title" data-i18n="À propos de moi">À propos de <span class="accent">moi</span></h1>
-                <a class="btn-outline" href="/" style="display: inline-flex; margin-top: 10px;" data-i18n="← Retour au Portfolio">← Retour au Portfolio</a>
-            </div>
-        </header>
+<Layout title="À propos — Thomas Mayoraz" description={description} cssFile="/media/css/a-propos.css">
 
-        <main>
-           <section class="wm-card" style="padding: 40px; max-width: 800px; margin: 0 auto 60px;">
-                <p id="about-intro" style="font-size: 1.1rem; line-height: 1.7; color: var(--text-heading); margin-bottom: 20px;">
-                    <span data-i18n="Bonjour ! Je m'appelle Thomas Mayoraz, j'ai ">Bonjour ! Je m'appelle Thomas Mayoraz, j'ai </span><span id="dynamic-age" class="accent" style="font-weight: 700;">17</span><span data-i18n=" ans et je suis actuellement en "> ans et je suis actuellement en </span><span id="dynamic-year" class="accent" style="font-weight: 700;">3ème</span><span data-i18n=" année d'apprentissage informaticien (voie Infra avec Maturité) à l'ETML à Lausanne. Passionné par l'informatique depuis tout petit, j'ai décidé de faire de cette passion un métier."> année d'apprentissage informaticien (voie Infra avec Maturité) à l'ETML à Lausanne. Passionné par l'informatique depuis tout petit, j'ai décidé de faire de cette passion un métier.</span>
-                </p>
-
-                <p style="color: var(--text-muted); line-height: 1.7; margin-bottom: 20px;" data-i18n="Mon parcours scolaire à l'ETML m'a permis d'acquérir des bases solides en programmation, administration réseau, gestion de bases de données et montage PC. Mais ce n'est qu'un début : je continue à apprendre chaque jour grâce à mes projets personnels, mes lectures techniques et mes collaborations.">Mon parcours scolaire à l'ETML m'a permis d'acquérir des bases solides en programmation, administration réseau, gestion de bases de données et montage PC. Mais ce n'est qu'un début : je continue à apprendre chaque jour grâce à mes projets personnels, mes lectures techniques et mes collaborations.</p>
-
-                <p style="color: var(--text-muted); line-height: 1.7; margin-bottom: 20px;" data-i18n-html="En dehors de l'école, je conçois et j'exploite un <strong style='color: var(--accent);'>homelab de niveau production</strong> : une vingtaine de conteneurs sur Proxmox, un VPS d'entrée relié par NetBird, une connexion unique Authentik avec passkeys, des sauvegardes chiffrées testées automatiquement et des bascules de secours qui ont déjà servi en vraie panne. J'y ai développé <strong style='color: var(--accent);'>Vektor</strong>, un assistant IA qui pilote cette infrastructure en langage naturel (LLM local, double confirmation obligatoire, déploiement continu), et Sonora, un lecteur de musique web écrit en Rust.">En dehors de l'école, je conçois et j'exploite un <strong style="color: var(--accent);">homelab de niveau production</strong> : une vingtaine de conteneurs sur Proxmox, un VPS d'entrée relié par NetBird, une connexion unique Authentik avec passkeys, des sauvegardes chiffrées testées automatiquement et des bascules de secours qui ont déjà servi en vraie panne. J'y ai développé <strong style="color: var(--accent);">Vektor</strong>, un assistant IA qui pilote cette infrastructure en langage naturel (LLM local, double confirmation obligatoire, déploiement continu), et Sonora, un lecteur de musique web écrit en Rust.</p>
-
-                <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px;">
-                    <a href="/homelab/" style="display: inline-block; padding: 6px 12px; background: rgba(var(--accent-rgb), 0.10); border: 1px solid rgba(var(--accent-rgb), 0.30); border-radius: 6px; color: var(--accent); font-size: 0.85rem; font-weight: 500; text-decoration: none;" data-i18n="Découvrir mon homelab">Découvrir mon homelab</a>
-                    <a href="https://github.com/Tom1419-git/vektor" target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 6px 12px; background: rgba(var(--accent-rgb), 0.10); border: 1px solid rgba(var(--accent-rgb), 0.30); border-radius: 6px; color: var(--accent); font-size: 0.85rem; font-weight: 500; text-decoration: none;" data-i18n="Vektor sur GitHub">Vektor sur GitHub</a>
-                </div>
-
-                <div class="info-box" style="background: rgba(var(--accent-rgb), 0.08); border: 1px solid rgba(var(--accent-rgb), 0.22); padding: 20px; border-radius: 8px;">
-                    <strong style="color: var(--accent); display: inline-flex; align-items: center; gap: 8px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg><span data-i18n="Pour les curieux et les terminaux-addicts :">Pour les curieux et les terminaux-addicts :</span></strong><br>
-                    <span style="color: var(--text-muted); font-size: 0.9rem;" data-i18n="Essayez cette commande dans votre terminal :">Essayez cette commande dans votre terminal :</span> <br>
-                    <code style="display: block; margin-top: 10px; background: var(--term-bg); padding: 10px; border-radius: 4px; color: var(--term-text); border: 1px solid var(--glass-border); font-family: monospace;">curl https://mayoraz-net.ch/api/cv.json</code>
-                </div>
-            </section>
-
-            <section class="wm-features" style="padding: 0; max-width: 800px; margin: 0 auto 60px;">
-                <p class="wm-section-eyebrow" data-i18n="Expertise">Expertise</p>
-                <h2 class="wm-section-title" data-i18n="Mes Compétences">Mes <span class="accent">Compétences</span></h2>
-                
-                <div class="wm-features-grid" style="grid-template-columns: 1fr; gap: 4px; margin-top: 40px;">
-                    <div class="wm-feature-card" style="padding: 24px 30px; display: flex; align-items: center; justify-content: space-between;">
-                        <h3 style="margin: 0; font-size: 1rem; display: flex; align-items: center; gap: 10px;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0;"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span data-i18n="Administration Réseau & Serveurs">Administration Réseau & Serveurs</span></h3>
-                        <span style="color: var(--accent); font-weight: 900; font-size: 1.2rem;">90%</span>
-                    </div>
-                    <div class="wm-feature-card" style="padding: 24px 30px; display: flex; align-items: center; justify-content: space-between;">
-                        <h3 style="margin: 0; font-size: 1rem; display: flex; align-items: center; gap: 10px;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0;"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg><span data-i18n="Hardware, Montage PC & Dépannage">Hardware, Montage PC & Dépannage</span></h3>
-                        <span style="color: var(--accent); font-weight: 900; font-size: 1.2rem;">95%</span>
-                    </div>
-                    <div class="wm-feature-card" style="padding: 24px 30px; display: flex; align-items: center; justify-content: space-between;">
-                        <h3 style="margin: 0; font-size: 1rem; display: flex; align-items: center; gap: 10px;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0;"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span data-i18n="Systèmes, Sécurité &amp; Haute Disponibilité">Systèmes, Sécurité &amp; Haute Disponibilité</span></h3>
-                        <span style="color: var(--accent); font-weight: 900; font-size: 1.2rem;">85%</span>
-                    </div>
-                    <div class="wm-feature-card" style="padding: 24px 30px; display: flex; align-items: center; justify-content: space-between;">
-                        <h3 style="margin: 0; font-size: 1rem; display: flex; align-items: center; gap: 10px;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0;"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg><span data-i18n="Développement &amp; Automatisation (Python, CI/CD)">Développement &amp; Automatisation (Python, CI/CD)</span></h3>
-                        <span style="color: var(--accent); font-weight: 900; font-size: 1.2rem;">75%</span>
-                    </div>
-                </div>
-            </section>
-
-            <section class="wm-bento" style="padding: 0; max-width: 800px; margin: 0 auto 60px;">
-                <div class="wm-bento-grid" style="grid-template-columns: 1fr; margin-top: 0;">
-                    <a href="/contact/" class="wm-bento-cell col-12" style="background:rgba(var(--accent-rgb), 0.08);border-color:rgba(var(--accent-rgb), 0.2); text-align: center; padding: 40px; align-items: center;">
-                        <div class="cell-title" style="font-size: 1.5rem; margin-bottom: 10px;" data-i18n="Prêt à collaborer ?">Prêt à collaborer ?</div>
-                        <div class="cell-desc" style="margin-bottom: 24px; max-width: 600px; text-align: center;" data-i18n="Contactez-moi dès maintenant pour discuter de votre projet informatique, que ce soit un site web, un montage PC ou une assistance technique.">Contactez-moi dès maintenant pour discuter de votre projet informatique, que ce soit un site web, un montage PC ou une assistance technique.</div>
-                        <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
-                            <span class="btn-accent" data-i18n="Me Contacter">Me Contacter</span>
-                            <span class="btn-outline" data-i18n="Mon LinkedIn">Mon LinkedIn</span>
-                        </div>
-                    </a>
-                </div>
-            </section>
-
-            <section class="wm-card" style="max-width: 800px; margin: 0 auto 60px; padding: 30px;">
-                <p class="wm-section-eyebrow" style="text-align: left; margin-bottom: 10px;" data-i18n="Secrets">Secrets</p>
-                <h3 style="margin-bottom: 16px; font-size: 1.1rem; color: var(--text-heading); display: flex; align-items: center; gap: 8px;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/><circle cx="12" cy="12" r="10"/></svg><span data-i18n="Secrets & Easter Eggs">Secrets & Easter Eggs</span></h3>
-                <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 16px;" data-i18n="Ce site cache quelques secrets pour les plus curieux :">Ce site cache quelques secrets pour les plus curieux :</p>
-                <ul style="list-style-type: none; padding: 0; display: flex; flex-direction: column; gap: 10px;">
-                    <li style="font-size: 0.85rem; color: var(--text-muted);"><strong style="color: var(--text-main);" data-i18n="Konami Code :">Konami Code :</strong> <span data-i18n="Haut, Haut, Bas, Bas, Gauche, Droite, Gauche, Droite, B, A">Haut, Haut, Bas, Bas, Gauche, Droite, Gauche, Droite, B, A</span></li>
-                    <li style="font-size: 0.85rem; color: var(--text-muted);"><strong style="color: var(--text-main);" data-i18n="Terminal caché :">Terminal caché :</strong> <span data-i18n-html="Appuyez sur <code>Shift + F10</code> n'importe où sur le site">Appuyez sur <code>Shift + F10</code> n'importe où sur le site</span></li>
-                    <li style="font-size: 0.85rem; color: var(--text-muted);"><strong style="color: var(--text-main);" data-i18n="API :">API :</strong> <code style="background: var(--term-bg); color: var(--term-text); padding: 2px 6px; border-radius: 4px; border: 1px solid var(--glass-border);">curl https://mayoraz-net.ch/api/cv.json</code></li>
-                </ul>
-            </section>
-        </main>
+  <section class="sw-section page-intro ap-intro">
+    <div>
+      <p class="sw-eyebrow">// <span data-i18n="À propos">À propos</span></p>
+      <h1 class="sw-title page-title" data-i18n-html="Salut, moi c'est Thomas.<br><span class='hero-dim'>Apprenti informaticien.</span>">Salut, moi c'est Thomas.<br><span class="hero-dim">Apprenti informaticien.</span></h1>
+      <p class="sw-lead" data-i18n="Apprenti informaticien passionné, à l'ETML de Lausanne. Des sites web, des PC montés à la main et un homelab que j'exploite comme une vraie infra.">Apprenti informaticien passionné, à l'ETML de Lausanne. Des sites web, des PC montés à la main et un homelab que j'exploite comme une vraie infra.</p>
     </div>
-    
-    <Fragment slot="scripts">
-        <script type="application/ld+json" is:inline>
+    <div class="about-mark" aria-hidden="true">
+      <span class="am-letters">TM<em>.</em></span>
+      <span class="am-meta">Lausanne<br>46.52° N · 6.63° E</span>
+    </div>
+  </section>
 
-    {
+  <!-- 01 — Parcours -->
+  <section class="sw-section sw-band" aria-labelledby="path-title">
+    <div class="sw-head">
+      <div>
+        <p class="sw-eyebrow">01 — <span data-i18n="Parcours">Parcours</span></p>
+        <h2 class="sw-title" id="path-title" data-i18n="D'où je viens">D'où je viens</h2>
+      </div>
+    </div>
+    <div class="ap-text">
+      <p class="ap-first" id="about-intro">
+        <span data-i18n="Bonjour ! Je m'appelle Thomas Mayoraz, j'ai ">Bonjour ! Je m'appelle Thomas Mayoraz, j'ai </span><strong id="dynamic-age">17</strong><span data-i18n=" ans et je suis actuellement en "> ans et je suis actuellement en </span><strong id="dynamic-year">3ème</strong><span data-i18n=" année d'apprentissage informaticien (voie Infra avec Maturité) à l'ETML à Lausanne. Passionné par l'informatique depuis tout petit, j'ai décidé de faire de cette passion un métier."> année d'apprentissage informaticien (voie Infra avec Maturité) à l'ETML à Lausanne. Passionné par l'informatique depuis tout petit, j'ai décidé de faire de cette passion un métier.</span>
+      </p>
+      <p data-i18n="Mon parcours scolaire à l'ETML m'a permis d'acquérir des bases solides en programmation, administration réseau, gestion de bases de données et montage PC. Mais ce n'est qu'un début : je continue à apprendre chaque jour grâce à mes projets personnels, mes lectures techniques et mes collaborations.">Mon parcours scolaire à l'ETML m'a permis d'acquérir des bases solides en programmation, administration réseau, gestion de bases de données et montage PC. Mais ce n'est qu'un début : je continue à apprendre chaque jour grâce à mes projets personnels, mes lectures techniques et mes collaborations.</p>
+      <p data-i18n-html="En dehors de l'école, je conçois et j'exploite un <strong>homelab de niveau production</strong> : une vingtaine de conteneurs sur Proxmox, un VPS d'entrée relié par NetBird, une connexion unique Authentik avec passkeys, des sauvegardes chiffrées testées automatiquement et des bascules de secours qui ont déjà servi en vraie panne. J'y ai développé <strong>Vektor</strong>, un assistant IA qui pilote cette infrastructure en langage naturel (LLM local, double confirmation obligatoire, déploiement continu), et Sonora, un lecteur de musique web écrit en Rust.">En dehors de l'école, je conçois et j'exploite un <strong>homelab de niveau production</strong> : une vingtaine de conteneurs sur Proxmox, un VPS d'entrée relié par NetBird, une connexion unique Authentik avec passkeys, des sauvegardes chiffrées testées automatiquement et des bascules de secours qui ont déjà servi en vraie panne. J'y ai développé <strong>Vektor</strong>, un assistant IA qui pilote cette infrastructure en langage naturel (LLM local, double confirmation obligatoire, déploiement continu), et Sonora, un lecteur de musique web écrit en Rust.</p>
+      <div class="ap-links">
+        <a class="sw-btn sw-btn--primary" href="/homelab/"><span data-i18n="Découvrir mon homelab">Découvrir mon homelab</span> →</a>
+        <a class="sw-btn" href="https://github.com/Tom1419-git/vektor" target="_blank" rel="noopener noreferrer"><span data-i18n="Vektor sur GitHub">Vektor sur GitHub</span> ↗</a>
+      </div>
+    </div>
+  </section>
 
-        "@context": "https://schema.org",
+  <!-- 02 — Compétences -->
+  <section class="sw-section" aria-labelledby="skills-title">
+    <div class="sw-head">
+      <div>
+        <p class="sw-eyebrow">02 — <span data-i18n="Expertise">Expertise</span></p>
+        <h2 class="sw-title" id="skills-title" data-i18n="Mes Compétences">Mes Compétences</h2>
+      </div>
+    </div>
+    <ul class="skills">
+      {skills.map((s) => (
+        <li class="skill">
+          <span class="skill-k" data-i18n={s.k}>{s.k}</span>
+          <span class="skill-t" data-i18n={s.title}>{s.title}</span>
+          <svg class="skill-bar" aria-hidden="true" preserveAspectRatio="none"><rect class="skill-track" width="100%" height="100%" /><rect class="skill-fill" width={`${s.level}%`} height="100%" /></svg>
+          <span class="skill-v">{s.level}%</span>
+        </li>
+      ))}
+    </ul>
+  </section>
 
-        "@type": "Person",
+  <!-- 03 — Secrets -->
+  <section class="sw-section sw-band" aria-labelledby="secrets-title">
+    <div class="sw-head">
+      <div>
+        <p class="sw-eyebrow">03 — <span data-i18n="Secrets">Secrets</span></p>
+        <h2 class="sw-title" id="secrets-title" data-i18n="Secrets & Easter Eggs">Secrets & Easter Eggs</h2>
+        <p class="sw-lead" data-i18n="Ce site cache quelques secrets pour les plus curieux :">Ce site cache quelques secrets pour les plus curieux :</p>
+      </div>
+    </div>
+    <dl class="details">
+      {secrets.map((s) => (
+        <div class="detail">
+          <dt><span class="detail-t" data-i18n={s.k}>{s.k}</span></dt>
+          <dd>{s.html ? <p data-i18n-html={s.v} set:html={s.v} /> : <p data-i18n={s.v}>{s.v}</p>}</dd>
+        </div>
+      ))}
+      <div class="detail">
+        <dt>
+          <span class="detail-k" data-i18n="Pour les curieux et les terminaux-addicts :">Pour les curieux et les terminaux-addicts :</span>
+          <span class="detail-t" data-i18n="API :">API :</span>
+        </dt>
+        <dd>
+          <p data-i18n="Essayez cette commande dans votre terminal :">Essayez cette commande dans votre terminal :</p>
+          <pre class="ap-term"><code><span class="ap-prompt" aria-hidden="true">$ </span>curl https://mayoraz-net.ch/api/cv.json</code></pre>
+        </dd>
+      </div>
+    </dl>
 
-        "name": "Thomas Mayoraz",
+    <aside class="site-ask">
+      <div>
+        <h2 data-i18n="Prêt à collaborer ?">Prêt à collaborer ?</h2>
+        <p data-i18n="Un projet, une question ou juste envie d'échanger : écrivez-moi.">Un projet, une question ou juste envie d'échanger : écrivez-moi.</p>
+      </div>
+      <div class="ap-links">
+        <a class="sw-btn sw-btn--accent" href="/contact/"><span data-i18n="Me Contacter">Me Contacter</span> →</a>
+        <a class="sw-btn" href="https://www.linkedin.com/in/thomas-mayoraz-it/" target="_blank" rel="noopener noreferrer"><span data-i18n="Mon LinkedIn">Mon LinkedIn</span> ↗</a>
+      </div>
+    </aside>
+  </section>
 
-        "jobTitle": "Apprenti Informatique",
-
-        "url": "https://mayoraz-net.ch",
-
-        "sameAs": ["https://github.com/Tom1419-git", "https://www.linkedin.com/in/thomas-mayoraz/"],
-
-        "worksFor": {
-
-            "@type": "Organization",
-
-            "name": "ETML Lausanne"
-
-        }
-
-    }
-
-    </script>
+  <Fragment slot="scripts">
     <script is:inline>
       function updateDynamicText() {
         const ageSpan = document.getElementById('dynamic-age');
@@ -123,11 +122,9 @@ import Layout from '../../layouts/Layout.astro';
         const today = new Date();
         let age = today.getFullYear() - birthDate.getFullYear();
         const m = today.getMonth() - birthDate.getMonth();
-        if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
-            age--;
-        }
-        
-        // Année scolaire : commence en août. 1ère = 2024-2025, 2ème = 2025-2026, 3ème = 2026-2027, 4ème = 2027-2028
+        if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) age--;
+
+        // Année scolaire : commence en août. 1ère = 2024-2025 … 4ème = 2027-2028
         const startApprenticeship = new Date('2024-08-01');
         const schoolYearStart = today.getMonth() >= 7 ? today.getFullYear() : today.getFullYear() - 1;
         let year = schoolYearStart - startApprenticeship.getFullYear() + 1;
@@ -135,20 +132,17 @@ import Layout from '../../layouts/Layout.astro';
         if (year < 1) year = 1;
 
         const currentLang = localStorage.getItem('site_lang') || 'FR';
-
         ageSpan.textContent = age;
-        
         if (currentLang === 'EN') {
-            yearSpan.textContent = year === 1 ? '1st' : year === 2 ? '2nd' : year === 3 ? '3rd' : '4th';
+          yearSpan.textContent = year === 1 ? '1st' : year === 2 ? '2nd' : year === 3 ? '3rd' : '4th';
         } else if (currentLang === 'DE') {
-            yearSpan.textContent = year + '.';
+          yearSpan.textContent = year + '.';
         } else {
-            yearSpan.textContent = year === 1 ? '1ère' : year + 'ème';
+          yearSpan.textContent = year === 1 ? '1ère' : year + 'ème';
         }
       }
-
       document.addEventListener('astro:page-load', updateDynamicText);
       document.addEventListener('languageChanged', updateDynamicText);
     </script>
-    </Fragment>
+  </Fragment>
 </Layout>

@@ -11,10 +11,6 @@
 .lab-facts dd small { font-size: .9rem; font-weight: 500; color: var(--muted); letter-spacing: 0; }
 .lab-intro-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
 
-/* Étiquettes */
-.tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 16px 0 0; }
-.tags li { font-family: var(--font-mono); font-size: .74rem; color: var(--text); padding: 4px 9px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--card); }
-
 /* 01 — Schéma d'architecture : nœuds reliés par une ligne, la maison en accent */
 .arch { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 28px; counter-reset: arch; }
 .arch-node { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 20px; background: var(--card); border: 1px solid var(--line-strong); border-radius: var(--radius); }
@@ -77,15 +73,6 @@
 .vektor-points strong { color: var(--head); }
 .vektor-points p { margin: 8px 0 0; font-size: .92rem; color: var(--muted); line-height: 1.55; }
 
-/* 05 — Détails */
-.details { margin: 0; border-top: 1px solid var(--head); }
-.detail { display: grid; grid-template-columns: 300px 1fr; gap: 32px; padding: 26px 0; border-bottom: 1px solid var(--line); }
-.detail dt { display: flex; flex-direction: column; gap: 4px; }
-.detail-k { font-family: var(--font-mono); font-size: .76rem; color: var(--accent-ink); }
-.detail-t { font-size: 1.15rem; font-weight: 600; letter-spacing: -0.02em; color: var(--head); }
-.detail dd { margin: 0; }
-.detail dd p { margin: 0; color: var(--text); line-height: 1.65; max-width: 70ch; }
-
 /* Technologies */
 .lab-tech { padding-top: 64px; }
 .tech { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 1.25rem; font-weight: 500; letter-spacing: -0.02em; color: var(--head); }
@@ -104,7 +91,6 @@
   .lab-facts { grid-template-columns: repeat(2, 1fr); }
   .lab-facts div { padding-bottom: 12px; }
   .arch-notes, .svc, .vektor-points { grid-template-columns: 1fr; }
-  .detail { grid-template-columns: 1fr; gap: 12px; }
   .flow-step { grid-template-columns: 44px 1fr; gap: 14px; }
   .flow-n { width: 44px; }
   .flow-step::before { left: 21px; }
