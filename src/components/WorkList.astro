@@ -11,10 +11,12 @@ interface Item {
   link?: { href: string; label: string; download?: boolean; external?: boolean };
 }
 const { items } = Astro.props as { items: Item[] };
+// Ancre stable par projet (liens directs et résultats de la recherche).
+const slug = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 ---
 <dl class="details work-list">
   {items.map((p) => (
-    <div class="detail">
+    <div class="detail" id={slug(p.title)}>
       <dt>
         <span class="detail-k"><span data-i18n={p.kind}>{p.kind}</span> · <span data-i18n={p.date}>{p.date}</span></span>
         <span class="detail-t" data-i18n={p.title}>{p.title}</span>

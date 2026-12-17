@@ -40,21 +40,29 @@
         return indexPromise;
     }
 
-    /** Découpe une page en sections navigables (titre de page + h2/h3). */
+    /** Texte d'un fragment, avec un espace entre éléments (le document parsé n'a pas de mise en page). */
+    function textOf(node) {
+        const parts = [];
+        const w = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+        while (w.nextNode()) parts.push(w.currentNode.nodeValue);
+        return parts.join(' ').replace(/\s+/g, ' ').replace(/ ([,.:;!?)])/g, '$1').trim();
+    }
+
+    /** Découpe une page en sections navigables (titre de page + h2/h3, projets et guides). */
     function extractSections(doc, pageMeta) {
         doc.querySelectorAll('script, style, nav, footer, noscript').forEach(n => n.remove());
         const sections = [];
         const main = doc.querySelector('main') || doc.body;
         const pageTitle = main.querySelector('h1')?.textContent.trim() || pageMeta.title;
 
-        const pushSection = (heading, el) => {
+        const pushSection = (heading, el, hash = '') => {
             const text = (el?.innerText || main.innerText || '')
                 .replace(/\s+/g, ' ').trim();
             if (text.length < 40) return;
             const crumbs = [pageMeta.title];
             if (heading && heading !== pageTitle) crumbs.push(heading);
             sections.push({
-                url: pageMeta.url,
+                url: pageMeta.url + hash,
                 title: heading || pageTitle,
                 crumbs: crumbs.join(' › '),
                 kind: pageMeta.kind || 'page',
@@ -65,15 +73,24 @@
             });
         };
 
-        const heads = main.querySelectorAll('h2, h3');
+        // Titres de section, plus les titres de projet (.detail-t) et de guide (.tuto-title) :
+        // chaque projet et chaque guide devient un résultat à part.
+        const HEADS = 'h2, h3, .detail-t, summary .tuto-title';
+        const heads = [...main.querySelectorAll(HEADS)];
         if (heads.length > 1) {
-            heads.forEach(h => {
-                let buf = '';
-                let n = h.nextElementSibling;
-                while (n && !/^(H2|H3)$/.test(n.tagName)) { buf += ' ' + n.innerText; n = n.nextElementSibling; }
+            heads.forEach((h, i) => {
+                // Contenu = tout ce qui se trouve entre ce titre et le suivant, dans l'ordre
+                // du document (les titres Suisse sont dans un bloc à part, pas frères du contenu).
+                // Un projet ou un guide commence à son bloc entier (étiquette comprise), pas à son titre.
+                const box = (el) => el.closest('details[id], .detail[id]') || el;
+                const range = doc.createRange();
+                range.setStartBefore(box(h));
+                if (heads[i + 1]) range.setEndBefore(box(heads[i + 1]));
+                else range.setEndAfter(main.lastChild || main);
                 const wrap = document.createElement('div');
-                wrap.innerText = h.textContent + ' ' + buf;
-                pushSection(h.textContent.trim(), wrap);
+                wrap.innerText = textOf(range.cloneContents());
+                const anchor = h.closest('details[id], .detail[id]');
+                pushSection(h.textContent.trim(), wrap, anchor ? '#' + anchor.id : '');
             });
         } else {
             pushSection(pageTitle, main);
