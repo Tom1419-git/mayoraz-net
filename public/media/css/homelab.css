@@ -99,3 +99,4 @@
   .tech { font-size: 1.05rem; }
 }
 @media (prefers-reduced-motion: reduce) { .live-dot { animation: none; } }
+.lab-tuto { display: inline-block; margin-top: 14px; font-size: .9rem; }

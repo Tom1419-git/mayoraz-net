@@ -1,7 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 
-const description = "Des guides tirés de mon homelab : exposer un service sans ouvrir de port, mettre un SSO Authentik devant une app, sauvegarder et tester la restauration, éteindre le serveur la nuit, des alertes qui ne spamment pas.";
+const description = "Des guides tirés de mon homelab : exposer un service sans ouvrir de port, SSO Authentik et passkeys, DNS chiffré, sauvegardes testées, mises à jour automatiques avec retour arrière, alertes et certificats, serveur éteint la nuit.";
 
 // Ma stack en un coup d'œil : le contexte de tous les guides.
 const stack = [
@@ -73,6 +73,19 @@ curl -sI http://192.168.1.20:8096 | head -1` },
         check: "Je garde toujours une porte de secours locale : <code>root@pam</code> sur Proxmox, <code>/login?disableAutoLogin=true</code> sur Grafana, la connexion par mot de passe sur Immich. Si le SSO tombe, je ne suis jamais enfermé dehors.",
       },
       {
+        id: 'passkey', k: 'Authentik · Passkey',
+        q: 'Comment je me connecte avec une passkey, sans retaper mon mot de passe à chaque visite ?',
+        lead: "Au début, Authentik me redemandait de me connecter à chaque fermeture du navigateur. Maintenant, la <strong>passkey</strong> (Face ID sur l'iPhone, empreinte sur le Mac) est proposée dès la première page, et un appareil de confiance reste connecté jusqu'à un an. Chaque appareil reste révocable à distance.",
+        steps: [
+          "Dans l'étape d'identification, brancher l'étape de validation WebAuthn : la passkey est alors proposée tout de suite, avec le remplissage automatique du navigateur.",
+          "Ajouter une politique qui <strong>saute l'étape mot de passe</strong> quand la personne s'est identifiée avec une passkey.",
+          "Activer « Rester connecté ? » sur l'étape de connexion, avec une durée d'un an : oui = session longue, non = fermée avec le navigateur.",
+          "Dans mon portail, un onglet liste les sessions de chaque compte (« Cet appareil », navigateur, IP) : je peux renommer, limiter la durée ou déconnecter un appareil, et je suis prévenu sur Telegram quand un nouvel appareil est mémorisé.",
+        ],
+        trap: "La politique « sauter si passkey » ne faisait rien : la liaison de l'étape mot de passe était en mode <strong>any</strong>, et la politique par défaut, toujours vraie, l'emportait. En mode <strong>all</strong>, les deux doivent être d'accord et le saut fonctionne.",
+        check: "Un appareil mémorisé n'est pas identifié par son adresse MAC (invisible à travers Internet) mais par sa session Authentik : un cookie aléatoire, vérifié côté serveur et révocable. Testé avec un compte jetable : détection, alerte, expiration forcée, session bien supprimée.",
+      },
+      {
         id: 'dns-double', k: 'AdGuard Home',
         q: 'Comment le DNS de la maison survit au redémarrage du Raspberry Pi ?',
         lead: "Si le DNS tombe, « Internet ne marche plus » pour tout le monde. J'ai donc deux <strong>AdGuard Home</strong> : le principal sur le Raspberry Pi (DNS et DHCP), et un secours dans un conteneur sur Proxmox. Les appareils reçoivent les deux adresses DNS par le DHCP.",
@@ -94,6 +107,25 @@ dig @192.168.1.3 doubleclick.net +short   # doit répondre 0.0.0.0` },
         ],
         trap: "AdGuard est plus strict que dnsmasq sur le format des paquets DHCP. Ma sonde de surveillance annonçait une longueur d'option fausse : dnsmasq la tolérait, AdGuard la rejetait (<code>buffer too short</code>). Après une bascule, relire les journaux même si « tout marche ».",
         check: "Une sonde vérifie toutes les quelques minutes qu'un domaine normal résout et qu'un domaine de pub est bloqué, sur les deux nœuds, et une autre alerte si un serveur DHCP inconnu répond sur le réseau.",
+      },
+      {
+        id: 'dns-chiffre', k: 'DoH · DoT',
+        q: 'Comment je chiffre mes requêtes DNS, à la maison et en déplacement ?',
+        lead: "Une requête DNS en clair dit à qui l'écoute chaque site visité. Chez moi, elle est chiffrée à chaque étape où c'est possible : de mes serveurs vers Internet, et de mes appareils vers mes serveurs.",
+        steps: [
+          "<strong>Vers Internet</strong> : le résolveur local sort en DNS sur HTTPS (DoH) vers un résolveur public, avec un second fournisseur en repli.",
+          "<strong>Sur le réseau local</strong> : AdGuard Home accepte le DNS sur TLS (DoT, port 853) avec un vrai certificat Let's Encrypt, obtenu par le Caddy du VPS pour un nom dédié.",
+          "Un script copie ce certificat chaque semaine vers les deux nœuds AdGuard, vérifie qu'il est valide et qu'il correspond à la clé, puis redémarre un nœud à la fois.",
+          "<strong>En déplacement</strong>, le téléphone passe par NetBird : le DNS du réseau privé le renvoie vers mes AdGuard, avec un résolveur public filtrant en dernier secours.",
+        ],
+        code: [
+          { label: 'Le certificat correspond-il à la clé ?', body: `diff <(openssl x509 -noout -pubkey -in fullchain.pem) \\
+     <(openssl pkey -pubout -in privkey.pem) && echo "OK"` },
+          { label: 'Le DoT répond-il avec un certificat valide ?', body: `openssl s_client -connect 192.168.1.2:853 -servername dot.exemple.ch \\
+  </dev/null 2>/dev/null | grep "Verify return code"` },
+        ],
+        trap: "Sur Android, « DNS privé = dot.exemple.ch » marche parfaitement à la maison… et plus du tout dehors, puisque ce nom ne pointe vers aucun DoT public. Hors de chez moi, c'est NetBird qui fait le travail, pas le DNS privé d'Android.",
+        check: "Deux sondes Uptime Kuma testent le port 853 des deux nœuds, et une autre alerte 14 jours avant l'expiration du certificat.",
       },
     ],
   },
@@ -134,6 +166,31 @@ pct exec 112 -- apt install -y unattended-upgrades` },
         max-file: "3"` },
         ],
         trap: "Sur un stockage LVM-thin, Proxmox laisse allouer plus d'espace que le disque n'en a. Tout va bien jusqu'au jour où plusieurs conteneurs grossissent en même temps. Je surveille le taux de remplissage du pool, pas seulement celui de chaque conteneur.",
+      },
+      {
+        id: 'mises-a-jour', k: 'apt · Docker',
+        q: 'Comment je mets à jour automatiquement, sans me réveiller avec un service cassé ?',
+        lead: "Deux types de mises à jour, deux règles. Les <strong>correctifs de sécurité du système</strong> s'installent seuls partout. Les <strong>images Docker</strong>, elles, ne se mettent à jour seules que sur une liste blanche de services sans risque, avec retour arrière automatique.",
+        steps: [
+          "Sur l'hôte, le VPS et chaque conteneur : <code>unattended-upgrades</code> avec la configuration par défaut (sécurité seulement, pas de redémarrage automatique).",
+          "Le dimanche à l'aube, un script cherche les nouvelles images. Pour les services de la liste blanche, il met à jour un conteneur à la fois.",
+          "Après chaque mise à jour, le conteneur doit tenir <strong>90 secondes</strong> en marche et en bonne santé. Sinon, l'ancienne image est remise en place.",
+          "Les services sensibles ne sont <strong>jamais</strong> mis à jour seuls (SSO, Caddy, bases de données, DNS, photos, coffre de mots de passe) : ils apparaissent dans le résumé Telegram du dimanche, et je décide.",
+        ],
+        code: [
+          { label: '/etc/apt/apt.conf.d/20auto-upgrades', body: `APT::Periodic::Update-Package-Lists "1";
+APT::Periodic::Unattended-Upgrade "1";` },
+          { label: 'Mise à jour avec retour arrière, le principe', body: `ref=$(docker inspect -f '{{.Config.Image}}' app)
+ancienne=$(docker inspect -f '{{.Image}}' app)
+docker compose pull app && docker compose up -d --no-deps app
+sleep 90
+if [ "$(docker inspect -f '{{.State.Health.Status}}' app)" != "healthy" ]; then
+  docker tag "$ancienne" "$ref"          # on remet l'ancienne image
+  docker compose up -d --no-deps app
+fi` },
+        ],
+        trap: "Le fichier de configuration d'apt du VPS contenait des <code>\\n</code> littéraux, collés par erreur : apt l'ignorait sans rien dire, et les mises à jour automatiques ne tournaient pas. Toujours relire le fichier après l'avoir écrit, et vérifier la date du dernier passage.",
+        check: "Le retour arrière a été testé avec un conteneur jetable dont la nouvelle image était volontairement en mauvaise santé : l'ancienne a bien été remise, en bonne santé. Et le serveur ne s'éteint pas la nuit tant qu'une mise à jour est en cours.",
       },
       {
         id: 'disque-plein', k: 'Proxmox · PostgreSQL',
@@ -240,6 +297,25 @@ curl -fsS -m 10 --retry 3 "$HC" >/dev/null` },
         check: "Sur 48 heures, le Pi ratait 118 relevés sur 11 520 : des micro-coupures, jamais 3 minutes d'affilée. La nouvelle règle les ignore, et une vraie panne reste signalée en 3 minutes environ.",
       },
       {
+        id: 'certificats', k: 'Caddy · Let\'s Encrypt',
+        q: 'Comment je sais qu\'un certificat va expirer avant mes visiteurs ?',
+        lead: "Caddy renouvelle seul les certificats Let's Encrypt, 30 jours avant leur fin. Tant que tout marche, on n'y pense plus. Le jour où le renouvellement échoue en silence, on le découvre par l'erreur rouge du navigateur. J'ai donc une alerte indépendante de Caddy.",
+        steps: [
+          "Chaque matin, un script fait le tour de la quarantaine de sites servis par le VPS et lit la date de fin de chaque certificat.",
+          "En dessous de <strong>14 jours</strong>, alerte Telegram. Comme Caddy renouvelle à 30 jours, une alerte veut dire que le renouvellement est bloqué depuis deux semaines.",
+          "Pour que le renouvellement fonctionne derrière Cloudflare, le port 80 du VPS reste ouvert (défi HTTP-01), et Cloudflare est en mode SSL strict.",
+        ],
+        code: [
+          { label: 'Le cœur du contrôle (sur le VPS)', body: `for d in $(cat /etc/cert-check/domaines); do
+  fin=$(openssl s_client -connect 127.0.0.1:443 -servername "$d" </dev/null 2>/dev/null \\
+        | openssl x509 -noout -enddate | cut -d= -f2)
+  jours=$(( ($(date -d "$fin" +%s) - $(date +%s)) / 86400 ))
+  [ "$jours" -lt 14 ] && echo "$d expire dans $jours jours"
+done` },
+        ],
+        trap: "Interroger <code>https://site</code> depuis l'extérieur ne sert à rien derrière Cloudflare : on lit le certificat de Cloudflare, qui est toujours valide. Le contrôle se connecte donc à Caddy <strong>directement</strong> (127.0.0.1, avec le bon nom de site) pour lire le vrai certificat.",
+      },
+      {
         id: 'nuit', k: 'Wake-on-LAN',
         q: 'Comment j\'éteins le serveur la nuit sans rien casser ?',
         lead: "Pour économiser l'électricité, le serveur s'éteint après les sauvegardes de la nuit et se rallume à 10 h. Le <strong>Raspberry Pi</strong>, toujours allumé, le réveille par Wake-on-LAN, et une alarme dans le BIOS sert de plan B.",
@@ -335,10 +411,45 @@ done` }],
   },
 ];
 
+// Données structurées : un HowTo par guide, plus la page et son fil d'Ariane.
+const strip = (h: string) => h.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+const pageUrl = 'https://mayoraz-net.ch/tutoriels/';
+const allTutos = [...groups.flatMap((g) => g.tutos), ...snippets];
+const tutoSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage', '@id': `${pageUrl}#webpage`, url: pageUrl,
+      name: 'Tutoriels — Thomas Mayoraz', description, inLanguage: 'fr',
+      isPartOf: { '@id': 'https://mayoraz-net.ch/#website' },
+      about: { '@id': 'https://mayoraz-net.ch/#person' },
+      breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+      hasPart: allTutos.map((t) => ({ '@id': `${pageUrl}#${t.id}` })),
+    },
+    {
+      '@type': 'BreadcrumbList', '@id': `${pageUrl}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Accueil', item: 'https://mayoraz-net.ch/' },
+        { '@type': 'ListItem', position: 2, name: 'Tutoriels', item: pageUrl },
+      ],
+    },
+    ...allTutos.map((t) => ({
+      '@type': 'HowTo', '@id': `${pageUrl}#${t.id}`, url: `${pageUrl}#${t.id}`,
+      name: t.q, description: strip(t.lead), inLanguage: 'fr',
+      author: { '@id': 'https://mayoraz-net.ch/#person' },
+      step: (t.steps ?? [t.lead]).map((st, i) => ({
+        '@type': 'HowToStep', position: i + 1, text: strip(st), url: `${pageUrl}#${t.id}`,
+      })),
+      ...(t.code ? { tool: t.code.map((c) => ({ '@type': 'HowToTool', name: c.label })) } : {}),
+    })),
+  ],
+};
+
 const toc = groups.map((g) => ({ n: g.n, k: g.k, items: g.tutos.map((t) => ({ id: t.id, q: t.q })) }));
 ---
 
 <Layout title="Tutoriels — Thomas Mayoraz" description={description} cssFile="/media/css/tutoriels.css">
+  <script type="application/ld+json" set:html={JSON.stringify(tutoSchema)} />
 
   <section class="sw-section page-intro">
     <p class="sw-eyebrow">// <span data-i18n="Tutoriels">Tutoriels</span></p>
