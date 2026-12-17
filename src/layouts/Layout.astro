@@ -16,7 +16,7 @@ const {
 	description = "Services informatiques professionnels à Lausanne : développement web, montage PC et dépannage.", 
 	cssFile,
 	robots = "index, follow",
-	ogImage = "https://mayoraz-net.ch/media/img/og-suisse.jpg"
+	ogImage = "https://mayoraz-net.ch/media/img/og-suisse.jpg?v=20261217"
 } = Astro.props;
 
 // Cache-buster: string unique généré à chaque build pour forcer le rafraîchissement du cache navigateur
@@ -32,6 +32,8 @@ const buildHash = Date.now().toString(36);
     <meta name="robots" content={robots}/>
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261108" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png?v=20261217" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png?v=20261217" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico?v=20261108" sizes="any" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261108" />
     <link rel="manifest" href="/manifest.webmanifest?v=20261108" />
@@ -79,6 +81,7 @@ const buildHash = Date.now().toString(36);
       "name": "Thomas Mayoraz",
       "jobTitle": "Développeur & Technicien IT",
       "url": "https://mayoraz-net.ch",
+      "image": "https://mayoraz-net.ch/media/img/og-suisse.jpg",
       "sameAs": [
         "https://github.com/Tom1419-git",
         "https://www.linkedin.com/in/thomas-mayoraz-it"
@@ -89,6 +92,8 @@ const buildHash = Date.now().toString(36);
       "@id": "https://mayoraz-net.ch/#website",
       "url": "https://mayoraz-net.ch",
       "name": "Thomas Mayoraz : Portfolio",
+      "alternateName": "mayoraz-net.ch",
+      "image": "https://mayoraz-net.ch/media/img/og-suisse.jpg",
       "inLanguage": "fr",
       "publisher": { "@id": "https://mayoraz-net.ch/#person" }
     }])}></script>
