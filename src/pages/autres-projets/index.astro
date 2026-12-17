@@ -2,14 +2,49 @@
 import Layout from '../../layouts/Layout.astro';
 import WorkList from '../../components/WorkList.astro';
 
-const description = "Mes projets techniques : plateforme de gestion pour un cabinet dentaire, virtualisation Windows 11 et Ubuntu, script PowerShell de collecte, MQTT sur VM et guides.";
+const description = "Mes autres projets : une app de gestion des tâches et des signatures e-mail pour un bureau d'architectes, une plateforme pour un cabinet dentaire, mes outils maison (facturation, lecteur de musique, contrôle du Mac à distance) et mes rapports de l'ETML.";
 
-const projects = [
+// 01 — Pour des clients
+const clients = [
+  {
+    title: 'Charles Jenny Architecte : gestion des tâches', kind: 'Application web', date: 'Novembre 2026', status: 'EN COURS',
+    text: "Une application pour l'équipe d'un bureau d'architectes : les affaires, leurs tâches et sous-tâches, plusieurs responsables par tâche, des échéances à l'heure près, des rappels et des notifications push jusque sur l'iPhone. Comptes sur invitation, rôles, compte propriétaire verrouillé et règles d'accès en base vérifiées par des tests automatiques. Aux couleurs du bureau.",
+    tags: [{ label: 'Astro' }, { label: 'Supabase' }, { label: 'PostgreSQL' }, { label: 'Cloudflare Workers' }, { label: 'Web Push' }],
+  },
+  {
+    title: 'Charles Jenny Architecte : signatures e-mail', kind: 'Identité', date: 'Octobre 2026',
+    text: "La signature e-mail de toute l'équipe, refaite à partir de la bannière du bureau : un seul gabarit, les infos des six collaborateurs dans un fichier de configuration, et une page d'aperçu avec un bouton « Copier la signature ». Testée sur 29 combinaisons de largeurs et de messageries, ce qui a révélé un vrai bug (Gmail repeignait les liens en bleu), corrigé. Installation sur iPhone documentée.",
+    tags: [{ label: 'HTML e-mail' }, { label: 'JavaScript' }, { label: 'Node.js' }, { label: 'Cloudflare' }],
+  },
   {
     title: 'Cabinet Dentaire Tivoli', kind: 'Plateforme de gestion', date: 'Février 2026',
     text: "Développement d'une solution logicielle complète pour un cabinet dentaire. Réalisation d'une plateforme de gestion des patients et création d'un modèle de facturation automatisé sur mesure pour optimiser l'administration du cabinet.",
     tags: [{ label: 'PHP' }, { label: 'SQL' }, { label: 'Base de données', i18n: true }, { label: 'NAS Synology' }],
   },
+];
+
+// 02 — Mes outils, écrits pour mes propres besoins
+const tools = [
+  {
+    title: 'Sonora, mon lecteur de musique', kind: 'Application web', date: 'Décembre 2026',
+    text: "Le lecteur de musique de la famille, écrit en Rust par-dessus Navidrome : playlists privées par personne, file d'attente, minuteur, import de fichiers par les membres et lecture sur plusieurs appareils. Connexion par le SSO du homelab, et une version de secours sur le VPS qui prend le relais quand la maison ne répond plus.",
+    tags: [{ label: 'Rust' }, { label: 'Navidrome' }, { label: 'Authentik' }],
+    link: { href: '/homelab/', label: 'Voir le homelab' },
+  },
+  {
+    title: 'Factures', kind: 'Application web', date: 'Octobre 2026',
+    text: "Mon application de facturation : devis, factures et QR-factures suisses en PDF, abonnements annuels facturés automatiquement, rappels de paiement à 15 et 30 jours et sauvegarde quotidienne de la base. Connexion par passkey ou double authentification, hébergée dans un conteneur du homelab.",
+    tags: [{ label: 'Astro' }, { label: 'SQLite' }, { label: 'PDFKit' }, { label: 'QR-facture' }, { label: 'Docker' }],
+  },
+  {
+    title: 'Mac Remote', kind: 'Outil', date: 'Octobre 2026',
+    text: "Contrôler mon Mac depuis le navigateur du téléphone : image de l'écran en direct, souris en mode trackpad ou toucher direct, zoom, clavier. Aucun port ouvert : le Mac n'écoute que sur le réseau NetBird, derrière le SSO, avec une phrase secrète et un blocage après plusieurs échecs. Un portail affiche son état et peut le réveiller.",
+    tags: [{ label: 'Python' }, { label: 'FastAPI' }, { label: 'WebSocket' }, { label: 'NetBird' }],
+  },
+];
+
+// 03 — Formation ETML
+const etml = [
   {
     title: 'Virtualisation Win11 & Ubuntu', kind: 'Projet de Virtualisation', date: 'Janvier 2025',
     text: "Rapport complet sur la création et configuration de deux machines virtuelles (Windows 11 et Ubuntu) avec VirtualBox. Guide détaillé d'installation, configuration réseau, partage de fichiers et optimisation des performances.",
@@ -46,20 +81,40 @@ const projects = [
 <Layout title="Autres projets — Thomas Mayoraz" description={description}>
 
   <section class="sw-section page-intro">
-    <p class="sw-eyebrow">// <span data-i18n="Projets techniques">Projets techniques</span></p>
-    <h1 class="sw-title page-title" data-i18n-html="Autres projets,<br><span class='hero-dim'>scripts et guides.</span>">Autres projets,<br><span class="hero-dim">scripts et guides.</span></h1>
-    <p class="sw-lead" data-i18n="Découvrez mes projets techniques incluant de la virtualisation, des scripts PowerShell, des implémentations MQTT et des guides détaillés. Chaque projet est présenté ici en résumé ; la documentation complète est disponible sur simple demande.">Découvrez mes projets techniques incluant de la virtualisation, des scripts PowerShell, des implémentations MQTT et des guides détaillés. Chaque projet est présenté ici en résumé ; la documentation complète est disponible sur simple demande.</p>
+    <p class="sw-eyebrow">// <span data-i18n="Autres projets">Autres projets</span></p>
+    <h1 class="sw-title page-title" data-i18n-html="Ce que je fais<br><span class='hero-dim'>à côté des sites.</span>">Ce que je fais<br><span class="hero-dim">à côté des sites.</span></h1>
+    <p class="sw-lead" data-i18n="Des applications pour des clients, des outils que j'ai écrits pour mes propres besoins, et les projets de ma formation à l'ETML.">Des applications pour des clients, des outils que j'ai écrits pour mes propres besoins, et les projets de ma formation à l'ETML.</p>
   </section>
 
-  <section class="sw-section sw-band" aria-labelledby="other-title">
+  <section class="sw-section sw-band" aria-labelledby="clients-title">
     <div class="sw-head">
       <div>
-        <p class="sw-eyebrow">01 — <span data-i18n="Projets">Projets</span></p>
-        <h2 class="sw-title" id="other-title" data-i18n="Virtualisation, Scripts & Guides Techniques">Virtualisation, Scripts & Guides Techniques</h2>
+        <p class="sw-eyebrow">01 — <span data-i18n="Clients">Clients</span></p>
+        <h2 class="sw-title" id="clients-title" data-i18n="Pour des clients">Pour des clients</h2>
       </div>
     </div>
-    <WorkList items={projects} />
-    <p class="work-next" data-i18n="Nouveaux projets techniques en préparation...">Nouveaux projets techniques en préparation...</p>
+    <WorkList items={clients} />
+  </section>
+
+  <section class="sw-section" aria-labelledby="tools-title">
+    <div class="sw-head">
+      <div>
+        <p class="sw-eyebrow">02 — <span data-i18n="Outils maison">Outils maison</span></p>
+        <h2 class="sw-title" id="tools-title" data-i18n="Écrits pour mes besoins">Écrits pour mes besoins</h2>
+      </div>
+    </div>
+    <WorkList items={tools} />
+  </section>
+
+  <section class="sw-section sw-band" aria-labelledby="etml-title">
+    <div class="sw-head">
+      <div>
+        <p class="sw-eyebrow">03 — <span data-i18n="Formation">Formation</span></p>
+        <h2 class="sw-title" id="etml-title" data-i18n="Projets de l'ETML">Projets de l'ETML</h2>
+      </div>
+    </div>
+    <WorkList items={etml} />
+    <p class="work-next" data-i18n="D'autres projets de l'ETML arrivent bientôt, avec leurs photos.">D'autres projets de l'ETML arrivent bientôt, avec leurs photos.</p>
 
     <aside class="site-ask">
       <div>

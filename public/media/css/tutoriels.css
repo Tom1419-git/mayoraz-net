@@ -30,3 +30,38 @@
   .tuto summary::after { grid-column: 2; grid-row: 1 / 3; }
   .tuto-body { padding-left: 0; }
 }
+
+/* Stack en un coup d'œil (intro) */
+.tuto-stack { display: grid; grid-template-columns: repeat(3, 1fr); margin: 44px 0 0; border-top: 1px solid var(--head); }
+.tuto-stack div { padding: 16px 20px 14px 0; border-bottom: 1px solid var(--line); }
+.tuto-stack dt { font-family: var(--font-mono); font-size: .76rem; color: var(--muted); }
+.tuto-stack dd { margin: 4px 0 0; font-size: 1.15rem; font-weight: 600; letter-spacing: -0.02em; color: var(--head); }
+.tuto-stack dd.tuto-stack-d { font-size: .88rem; font-weight: 400; letter-spacing: 0; color: var(--muted); line-height: 1.45; }
+
+/* Sommaire */
+.tuto-toc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 40px; }
+.tuto-toc-k { margin: 0 0 10px; font-family: var(--font-mono); font-size: .76rem; color: var(--accent-ink); }
+.tuto-toc ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-strong); }
+.tuto-toc li { border-bottom: 1px solid var(--line); }
+.tuto-toc a { display: block; padding: 10px 0; color: var(--head); text-decoration: none; font-size: .95rem; line-height: 1.4; }
+.tuto-toc a:hover { color: var(--accent-ink); }
+
+/* Contenu d'un guide */
+.tuto { scroll-margin-top: 90px; }
+.tuto-body .tuto-lead { font-size: 1.04rem; }
+.tuto-h { margin: 22px 0 8px !important; font-family: var(--font-mono); font-size: .74rem; letter-spacing: .04em; text-transform: uppercase; color: var(--accent-ink) !important; }
+.tuto-steps li { margin-bottom: 6px; }
+.tuto-code { margin: 18px 0 0; }
+.tuto-code figcaption { font-family: var(--font-mono); font-size: .74rem; color: var(--muted); margin-bottom: 6px; }
+.tuto-note { margin-top: 20px; padding: 2px 0 2px 18px; border-left: 2px solid var(--line-strong); }
+.tuto-note--trap { border-left-color: var(--accent-fill); }
+.tuto-note .tuto-h { margin-top: 0 !important; }
+.tuto-note p:last-child { margin-bottom: 0; }
+
+@media (max-width: 960px) {
+  .tuto-toc { grid-template-columns: 1fr 1fr; }
+  .tuto-stack { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .tuto-toc, .tuto-stack { grid-template-columns: 1fr; }
+}
