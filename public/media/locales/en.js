@@ -1267,4 +1267,6 @@ const frToEn = {
     "Une application console qui regroupe plusieurs « lames » : conversion en morse avec lecture audio, conversions entre décimal, binaire et octal avec le détail des calculs, et stéganographie dans du texte. Contrainte du projet : aucune fonction intégrée (pas de Split, Trim, ToUpper…), tout est écrit à la main.": "A console application bundling several \"blades\": Morse conversion with audio playback, conversions between decimal, binary and octal with the full working shown, and text steganography. Project constraint: no built-in functions (no Split, Trim, ToUpper…), everything is written by hand.",
     "Cryptographie": "Cryptography",
     "Code sur GitHub": "Code on GitHub",
+    "Un rapport, une doc ou une question ?": "A report, some docs or a question?",
+    "Les rapports, scripts et présentations complets ne sont pas publiés : demandez-les, je vous les envoie volontiers. Et pour une question sur n'importe quel projet, écrivez-moi aussi.": "Full reports, scripts and presentations are not published: just ask and I will gladly send them. And for a question about any project, write to me too.",
 };
