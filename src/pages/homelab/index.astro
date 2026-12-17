@@ -38,7 +38,7 @@ const homelabSchema = {
 };
 
 const services = [
-  { k: 'Médias', title: 'Films et séries',
+  { k: 'Médias', tuto: 'chaine-media', title: 'Films et séries',
     text: "Jellyfin et toute la chaîne d'automatisation, avec nettoyage automatique des pistes audio et des sous-titres.",
     tags: ['Jellyfin', 'Sonarr', 'Radarr', 'Prowlarr', 'Bazarr', 'Jellyseerr', 'Tdarr'] },
   { k: 'Photos', title: 'Immich',
@@ -62,34 +62,34 @@ const pipeline = [
 ];
 
 const failover = [
-  { k: 'SSO', title: 'La connexion ne tombe jamais',
+  { k: 'SSO', tuto: 'passkey', title: 'La connexion ne tombe jamais',
     text: "Authentik tourne sur le VPS : on se connecte même quand le serveur maison est éteint. Une copie chaude est exportée chiffrée toutes les 15 minutes vers un conteneur qui reste éteint ; en cas de panne, il se restaure en moins d'une minute et le DNS bascule tout seul.",
     proof: "Exercice de panne réel réussi, connexion par passkey." },
-  { k: 'Audio', title: 'La musique continue',
+  { k: 'Audio', tuto: 'secours', title: 'La musique continue',
     text: "Si le serveur maison ne répond plus, des conteneurs de secours démarrent sur le VPS après deux contrôles ratés, puis rendent la main après deux contrôles sains.",
     proof: "Le basculement a déjà joué en conditions réelles." },
-  { k: 'Nuit', title: "Il dort pour économiser l'électricité",
+  { k: 'Nuit', tuto: 'nuit', title: "Il dort pour économiser l'électricité",
     text: "Le serveur maison s'éteint la nuit et se réveille le matin, avec des garde-fous pour ne jamais couper une sauvegarde ou un film en cours.",
     proof: "Le secours prend le relais pendant ce temps." },
 ];
 
 const details = [
-  { k: 'Sauvegardes', title: 'Tous les jours, chiffrées, testées',
+  { k: 'Sauvegardes', tuto: 'sauvegardes', title: 'Tous les jours, chiffrées, testées',
     text: "Sauvegarde quotidienne de tous les conteneurs, puis envoi chiffré vers un stockage cloud externe. Photos avec restic, bases de données en copies cohérentes vérifiées. Des tests de restauration automatiques tournent sur les conteneurs à tour de rôle, et leur résultat s'affiche dans le portail.",
     tags: ['restic', 'rclone', 'Tests de restauration'] },
-  { k: 'Reprise', title: 'Une capsule pour tout reconstruire',
+  { k: 'Reprise', tuto: 'capsule', title: 'Une capsule pour tout reconstruire',
     text: "Une archive chiffrée (AES-256-GCM) contient tout ce qu'il faut pour repartir de zéro. Sa clé est gardée ailleurs.",
     tags: ['AES-256-GCM', 'Plan de reprise'] },
-  { k: 'Réseau', title: 'DNS en double, filtré',
+  { k: 'Réseau', tuto: 'dns-double', title: 'DNS en double, filtré',
     text: "DNS et DHCP sur un nœud principal et un nœud de secours (dont un Raspberry Pi), avec AdGuard Home pour le filtrage et le DoH.",
     tags: ['AdGuard Home', 'DoH', 'Raspberry Pi'] },
-  { k: 'Sécurité', title: 'Moindre privilège partout',
+  { k: 'Sécurité', tuto: 'exposer-sans-port', title: 'Moindre privilège partout',
     text: "SSH par clé uniquement, CrowdSec et un pare-feu piloté par ses décisions, limitation de débit chez Cloudflare. Une clé d'API par application, secrets hors du dépôt, comptes de service restreints. Caddy nettoie les en-têtes d'identité avant qu'ils atteignent les applications.",
     tags: ['CrowdSec', 'Cloudflare', 'Caddy'] },
-  { k: 'Supervision', title: 'Des alertes qui servent',
+  { k: 'Supervision', tuto: 'alertes', title: 'Des alertes qui servent',
     text: "Uptime Kuma pour les sondes, Prometheus et Grafana pour les métriques, Loki et Promtail pour les journaux. Surveillance des disques (SMART), de l'espace, des mises à jour d'images Docker et des certificats. Alertes Telegram dédupliquées et un résumé chaque dimanche.",
     tags: ['Uptime Kuma', 'Prometheus', 'Grafana', 'Loki'] },
-  { k: 'Méthode', title: 'Sauvegarder avant, tester après',
+  { k: 'Méthode', tuto: 'avant-modif', title: 'Sauvegarder avant, tester après',
     text: "Chaque modification passe par une sauvegarde préalable et un test après coup, et finit dans un journal d'exploitation unique, en ajout seulement, avec ses pièges. Ce que j'écris a ses tests unitaires et d'intégration, et toute restauration est d'abord essayée sur une copie isolée.",
     tags: ['Journal d\'exploitation', 'Tests'] },
 ];
@@ -163,6 +163,7 @@ const tech = ['Proxmox', 'LXC', 'Docker', 'Caddy', 'Cloudflare', 'NetBird', 'Wir
     </ol>
     <div class="arch-notes">
       <p><span class="arch-sym" aria-hidden="true">↺</span><span data-i18n="Si la maison ne répond plus, le VPS démarre ses conteneurs de secours. Le SSO, lui, y tourne en permanence.">Si la maison ne répond plus, le VPS démarre ses conteneurs de secours. Le SSO, lui, y tourne en permanence.</span></p>
+      <p><span class="arch-sym" aria-hidden="true">→</span><a class="sw-link" href="/tutoriels/#exposer-sans-port"><span data-i18n="Comment je publie un service sans ouvrir de port, pas à pas">Comment je publie un service sans ouvrir de port, pas à pas</span></a></p>
       <p><span class="arch-sym" aria-hidden="true">◎</span><span data-i18n="À la maison, un Raspberry Pi et un nœud de secours assurent le DNS et le DHCP, filtrés par AdGuard Home.">À la maison, un Raspberry Pi et un nœud de secours assurent le DNS et le DHCP, filtrés par AdGuard Home.</span></p>
     </div>
   </section>
@@ -182,6 +183,7 @@ const tech = ['Proxmox', 'LXC', 'Docker', 'Caddy', 'Cloudflare', 'NetBird', 'Wir
           <h3 data-i18n={s.title}>{s.title}</h3>
           <p data-i18n={s.text}>{s.text}</p>
           <ul class="tags">{s.tags.map((t) => <li>{t}</li>)}</ul>
+          {s.tuto && <a class="sw-link lab-tuto" href={`/tutoriels/#${s.tuto}`}><span data-i18n="→ Le guide pas à pas">→ Le guide pas à pas</span></a>}
         </li>
       ))}
     </ul>
@@ -228,6 +230,7 @@ const tech = ['Proxmox', 'LXC', 'Docker', 'Caddy', 'Cloudflare', 'NetBird', 'Wir
           <h3 data-i18n={f.title}>{f.title}</h3>
           <p data-i18n={f.text}>{f.text}</p>
           <p class="ha-proof"><span aria-hidden="true">✓</span> <span data-i18n={f.proof}>{f.proof}</span></p>
+          {f.tuto && <a class="sw-link lab-tuto" href={`/tutoriels/#${f.tuto}`}><span data-i18n="→ Le guide pas à pas">→ Le guide pas à pas</span></a>}
         </li>
       ))}
     </ul>
@@ -281,6 +284,7 @@ const tech = ['Proxmox', 'LXC', 'Docker', 'Caddy', 'Cloudflare', 'NetBird', 'Wir
           <dd>
             <p data-i18n={d.text}>{d.text}</p>
             <ul class="tags">{d.tags.map((t) => <li>{t}</li>)}</ul>
+            {d.tuto && <a class="sw-link lab-tuto" href={`/tutoriels/#${d.tuto}`}><span data-i18n="→ Le guide pas à pas">→ Le guide pas à pas</span></a>}
           </dd>
         </div>
       ))}
