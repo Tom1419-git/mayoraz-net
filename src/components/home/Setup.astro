@@ -23,7 +23,7 @@ const specs = [
       </p>
       <dl class="setup-specs">
         {specs.map(([k, v]) => (
-          <div><dt data-i18n={k}>{k}</dt><dd>{v}</dd></div>
+          <div><dt data-i18n={k}>{k}</dt><dd data-i18n={v}>{v}</dd></div>
         ))}
       </dl>
       <a class="sw-link" href="/builds-pc/"><span data-i18n="Voir la galerie">Voir la galerie</span> →</a>

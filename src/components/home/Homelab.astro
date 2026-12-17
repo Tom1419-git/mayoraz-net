@@ -15,7 +15,7 @@ const names: Record<string, string> = {
       <p class="sw-lead" data-i18n="Un serveur Proxmox, une vingtaine de conteneurs, une connexion unique et des alertes sur Telegram. C'est là que j'apprends, que je casse et que je répare.">
         Un serveur Proxmox, une vingtaine de conteneurs, une connexion unique et des alertes sur Telegram. C'est là que j'apprends, que je casse et que je répare.
       </p>
-      <ul class="lab-stack" aria-label="Outils du homelab">
+      <ul class="lab-stack" aria-label="Outils du homelab" data-i18n-aria="Outils du homelab">
         {stack.map((s) => (
           <li title={names[s]}><img src={`/media/img/stack/${s}.svg`} alt={names[s]} width="24" height="24" loading="lazy" decoding="async" /></li>
         ))}

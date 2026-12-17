@@ -78,7 +78,7 @@ const buildLd = {
         <p class="bp-text" data-i18n="Ma machine principale quotidienne, optimisée pour le développement, la productivité et le gaming fluide. Équipée des dernières technologies AMD pour des performances optimales sans compromis.">Ma machine principale quotidienne, optimisée pour le développement, la productivité et le gaming fluide. Équipée des dernières technologies AMD pour des performances optimales sans compromis.</p>
         <dl class="bp-specs">
           {specs.map(([k, v]) => (
-            <div><dt data-i18n={k}>{k}</dt><dd>{v}</dd></div>
+            <div><dt data-i18n={k}>{k}</dt><dd data-i18n={v}>{v}</dd></div>
           ))}
         </dl>
       </div>

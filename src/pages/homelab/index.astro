@@ -182,7 +182,7 @@ const tech = ['Proxmox', 'LXC', 'Docker', 'Caddy', 'Cloudflare', 'NetBird', 'Wir
           <span class="svc-k" data-i18n={s.k}>{s.k}</span>
           <h3 data-i18n={s.title}>{s.title}</h3>
           <p data-i18n={s.text}>{s.text}</p>
-          <ul class="tags">{s.tags.map((t) => <li>{t}</li>)}</ul>
+          <ul class="tags">{s.tags.map((t) => <li data-i18n={t}>{t}</li>)}</ul>
           {s.tuto && <a class="sw-link lab-tuto" href={`/tutoriels/#${s.tuto}`}><span data-i18n="→ Le guide pas à pas">→ Le guide pas à pas</span></a>}
         </li>
       ))}
@@ -248,17 +248,17 @@ const tech = ['Proxmox', 'LXC', 'Docker', 'Caddy', 'Cloudflare', 'NetBird', 'Wir
         <ul class="tags">
           {['Python', 'FastAPI', 'LangChain', 'Ollama', 'PostgreSQL + pgvector', 'Telegram', 'GitHub Actions'].map((t) => <li>{t}</li>)}
         </ul>
-        <a class="sw-link" href="https://github.com/Tom1419-git/vektor" target="_blank" rel="noopener noreferrer"><span data-i18n="→ Code source sur GitHub">→ Code source sur GitHub</span><span class="sr-only"> (nouvel onglet)</span></a>
+        <a class="sw-link" href="https://github.com/Tom1419-git/vektor" target="_blank" rel="noopener noreferrer"><span data-i18n="→ Code source sur GitHub">→ Code source sur GitHub</span><span class="sr-only" data-i18n="(nouvel onglet)">(nouvel onglet)</span></a>
       </div>
 
       <div class="vektor-chat" aria-hidden="true">
         <div class="vk-bar"><i></i><span>Vektor</span><em>bot</em></div>
-        <div class="vk-msg vk-me">combien de RAM libre sur le nœud ?</div>
-        <div class="vk-msg vk-bot"><b>pve</b> · RAM 41 % · swap 0 %<br>tous les CT en ligne · stockage 63 %</div>
-        <div class="vk-msg vk-me">redémarre jellyfin</div>
-        <div class="vk-msg vk-bot">Action critique : redémarrer <b>jellyfin</b>.<br>Réponds <b>OUI</b> dans les 2 min pour confirmer.</div>
+        <div class="vk-msg vk-me" data-i18n="combien de RAM libre sur le nœud ?">combien de RAM libre sur le nœud ?</div>
+        <div class="vk-msg vk-bot" data-i18n-html="<b>pve</b> · RAM 41 % · swap 0 %<br>tous les CT en ligne · stockage 63 %"><b>pve</b> · RAM 41 % · swap 0 %<br>tous les CT en ligne · stockage 63 %</div>
+        <div class="vk-msg vk-me" data-i18n="redémarre jellyfin">redémarre jellyfin</div>
+        <div class="vk-msg vk-bot" data-i18n-html="Action critique : redémarrer <b>jellyfin</b>.<br>Réponds <b>OUI</b> dans les 2 min pour confirmer.">Action critique : redémarrer <b>jellyfin</b>.<br>Réponds <b>OUI</b> dans les 2 min pour confirmer.</div>
         <div class="vk-msg vk-me">OUI</div>
-        <div class="vk-msg vk-bot vk-ok">✓ jellyfin redémarré</div>
+        <div class="vk-msg vk-bot vk-ok" data-i18n="✓ jellyfin redémarré">✓ jellyfin redémarré</div>
       </div>
     </div>
 
@@ -283,7 +283,7 @@ const tech = ['Proxmox', 'LXC', 'Docker', 'Caddy', 'Cloudflare', 'NetBird', 'Wir
           <dt><span class="detail-k" data-i18n={d.k}>{d.k}</span><span class="detail-t" data-i18n={d.title}>{d.title}</span></dt>
           <dd>
             <p data-i18n={d.text}>{d.text}</p>
-            <ul class="tags">{d.tags.map((t) => <li>{t}</li>)}</ul>
+            <ul class="tags">{d.tags.map((t) => <li data-i18n={t}>{t}</li>)}</ul>
             {d.tuto && <a class="sw-link lab-tuto" href={`/tutoriels/#${d.tuto}`}><span data-i18n="→ Le guide pas à pas">→ Le guide pas à pas</span></a>}
           </dd>
         </div>

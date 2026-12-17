@@ -505,7 +505,7 @@ const toc = groups.map((g) => ({ n: g.n, k: g.k, items: g.tutos.map((t) => ({ id
       <div class="tutos">
         {g.tutos.map((t) => (
           <details class="tuto" id={t.id}>
-            <summary><span class="tuto-k">{t.k}</span><span class="tuto-title" data-i18n={t.q}>{t.q}</span></summary>
+            <summary><span class="tuto-k" data-i18n={t.k}>{t.k}</span><span class="tuto-title" data-i18n={t.q}>{t.q}</span></summary>
             <div class="tuto-body">
               <p class="tuto-lead" data-i18n-html={t.lead} set:html={t.lead} />
 
@@ -557,7 +557,7 @@ const toc = groups.map((g) => ({ n: g.n, k: g.k, items: g.tutos.map((t) => ({ id
     <div class="tutos">
       {snippets.map((t) => (
         <details class="tuto" id={t.id}>
-          <summary><span class="tuto-k">{t.k}</span><span class="tuto-title" data-i18n={t.q}>{t.q}</span></summary>
+          <summary><span class="tuto-k" data-i18n={t.k}>{t.k}</span><span class="tuto-title" data-i18n={t.q}>{t.q}</span></summary>
           <div class="tuto-body">
             <p class="tuto-lead" data-i18n-html={t.lead} set:html={t.lead} />
             {t.code && t.code.map((c) => (
