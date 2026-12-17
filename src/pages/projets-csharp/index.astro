@@ -2,7 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import WorkList from '../../components/WorkList.astro';
 
-const description = "Mes projets en C# : des jeux console (Puissance 4, Mastermind) réalisés pendant mon apprentissage d'informaticien à l'ETML, téléchargeables en .exe.";
+const description = "Mes projets en C# réalisés pendant mon apprentissage à l'ETML : des jeux console (Puissance 4, Mastermind) téléchargeables en .exe, et un « couteau suisse » de codification écrit sans fonctions intégrées.";
 
 const projects = [
   {
@@ -17,6 +17,12 @@ const projects = [
     tags: [{ label: 'C#' }, { label: 'Console App', i18n: true }, { label: 'Algorithmique', i18n: true }, { label: 'Jeu', i18n: true }],
     link: { href: '/projets-csharp/mastermind/Mastermind.exe', label: 'Télécharger .exe', download: true },
   },
+  {
+    title: 'Couteau Suisse', kind: 'Application Console', date: 'Octobre 2025', status: 'TERMINÉ', category: 'UtilitiesApplication',
+    text: "Une application console qui regroupe plusieurs « lames » : conversion en morse avec lecture audio, conversions entre décimal, binaire et octal avec le détail des calculs, et stéganographie dans du texte. Contrainte du projet : aucune fonction intégrée (pas de Split, Trim, ToUpper…), tout est écrit à la main.",
+    tags: [{ label: 'C#' }, { label: '.NET' }, { label: 'Console App', i18n: true }, { label: 'Cryptographie', i18n: true }],
+    link: { href: 'https://github.com/Tom1419-git/CodificationMorse114', label: 'Code sur GitHub', external: true },
+  },
 ];
 
 const listLd = {
@@ -28,7 +34,7 @@ const listLd = {
   "numberOfItems": projects.length,
   "itemListElement": projects.map((p, i) => ({
     "@type": "ListItem", "position": i + 1,
-    "item": { "@type": "SoftwareApplication", "name": p.title, "applicationCategory": "Game", "operatingSystem": "Windows" }
+    "item": { "@type": "SoftwareApplication", "name": p.title, "applicationCategory": (p as { category?: string }).category ?? "Game", "operatingSystem": "Windows" }
   }))
 };
 ---

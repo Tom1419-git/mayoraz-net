@@ -2,7 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import WorkList from '../../components/WorkList.astro';
 
-const description = "Mes autres projets : une app de gestion des tâches et des signatures e-mail pour un bureau d'architectes, une plateforme pour un cabinet dentaire, mes outils maison (facturation, lecteur de musique, contrôle du Mac à distance) et mes rapports de l'ETML.";
+const description = "Mes autres projets : une app de gestion des tâches et des signatures e-mail pour un bureau d'architectes, une plateforme pour un cabinet dentaire, mes outils maison et mes projets de l'ETML (K3s, PKI, Samba AD, Hyper-V, plan de sauvegarde, cybersécurité).";
 
 // 01 — Pour des clients
 const clients = [
@@ -43,8 +43,63 @@ const tools = [
   },
 ];
 
-// 03 — Formation ETML
+// 03 — Formation ETML : projets tirés de mes contrats pm2etml (mandats), du plus récent au plus ancien
 const etml = [
+  {
+    title: 'Mini cloud privé avec K3s', kind: 'Cloud', date: 'Décembre 2026', status: 'EN COURS',
+    text: "Installer un petit cloud privé sous Kubernetes (K3s) pour héberger l'application de support d'une PME fictive, vérifier que les données survivent aux redémarrages et remettre le service en marche après une panne.",
+    tags: [{ label: 'K3s' }, { label: 'Kubernetes' }, { label: 'Linux' }],
+  },
+  {
+    title: 'Annuaire centralisé et SSO', kind: 'Infrastructure', date: 'Décembre 2026', status: 'EN COURS',
+    text: "Mettre en place un annuaire centralisé des utilisateurs et une connexion unique (SSO) pour les applications d'une entreprise, à partir d'un cahier des charges.",
+    tags: [{ label: 'Annuaire', i18n: true }, { label: 'SSO' }],
+  },
+  {
+    title: 'Serveur de certificats et reverse proxy', kind: 'Sécurité', date: 'Octobre 2026',
+    text: "Monter une autorité de certification interne pour chiffrer en HTTPS des services web d'entreprise (IIS, Jenkins), publiés derrière un reverse proxy.",
+    tags: [{ label: 'PKI' }, { label: 'HTTPS' }, { label: 'IIS' }, { label: 'Jenkins' }, { label: 'Reverse proxy' }],
+  },
+  {
+    title: 'Services réseau Linux pour Windows 11', kind: 'Réseau', date: 'Mai 2026',
+    text: "Monter une infrastructure Debian qui fournit le DNS, le DHCP et un domaine Samba Active Directory à un poste client Windows 11.",
+    tags: [{ label: 'Debian' }, { label: 'DNS' }, { label: 'DHCP' }, { label: 'Samba AD' }, { label: 'Windows 11' }],
+  },
+  {
+    title: 'Virtualisation imbriquée sous Hyper-V', kind: 'Virtualisation', date: 'Mai 2026',
+    text: "Mettre en place et exploiter une plateforme de virtualisation : une infrastructure complète, imbriquée (nested), sur Windows Server Hyper-V.",
+    tags: [{ label: 'Windows Server' }, { label: 'Hyper-V' }, { label: 'Réseau', i18n: true }],
+  },
+  {
+    title: 'Plan de sauvegarde et de reprise', kind: 'Sauvegarde', date: 'Mars 2026',
+    text: "Pour une PME fictive de cybersécurité (5 To de données, +1 To par an, clients sensibles), concevoir et mettre en place la première étape d'un plan de reprise après sinistre : un système de sauvegarde et de restauration robuste, chiffré et conforme à la nLPD et au RGPD.",
+    tags: [{ label: 'DRP' }, { label: 'Sauvegarde', i18n: true }, { label: 'nLPD' }, { label: 'RGPD' }],
+  },
+  {
+    title: 'Une PME et son ERP', kind: "Gestion de projet", date: 'Mars 2026',
+    text: "En équipe de trois : schématiser les processus d'une PME qui vend des produits transformés et des services, puis les faire tourner dans un ERP.",
+    tags: [{ label: 'ERP' }, { label: 'Processus métier', i18n: true }, { label: 'Travail en équipe', i18n: true }],
+  },
+  {
+    title: 'Challenge de cybersécurité réseau', kind: 'Sécurité', date: 'Janvier 2026',
+    text: "Chaque groupe déploie et protège sa propre infrastructure, puis l'échange avec un autre groupe : analyse à l'aveugle de l'infrastructure adverse, puis tentative de l'exploiter. Défendre et attaquer, pour apprendre à détecter.",
+    tags: [{ label: 'Cybersécurité', i18n: true }, { label: 'Red team / Blue team' }, { label: 'Réseau', i18n: true }],
+  },
+  {
+    title: 'Docker Network Toolkit', kind: 'Conteneurs', date: 'Janvier 2026',
+    text: "Construire des images Docker personnalisées à partir d'une image de base, documentées par leur Dockerfile et dans les bonnes pratiques, qui embarquent des outils réseau utiles à l'informaticien d'infrastructure.",
+    tags: [{ label: 'Docker' }, { label: 'Dockerfile' }, { label: 'Outils réseau', i18n: true }],
+  },
+  {
+    title: "Base de données d'un aéroport", kind: 'Base de données', date: 'Janvier 2026',
+    text: "Modéliser la base (MCD et MLD), charger des données TSV, optimiser les requêtes avec des index, écrire et expliquer des transactions, prévoir sauvegarde et restauration, et gérer utilisateurs, rôles et privilèges.",
+    tags: [{ label: 'SQL' }, { label: 'MCD / MLD' }, { label: 'Index' }, { label: 'Transactions' }],
+  },
+  {
+    title: "Réseau d'une commune", kind: 'Réseau', date: 'Octobre 2025',
+    text: "Concevoir et simuler l'infrastructure réseau d'une commune à partir de son cahier des charges.",
+    tags: [{ label: 'Conception réseau', i18n: true }, { label: 'Simulation', i18n: true }],
+  },
   {
     title: 'Virtualisation Win11 & Ubuntu', kind: 'Projet de Virtualisation', date: 'Janvier 2025',
     text: "Rapport complet sur la création et configuration de deux machines virtuelles (Windows 11 et Ubuntu) avec VirtualBox. Guide détaillé d'installation, configuration réseau, partage de fichiers et optimisation des performances.",
@@ -114,7 +169,6 @@ const etml = [
       </div>
     </div>
     <WorkList items={etml} />
-    <p class="work-next" data-i18n="D'autres projets de l'ETML arrivent bientôt, avec leurs photos.">D'autres projets de l'ETML arrivent bientôt, avec leurs photos.</p>
 
     <aside class="site-ask">
       <div>
