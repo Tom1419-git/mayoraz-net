@@ -1,122 +1,487 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 
-const description = "Mini-guides et base de connaissances sur l'administration système, Docker, n8n, et l'automatisation média.";
+const description = "Des guides tirés de mon homelab : exposer un service sans ouvrir de port, mettre un SSO Authentik devant une app, sauvegarder et tester la restauration, éteindre le serveur la nuit, des alertes qui ne spamment pas.";
+
+// Ma stack en un coup d'œil : le contexte de tous les guides.
+const stack = [
+  { k: 'Hyperviseur', v: 'Proxmox VE', d: '~20 conteneurs LXC et une VM' },
+  { k: 'Entrée', v: 'VPS + Caddy', d: 'Derrière Cloudflare, certificats Let\'s Encrypt' },
+  { k: 'Réseau privé', v: 'NetBird', d: 'WireGuard entre le VPS, la maison et mes appareils' },
+  { k: 'Connexion', v: 'Authentik', d: 'SSO, passkeys, une seule porte pour tout' },
+  { k: 'DNS', v: 'AdGuard Home ×2', d: 'Raspberry Pi principal, conteneur de secours' },
+  { k: 'Sauvegardes', v: 'vzdump · restic · rclone', d: 'Quotidiennes, chiffrées, restaurations testées' },
+];
+
+/*
+  Chaque guide répond à une question. Les champs `lead`, `steps`, `trap` et `check`
+  peuvent contenir du HTML simple (<code>, <strong>) et servent de clés i18n.
+  Les IP et les domaines des exemples sont génériques : le dépôt est public.
+*/
+interface Code { label: string; body: string }
+interface Tuto { id: string; k: string; q: string; lead: string; steps?: string[]; code?: Code[]; trap?: string; check?: string }
+interface Group { n: string; k: string; title: string; tutos: Tuto[] }
+
+const groups: Group[] = [
+  {
+    n: '01', k: 'Accès et réseau', title: 'Ouvrir la maison sans ouvrir de port',
+    tutos: [
+      {
+        id: 'exposer-sans-port', k: 'Caddy · NetBird',
+        q: 'Comment je publie un service de la maison sans ouvrir un seul port ?',
+        lead: "Ma box n'a aucun port ouvert. Tout passe par un petit VPS : Cloudflare envoie le visiteur au <strong>Caddy</strong> du VPS, qui joint le conteneur à la maison par le tunnel <strong>NetBird</strong> (WireGuard). Si quelqu'un scanne mon adresse IP de maison, il ne trouve rien.",
+        steps: [
+          "Installer NetBird sur le VPS et sur un nœud de la maison. Chez moi, c'est l'hôte Proxmox qui sert de <strong>pair de routage</strong> : il annonce le réseau local au reste du maillage, donc pas besoin d'installer NetBird dans chaque conteneur.",
+          "Créer l'enregistrement DNS chez Cloudflare (A vers le VPS, proxifié) et passer le chiffrement SSL en mode <strong>Full (strict)</strong>.",
+          "Ajouter un bloc dans le Caddyfile du VPS qui pointe vers l'adresse du service à la maison. Caddy obtient seul le certificat Let's Encrypt.",
+          "Recharger Caddy et tester depuis l'extérieur, en 4G par exemple, pas depuis le Wi-Fi de la maison.",
+        ],
+        code: [
+          { label: 'Caddyfile (VPS)', body: `app.exemple.ch {
+	import authentik          # SSO devant l'app, voir le guide suivant
+	reverse_proxy 192.168.1.20:8096
+}` },
+          { label: 'Depuis le VPS : le tunnel voit-il la maison ?', body: `netbird status -d | grep -A3 "Routes"
+curl -sI http://192.168.1.20:8096 | head -1` },
+        ],
+        trap: "Mon Caddy tourne dans Docker avec le Caddyfile monté <strong>comme un seul fichier</strong>. <code>sed -i</code> ou un éditeur qui « enregistre sous » créent un nouveau fichier (nouvel inode) : le conteneur continue de lire l'ancien et le rechargement ne change rien, sans erreur. Il faut écrire dans le fichier existant, ou mieux, monter le dossier entier.",
+        check: "Je valide toujours avant de recharger, puis je regarde la réponse réelle du site : un <code>302</code> vers la page de connexion veut dire que la chaîne entière fonctionne.",
+      },
+      {
+        id: 'sso-authentik', k: 'Authentik',
+        q: 'Comment je mets une connexion unique devant une app qui n\'en a pas ?',
+        lead: "Certaines apps n'ont aucune connexion (Prometheus, AdGuard, des outils maison). Je mets <strong>Authentik</strong> devant, au niveau de Caddy : avant chaque requête, Caddy demande à Authentik si la personne est connectée et dans le bon groupe. Une seule connexion, avec passkey, ouvre tout le reste.",
+        steps: [
+          "Dans Authentik : créer un <strong>Proxy Provider</strong> en mode « Forward auth (single application) », puis une application liée, limitée au bon groupe (famille, admins…).",
+          "Ajouter l'application à l'avant-poste intégré (embedded outpost).",
+          "Dans Caddy, définir le snippet une fois, puis mettre <code>import authentik</code> dans chaque site à protéger.",
+          "Pour les apps qui parlent OpenID Connect (Grafana, Immich, Proxmox, Jellyfin avec un plugin), je préfère l'OIDC : l'app connaît alors vraiment l'utilisateur et ses droits.",
+        ],
+        code: [
+          { label: 'Snippet Caddy partagé', body: `(authentik) {
+	route {
+		reverse_proxy /outpost.goauthentik.io/* authentik-server:9000
+		forward_auth authentik-server:9000 {
+			uri /outpost.goauthentik.io/auth/caddy
+			copy_headers X-Authentik-Username X-Authentik-Groups X-Authentik-Email
+			trusted_proxies private_ranges
+		}
+	}
+}` },
+        ],
+        trap: "Un fournisseur créé par script n'a pas les mêmes valeurs par défaut qu'un fournisseur créé dans l'interface. J'ai eu des fournisseurs OIDC avec <code>grant_types</code> vide (Authentik répondait « invalid_request » à toute connexion) et un Proxy Provider sans scopes (erreur 400 sur /authorize). Dans <code>ak shell</code>, toujours appeler <code>set_oauth_defaults()</code>.",
+        check: "Je garde toujours une porte de secours locale : <code>root@pam</code> sur Proxmox, <code>/login?disableAutoLogin=true</code> sur Grafana, la connexion par mot de passe sur Immich. Si le SSO tombe, je ne suis jamais enfermé dehors.",
+      },
+      {
+        id: 'dns-double', k: 'AdGuard Home',
+        q: 'Comment le DNS de la maison survit au redémarrage du Raspberry Pi ?',
+        lead: "Si le DNS tombe, « Internet ne marche plus » pour tout le monde. J'ai donc deux <strong>AdGuard Home</strong> : le principal sur le Raspberry Pi (DNS et DHCP), et un secours dans un conteneur sur Proxmox. Les appareils reçoivent les deux adresses DNS par le DHCP.",
+        steps: [
+          "Faire toutes les modifications sur le principal seulement. Un script copie sa configuration vers le secours toutes les 10 minutes, en forçant ce qui doit rester différent (adresse d'écoute, plage DHCP).",
+          "Annoncer les deux serveurs DNS dans le DHCP (option 6).",
+          "Le DHCP de secours est actif aussi, mais sur une <strong>plage séparée</strong> : les deux ne distribuent jamais la même adresse. Les baux fixes sont recopiés des deux côtés.",
+          "Les deux nœuds sortent vers Internet en DNS chiffré (DoH), et le DNS de NetBird renvoie mes appareils nomades vers ces mêmes serveurs.",
+        ],
+        code: [
+          { label: 'AdGuardHome.yaml, principal', body: `dhcp:
+  dhcpv4:
+    range_start: 192.168.1.112
+    range_end: 192.168.1.199
+    options:
+      - "6 ips 192.168.1.2,192.168.1.3"   # principal, puis secours` },
+          { label: 'Contrôle depuis n\'importe quel poste', body: `dig @192.168.1.2 google.com +short        # doit répondre une IP
+dig @192.168.1.3 doubleclick.net +short   # doit répondre 0.0.0.0` },
+        ],
+        trap: "AdGuard est plus strict que dnsmasq sur le format des paquets DHCP. Ma sonde de surveillance annonçait une longueur d'option fausse : dnsmasq la tolérait, AdGuard la rejetait (<code>buffer too short</code>). Après une bascule, relire les journaux même si « tout marche ».",
+        check: "Une sonde vérifie toutes les quelques minutes qu'un domaine normal résout et qu'un domaine de pub est bloqué, sur les deux nœuds, et une autre alerte si un serveur DHCP inconnu répond sur le réseau.",
+      },
+    ],
+  },
+  {
+    n: '02', k: 'Proxmox et conteneurs', title: 'Le quotidien sur Proxmox',
+    tutos: [
+      {
+        id: 'lxc-docker', k: 'Proxmox · LXC',
+        q: 'Comment je crée un conteneur LXC prêt pour Docker ?',
+        lead: "Je mets presque tout en <strong>conteneurs LXC</strong> plutôt qu'en VM : ils démarrent en deux secondes et consomment peu. Chaque service, ou petit groupe de services, a son LXC, avec Docker Compose dedans.",
+        steps: [
+          "Créer le LXC depuis un modèle Debian ou Ubuntu, non privilégié.",
+          "Activer <code>nesting</code> et <code>keyctl</code>, sans quoi Docker refuse de démarrer.",
+          "Activer les mises à jour de sécurité automatiques (<code>unattended-upgrades</code>), sans redémarrage automatique.",
+          "Publier les ports du conteneur sur l'IP du LXC, jamais sur <code>0.0.0.0</code> par réflexe, et ajouter un <code>healthcheck</code> à chaque service.",
+        ],
+        code: [
+          { label: 'Sur l\'hôte Proxmox', body: `pct set 112 --features nesting=1,keyctl=1
+pct set 112 --memory 2048
+pct start 112
+pct exec 112 -- apt install -y unattended-upgrades` },
+          { label: 'docker-compose.yml type', body: `services:
+  app:
+    image: ghcr.io/exemple/app:1.4.2   # version fixée, pas latest
+    restart: unless-stopped
+    ports:
+      - "192.168.1.20:3000:3000"
+    volumes:
+      - ./data:/data
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000/healthz"]
+      interval: 30s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"` },
+        ],
+        trap: "Sur un stockage LVM-thin, Proxmox laisse allouer plus d'espace que le disque n'en a. Tout va bien jusqu'au jour où plusieurs conteneurs grossissent en même temps. Je surveille le taux de remplissage du pool, pas seulement celui de chaque conteneur.",
+      },
+      {
+        id: 'disque-plein', k: 'Proxmox · PostgreSQL',
+        q: 'Que faire quand un conteneur a son disque plein ?',
+        lead: "C'est arrivé pour de vrai : le disque d'un conteneur à 100 %, et sa base PostgreSQL qui redémarrait en boucle depuis deux jours. La cause : un script de nettoyage programmé qui n'avait <strong>jamais tourné</strong>, sans que personne ne le remarque.",
+        steps: [
+          "Agrandir le disque à chaud pour redonner de l'air. Ça se fait sans arrêter le conteneur.",
+          "Relancer le service bloqué, et vérifier qu'il finit sa récupération proprement.",
+          "Seulement ensuite, chercher la cause : ici, le journal du nettoyage n'existait même pas.",
+          "Ajouter une sonde « ce travail a bien tourné » (Healthchecks) à chaque tâche programmée, pas seulement une alerte sur l'espace disque.",
+        ],
+        code: [
+          { label: 'Diagnostic et réparation', body: `pct exec 111 -- df -h /
+pct exec 111 -- du -xh --max-depth=2 /opt | sort -h | tail
+pct resize 111 rootfs +8G             # agrandi à chaud
+pct exec 111 -- docker restart app-postgres` },
+        ],
+        trap: "Supprimer des lignes dans PostgreSQL ne rend pas l'espace au disque : il est seulement réutilisable par la base. Un <code>VACUUM FULL</code> le rend, mais demande à peu près autant d'espace libre que la table. Le faire avant d'être à 95 %, pas après.",
+        check: "Depuis, chaque tâche programmée envoie un signal à Healthchecks en fin d'exécution. Si le signal n'arrive pas, je suis prévenu, même si le script n'a jamais démarré.",
+      },
+      {
+        id: 'avant-modif', k: 'Méthode',
+        q: 'Comment je modifie un service sans avoir peur de le casser ?',
+        lead: "Ma règle : <strong>sauvegarder avant, tester après, tout noter</strong>. Ça prend une minute et ça m'a évité plusieurs soirées de réparation.",
+        steps: [
+          "Faire un snapshot du conteneur (ou au minimum une copie datée du fichier modifié).",
+          "Modifier, puis vérifier le résultat réel : code HTTP, journal, une vraie connexion. Pas seulement « la commande n'a pas affiché d'erreur ».",
+          "Écrire dans mon journal d'exploitation ce qui a été fait, le retour arrière et le piège rencontré.",
+          "Supprimer le snapshot une fois que tout tourne depuis un moment : un snapshot qui traîne finit par remplir le stockage.",
+        ],
+        code: [
+          { label: 'Snapshot et retour arrière', body: `pct snapshot 109 avant-maj --description "avant mise à jour"
+# … modification …
+pct rollback 109 avant-maj     # si ça a mal tourné
+pct delsnapshot 109 avant-maj  # si tout va bien` },
+        ],
+      },
+    ],
+  },
+  {
+    n: '03', k: 'Sauvegardes et reprise', title: 'Une sauvegarde jamais restaurée n\'existe pas',
+    tutos: [
+      {
+        id: 'sauvegardes', k: 'vzdump · restic · rclone',
+        q: 'Comment je sauvegarde, et comment je sais que ça marche ?',
+        lead: "Trois couches : <strong>vzdump</strong> sauvegarde chaque nuit tous les conteneurs, <strong>restic</strong> s'occupe des photos (gros volume, dédupliqué), et <strong>rclone</strong> envoie le tout chiffré vers un stockage externe. Les bases de données sont exportées à part, en copie cohérente.",
+        steps: [
+          "Sauvegarder les bases avec leur propre outil (<code>pg_dump</code>), pas seulement en copiant les fichiers d'un conteneur en marche.",
+          "Chiffrer avant d'envoyer : le stockage externe ne voit que des données illisibles.",
+          "Garder un historique raisonnable (7 jours, 4 semaines, 6 mois) et vérifier le dépôt régulièrement.",
+          "Restaurer pour de vrai, automatiquement, un conteneur différent chaque semaine, sur une copie isolée. Le résultat s'affiche dans mon portail.",
+        ],
+        code: [
+          { label: 'Photos avec restic', body: `restic -r rclone:externe:photos backup /mnt/photos --tag photos
+restic -r rclone:externe:photos forget --keep-daily 7 --keep-weekly 4 --keep-monthly 6 --prune
+restic -r rclone:externe:photos check --read-data-subset=5%` },
+          { label: 'Squelette de chaque script de sauvegarde', body: `#!/usr/bin/env bash
+set -euo pipefail                       # la moindre erreur arrête tout
+HC=https://hc.exemple.ch/ping/<uuid>
+curl -fsS -m 10 --retry 3 "$HC/start" >/dev/null
+trap 'curl -fsS -m 10 --retry 3 "$HC/fail" >/dev/null' ERR
+
+# … sauvegarde …
+
+curl -fsS -m 10 --retry 3 "$HC" >/dev/null` },
+        ],
+        trap: "Mes photos n'étaient en fait <strong>pas sauvegardées</strong> pendant un moment : le script cherchait un chemin qui n'existait plus, son plan B échouait aussi, puis il sortait en succès (<code>exit 0</code>). Tout était vert. D'où <code>set -euo pipefail</code> partout, et des tests de restauration plutôt que de la confiance.",
+        check: "Chaque dimanche, un conteneur différent est restauré sur une copie isolée puis démarré, et le résultat s'affiche dans mon portail. Côté stockage, chez mon fournisseur S3, le listage récursif rapide de rclone renvoie zéro objet sans erreur : j'ajoute <code>--disable ListR</code> à toute opération récursive, sinon une purge ne fait rien, en silence.",
+      },
+      {
+        id: 'capsule', k: 'Plan de reprise',
+        q: 'Si tout brûle, comment je repars de zéro ?',
+        lead: "Les sauvegardes ne servent à rien si les clés pour les ouvrir étaient sur le serveur qui a brûlé. J'ai donc une <strong>capsule de reprise</strong> : une archive chiffrée (AES-256-GCM) qui contient les clés des sauvegardes, les accès essentiels et le guide de reconstruction pas à pas.",
+        steps: [
+          "Lister ce qu'il faut pour repartir : clés restic et rclone, clés SSH, fichiers d'environnement des services critiques, mode d'emploi.",
+          "Générer l'archive chiffrée et en déposer une copie hors de la maison.",
+          "Ranger la clé de la capsule <strong>ailleurs</strong> que la capsule, dans le gestionnaire de mots de passe et hors ligne.",
+          "Régénérer la capsule à chaque changement important, et vérifier qu'elle s'ouvre et contient bien tous les fichiers attendus.",
+        ],
+        trap: "La capsule vieillit sans prévenir : un secret ajouté au système après sa création n'y est pas. J'ai découvert ainsi qu'une phrase de passe nécessaire au secours du SSO manquait. Chaque génération est donc suivie d'une ouverture de contrôle avec une liste de fichiers attendus.",
+      },
+    ],
+  },
+  {
+    n: '04', k: 'Supervision et énergie', title: 'Dormir tranquille, au sens propre',
+    tutos: [
+      {
+        id: 'alertes', k: 'Uptime Kuma · Prometheus',
+        q: 'Comment avoir des alertes utiles, et pas 76 messages par semaine ?',
+        lead: "Une alerte qui sonne pour rien finit ignorée. Un jour, j'ai compté <strong>76 messages Telegram en 7 jours</strong> pour un Raspberry Pi qui allait très bien : la mesure ratait 1 % des relevés, et une seule absence suffisait à alerter.",
+        steps: [
+          "Uptime Kuma : 3 essais espacés d'une minute avant de notifier, au lieu d'un seul échec.",
+          "Prometheus : considérer une machine en panne quand <strong>aucun</strong> relevé n'a réussi sur 3 minutes, pas au premier raté.",
+          "Ne déclarer « rétabli » qu'après quelques minutes stables, pour ne pas recevoir dix allers-retours.",
+          "Prévoir des fenêtres de maintenance (le serveur éteint la nuit ne doit pas alerter), et un résumé chaque dimanche pour le reste.",
+        ],
+        code: [
+          { label: 'Règle Prometheus', body: `- alert: NoeudInjoignable
+  expr: max_over_time(up{job="node"}[3m]) == 0
+  for: 2m
+  labels:
+    severity: critical` },
+        ],
+        check: "Sur 48 heures, le Pi ratait 118 relevés sur 11 520 : des micro-coupures, jamais 3 minutes d'affilée. La nouvelle règle les ignore, et une vraie panne reste signalée en 3 minutes environ.",
+      },
+      {
+        id: 'nuit', k: 'Wake-on-LAN',
+        q: 'Comment j\'éteins le serveur la nuit sans rien casser ?',
+        lead: "Pour économiser l'électricité, le serveur s'éteint après les sauvegardes de la nuit et se rallume à 10 h. Le <strong>Raspberry Pi</strong>, toujours allumé, le réveille par Wake-on-LAN, et une alarme dans le BIOS sert de plan B.",
+        steps: [
+          "Enchaîner les sauvegardes dans l'ordre, puis n'éteindre que si toutes ont réussi.",
+          "Ne pas éteindre si un transfert ou un film est en cours, si c'est déjà le matin, ou si un fichier « pas cette nuit » existe (pratique pour une soirée film).",
+          "Mettre en pause les sondes de surveillance, et prévenir le « dead man's switch » que le silence est normal.",
+          "Armer le Wake-on-LAN et l'alarme de réveil, puis éteindre.",
+        ],
+        code: [
+          { label: 'Fin du cycle de nuit (hôte Proxmox)', body: `[ -e /etc/night-cycle/skip ] && exit 0     # « pas cette nuit »
+ethtool -s nic0 wol g                      # se remet à « d » à chaque démarrage
+rtcwake -m no -t "$(date -d 'tomorrow 09:58' +%s)"   # plan B : réveil BIOS
+systemctl poweroff` },
+          { label: 'Réveil depuis le Raspberry Pi (10 h)', body: `wakeonlan AA:BB:CC:DD:EE:FF
+sleep 120 && nc -z -w 3 192.168.1.10 8006 && echo "Proxmox réveillé"` },
+        ],
+        trap: "La carte réseau oublie le réglage Wake-on-LAN à chaque démarrage. Le premier test semblait marcher, le deuxième soir non. Le script le réarme donc juste avant chaque extinction.",
+        check: "Testé pour de vrai : extinction, signal du Pi, et Proxmox de nouveau joignable moins de 3 minutes plus tard. Pendant la nuit, le VPS prend le relais pour la musique et la connexion.",
+      },
+      {
+        id: 'secours', k: 'Haute disponibilité',
+        q: 'Comment la musique continue quand la maison ne répond plus ?',
+        lead: "La musique de la famille ne doit pas s'arrêter parce que le serveur dort ou que la box redémarre. Le <strong>VPS</strong> garde des conteneurs de secours éteints, prêts à démarrer avec une copie récente des données.",
+        steps: [
+          "Un contrôle tourne sur le VPS et teste le service de la maison à travers le tunnel.",
+          "Après <strong>deux échecs consécutifs</strong>, il démarre le secours. Après <strong>deux succès consécutifs</strong>, il l'arrête et rend la main. Deux, pas un : un seul raté ne doit pas tout faire basculer.",
+          "Caddy envoie les visiteurs vers le secours tant que la maison est absente. Le SSO, lui, tourne en permanence sur le VPS, donc la connexion marche même maison éteinte.",
+        ],
+        code: [
+          { label: 'Le principe, simplifié', body: `etat=/var/lib/secours/echecs
+if curl -fsS -m 5 http://192.168.1.30:4533/ping >/dev/null; then
+  echo 0 > "$etat"; systemctl stop audio-secours
+else
+  n=$(( $(cat "$etat" 2>/dev/null || echo 0) + 1 )); echo "$n" > "$etat"
+  [ "$n" -ge 2 ] && systemctl start audio-secours
+fi` },
+        ],
+        trap: "Le secours ne doit pas dériver de la production. Mon lecteur Sonora tourne en secours sur une image construite à partir du <strong>binaire exact</strong> de la maison (même empreinte SHA-256). Après chaque déploiement à la maison, l'image du VPS doit être reconstruite : sinon le secours sert une ancienne version, en silence.",
+        check: "Ce qu'on écrit sur le secours (une playlist modifiée) est perdu au retour : la maison fait foi. C'est un choix assumé et annoncé, pour que le retour soit simple et sûr.",
+      },
+    ],
+  },
+  {
+    n: '05', k: 'Médias', title: 'La chaîne Jellyfin',
+    tutos: [
+      {
+        id: 'chaine-media', k: 'Jellyfin · *arr',
+        q: 'Comment une demande de film finit sur la télé, toute seule ?',
+        lead: "Toute la famille fait ses demandes au même endroit, et le reste se fait sans moi. Voici le trajet, et les réglages qui m'ont évité des problèmes.",
+        steps: [
+          "<strong>Jellyseerr</strong> : on demande un film ou une série, connecté avec son compte Jellyfin.",
+          "<strong>Radarr</strong> (films) ou <strong>Sonarr</strong> (séries) cherche la bonne version selon des profils de qualité, en passant par <strong>Prowlarr</strong>, qui centralise les sources.",
+          "Le téléchargement terminé, le fichier est renommé et rangé dans la bibliothèque.",
+          "<strong>Tdarr</strong> retire les pistes audio inutiles (je garde le français et l'anglais) et <strong>Bazarr</strong> récupère les sous-titres.",
+          "<strong>Jellyfin</strong> voit le nouveau fichier. Connexion par Authentik grâce au plugin SSO, la connexion locale restant possible en secours.",
+        ],
+        trap: "Au début, Jellyseerr et mon assistant Vektor partageaient la même clé d'API administrateur de Jellyfin. Si l'un fuit, tout fuit. Maintenant : <strong>une clé par application</strong>, et l'ancienne clé partagée a été révoquée (vérifié : elle répond 401).",
+      },
+    ],
+  },
+];
+
+const snippets: Tuto[] = [
+  {
+    id: 'docker-place', k: 'Docker', q: 'Faire de la place sans perdre de données',
+    lead: "Le célèbre <code>docker system prune -a --volumes</code> supprime aussi les volumes non attachés : si un conteneur est arrêté au mauvais moment, ses données partent avec. Je regarde d'abord, puis je nettoie seulement les images et le cache.",
+    code: [{ label: 'Bash', body: `docker system df                 # qu'est-ce qui prend la place ?
+docker image prune -a -f         # images inutilisées
+docker builder prune -f          # cache de construction` }],
+  },
+  {
+    id: 'caddy-reload', k: 'Caddy', q: 'Recharger Caddy et être sûr que c\'est pris',
+    lead: "Un rechargement peut échouer sans bruit si l'API d'administration ne répond pas. Je valide, je recharge, puis je vérifie qu'un site répond comme prévu.",
+    code: [{ label: 'Bash (VPS)', body: `docker exec caddy caddy validate --config /etc/caddy/Caddyfile \\
+  && docker exec caddy caddy reload --config /etc/caddy/Caddyfile
+curl -sI https://app.exemple.ch | head -1` }],
+  },
+  {
+    id: 'pct-exec', k: 'Proxmox', q: 'Agir dans un conteneur sans y entrer',
+    lead: "<code>pct exec</code> lance une commande dans un LXC depuis l'hôte, sans SSH. Pratique pour les scripts et les vérifications rapides.",
+    code: [{ label: 'Bash (hôte Proxmox)', body: `pct exec 109 -- systemctl is-active immich
+pct exec 111 -- pgrep -a postgres
+for id in $(pct list | awk 'NR>1 && $2=="running" {print $1}'); do
+  echo "CT $id : $(pct exec "$id" -- df -h / | awk 'NR==2 {print $5}')"
+done` }],
+  },
+  {
+    id: 'grep-c', k: 'Bash', q: 'Le piège de grep -c dans un script',
+    lead: "<code>grep -c</code> renvoie le code de sortie 1 quand il compte zéro. Avec <code>set -e</code>, le script s'arrête alors qu'il n'y a aucune erreur. On lit le nombre, pas le code de sortie.",
+    code: [{ label: 'Bash', body: `n=$(grep -c "ERROR" app.log || true)
+[ "$n" -gt 0 ] && echo "$n erreurs"` }],
+  },
+];
+
+const toc = groups.map((g) => ({ n: g.n, k: g.k, items: g.tutos.map((t) => ({ id: t.id, q: t.q })) }));
 ---
 
 <Layout title="Tutoriels — Thomas Mayoraz" description={description} cssFile="/media/css/tutoriels.css">
 
   <section class="sw-section page-intro">
-    <p class="sw-eyebrow">// <span data-i18n="Tutoriels &amp; Snippets">Tutoriels &amp; Snippets</span></p>
-    <h1 class="sw-title page-title" data-i18n-html="Ma base de<br><span class='hero-dim'>connaissances.</span>">Ma base de<br><span class="hero-dim">connaissances.</span></h1>
-    <p class="sw-lead" data-i18n="Voici quelques mémos techniques, bouts de code et configurations rapides basés sur mon expérience avec mon infrastructure personnelle.">Voici quelques mémos techniques, bouts de code et configurations rapides basés sur mon expérience avec mon infrastructure personnelle.</p>
+    <p class="sw-eyebrow">// <span data-i18n="Tutoriels">Tutoriels</span></p>
+    <h1 class="sw-title page-title" data-i18n-html="Comment je fais,<br><span class='hero-dim'>chez moi.</span>">Comment je fais,<br><span class="hero-dim">chez moi.</span></h1>
+    <p class="sw-lead" data-i18n="Des guides tirés de mon homelab, pas de la théorie : chaque question est un problème que j'ai vraiment eu, avec les commandes que j'utilise, le piège que j'ai payé et la façon dont je vérifie que ça marche.">Des guides tirés de mon homelab, pas de la théorie : chaque question est un problème que j'ai vraiment eu, avec les commandes que j'utilise, le piège que j'ai payé et la façon dont je vérifie que ça marche.</p>
+
+    <dl class="tuto-stack">
+      {stack.map((s) => (
+        <div>
+          <dt data-i18n={s.k}>{s.k}</dt>
+          <dd>{s.v}</dd>
+          <dd class="tuto-stack-d" data-i18n={s.d}>{s.d}</dd>
+        </div>
+      ))}
+    </dl>
   </section>
 
-  <!-- 01 — Tutoriels -->
-  <section class="sw-section sw-band" aria-labelledby="tuto-title">
+  <!-- Sommaire : toutes les questions -->
+  <section class="sw-section sw-band" aria-labelledby="toc-title">
     <div class="sw-head">
       <div>
-        <p class="sw-eyebrow">01 — <span data-i18n="Tutoriels">Tutoriels</span></p>
-        <h2 class="sw-title" id="tuto-title" data-i18n="Mini-guides">Mini-guides</h2>
+        <p class="sw-eyebrow">00 — <span data-i18n="Sommaire">Sommaire</span></p>
+        <h2 class="sw-title" id="toc-title" data-i18n="Les questions">Les questions</h2>
+      </div>
+    </div>
+    <div class="tuto-toc">
+      {toc.map((g) => (
+        <div class="tuto-toc-g">
+          <p class="tuto-toc-k">{g.n} · <span data-i18n={g.k}>{g.k}</span></p>
+          <ul>
+            {g.items.map((i) => <li><a href={`#${i.id}`} data-i18n={i.q}>{i.q}</a></li>)}
+          </ul>
+        </div>
+      ))}
+      <div class="tuto-toc-g">
+        <p class="tuto-toc-k">06 · Snippets</p>
+        <ul>
+          {snippets.map((s) => <li><a href={`#${s.id}`} data-i18n={s.q}>{s.q}</a></li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  {groups.map((g, gi) => (
+    <section class:list={['sw-section', { 'sw-band': gi % 2 === 1 }]} aria-labelledby={`g-${g.n}`}>
+      <div class="sw-head">
+        <div>
+          <p class="sw-eyebrow">{g.n} — <span data-i18n={g.k}>{g.k}</span></p>
+          <h2 class="sw-title" id={`g-${g.n}`} data-i18n={g.title}>{g.title}</h2>
+        </div>
+      </div>
+
+      <div class="tutos">
+        {g.tutos.map((t) => (
+          <details class="tuto" id={t.id}>
+            <summary><span class="tuto-k">{t.k}</span><span class="tuto-title" data-i18n={t.q}>{t.q}</span></summary>
+            <div class="tuto-body">
+              <p class="tuto-lead" data-i18n-html={t.lead} set:html={t.lead} />
+
+              {t.steps && (
+                <>
+                  <p class="tuto-h" data-i18n="Comment je fais">Comment je fais</p>
+                  <ol class="tuto-steps">
+                    {t.steps.map((s) => <li data-i18n-html={s} set:html={s} />)}
+                  </ol>
+                </>
+              )}
+
+              {t.code && t.code.map((c) => (
+                <figure class="tuto-code">
+                  <figcaption data-i18n={c.label}>{c.label}</figcaption>
+                  <pre><code>{c.body}</code></pre>
+                </figure>
+              ))}
+
+              {t.trap && (
+                <div class="tuto-note tuto-note--trap">
+                  <p class="tuto-h" data-i18n="Le piège">Le piège</p>
+                  <p data-i18n-html={t.trap} set:html={t.trap} />
+                </div>
+              )}
+
+              {t.check && (
+                <div class="tuto-note">
+                  <p class="tuto-h" data-i18n="Comment je vérifie">Comment je vérifie</p>
+                  <p data-i18n-html={t.check} set:html={t.check} />
+                </div>
+              )}
+            </div>
+          </details>
+        ))}
+      </div>
+    </section>
+  ))}
+
+  <!-- 06 — Snippets -->
+  <section class:list={['sw-section', { 'sw-band': groups.length % 2 === 1 }]} aria-labelledby="snip-title">
+    <div class="sw-head">
+      <div>
+        <p class="sw-eyebrow">06 — Snippets</p>
+        <h2 class="sw-title" id="snip-title" data-i18n="Petites commandes, gros services">Petites commandes, gros services</h2>
       </div>
     </div>
 
     <div class="tutos">
-      <details class="tuto">
-        <summary><span class="tuto-k" data-i18n="Docker">Docker</span><span class="tuto-title" data-i18n="Le fichier docker-compose parfait pour débuter">Le fichier docker-compose parfait pour débuter</span></summary>
-        <div class="tuto-body">
-          <p data-i18n="Pour déployer rapidement n'importe quel conteneur en gardant une trace claire des configurations, j'utilise toujours la structure YAML suivante. Elle intègre les logs rotatifs pour éviter de saturer le disque de la VM.">Pour déployer rapidement n'importe quel conteneur en gardant une trace claire des configurations, j'utilise toujours la structure YAML suivante. Elle intègre les logs rotatifs pour éviter de saturer le disque de la VM.</p>
-          <pre is:raw><code>version: "3.8"
-services:
-  app:
-    image: nginx:latest
-    container_name: web_app
-    restart: unless-stopped
-    ports:
-      - "80:80"
-    volumes:
-      - ./data:/usr/share/nginx/html
-    logging:
-      driver: "json-file"
-      options:
-        max-size: "10m"
-        max-file: "3"</code></pre>
-        </div>
-      </details>
-
-      <details class="tuto">
-        <summary><span class="tuto-k" data-i18n="n8n">n8n</span><span class="tuto-title" data-i18n="Auto-Healing : Redémarrer un conteneur crashé">Auto-Healing : Redémarrer un conteneur crashé</span></summary>
-        <div class="tuto-body">
-          <p data-i18n-html="Grâce à &lt;strong data-i18n=&quot;n8n&quot;&gt;n8n&lt;/strong&gt; et l'API Docker locale, j'ai créé un workflow qui écoute les alertes webhook de Prometheus. Si un conteneur tombe, n8n lance cette commande via SSH ou Socket :">Grâce à <strong>n8n</strong> et l'API Docker locale, j'ai créé un workflow qui écoute les alertes webhook de Prometheus. Si un conteneur tombe, n8n lance cette commande via SSH ou Socket :</p>
-          <pre is:raw><code>curl --unix-socket /var/run/docker.sock -X POST http://localhost/containers/{container_id}/restart</code></pre>
-          <p data-i18n="Le système m'envoie ensuite un message sur Telegram pour m'avertir de l'incident et de sa résolution automatique.">Le système m'envoie ensuite un message sur Telegram pour m'avertir de l'incident et de sa résolution automatique.</p>
-        </div>
-      </details>
-
-      <details class="tuto">
-        <summary><span class="tuto-k" data-i18n="Media">Media</span><span class="tuto-title" data-i18n="Architecture de la Stack 'Arr'">Architecture de la Stack 'Arr'</span></summary>
-        <div class="tuto-body">
-          <p data-i18n="La stack d'automatisation multimédia peut être complexe à relier. Voici le sens des flux :">La stack d'automatisation multimédia peut être complexe à relier. Voici le sens des flux :</p>
-          <ol class="tuto-steps">
-            <li data-i18n-html="tuto_arr_1">L'utilisateur fait une demande sur <strong>Jellyseerr</strong>.</li>
-            <li data-i18n-html="tuto_arr_2">Jellyseerr envoie la requête à <strong>Sonarr</strong> (Séries) ou <strong>Radarr</strong> (Films).</li>
-            <li data-i18n-html="tuto_arr_3">Radarr interroge les indexers via <strong>Prowlarr</strong> pour trouver le meilleur fichier.</li>
-            <li data-i18n-html="tuto_arr_4">Le torrent est envoyé à <strong>qBittorrent</strong> pour téléchargement.</li>
-            <li data-i18n-html="tuto_arr_5">Une fois terminé, Radarr déplace et renomme le fichier proprement dans le pool <strong>MergerFS</strong>.</li>
-            <li data-i18n-html="tuto_arr_6"><strong data-i18n="Jellyfin">Jellyfin</strong> détecte le nouveau fichier et l'ajoute à la bibliothèque.</li>
-          </ol>
-        </div>
-      </details>
-    </div>
-  </section>
-
-  <!-- 02 — Snippets -->
-  <section class="sw-section" aria-labelledby="snip-title">
-    <div class="sw-head">
-      <div>
-        <p class="sw-eyebrow">02 — Snippets</p>
-        <h2 class="sw-title" id="snip-title" data-i18n="Snippets &amp; Astuces">Snippets &amp; Astuces</h2>
-      </div>
-    </div>
-
-    <div class="tutos">
-      <details class="tuto">
-        <summary><span class="tuto-k" data-i18n="Docker">Docker</span><span class="tuto-title" data-i18n="Nettoyage Complet Docker">Nettoyage Complet Docker</span></summary>
-        <div class="tuto-body">
-          <p data-i18n="Pour faire le ménage en profondeur sur votre serveur Docker et libérer de l'espace disque en supprimant les conteneurs arrêtés, les réseaux inutilisés, les images non attachées et le cache de build.">Pour faire le ménage en profondeur sur votre serveur Docker et libérer de l'espace disque en supprimant les conteneurs arrêtés, les réseaux inutilisés, les images non attachées et le cache de build.</p>
-          <pre is:raw><code>docker system prune -a --volumes -f</code></pre>
-        </div>
-      </details>
-
-      <details class="tuto">
-        <summary><span class="tuto-k" data-i18n="Linux">Linux</span><span class="tuto-title" data-i18n="Mise à jour rapide Ubuntu (Alias)">Mise à jour rapide Ubuntu (Alias)</span></summary>
-        <div class="tuto-body">
-          <p data-i18n-html="tuto_alias_1">Ajoutez cet alias dans votre fichier <code>~/.bashrc</code> pour pouvoir tout mettre à jour d'une seule commande rapide.</p>
-          <pre is:raw><code>alias updateall='sudo apt update &amp;&amp; sudo apt upgrade -y &amp;&amp; sudo apt autoremove -y &amp;&amp; sudo apt autoclean'</code></pre>
-          <p data-i18n-html="tuto_alias_2">Après l'avoir ajouté, rechargez votre terminal avec <code>source ~/.bashrc</code>.</p>
-        </div>
-      </details>
-
-      <details class="tuto">
-        <summary><span class="tuto-k" data-i18n="Nginx">Nginx</span><span class="tuto-title" data-i18n="Redirection HTTP vers HTTPS (Nginx)">Redirection HTTP vers HTTPS (Nginx)</span></summary>
-        <div class="tuto-body">
-          <p data-i18n="Un bloc serveur minimaliste pour forcer toutes les requêtes HTTP (port 80) de tous vos domaines vers leur équivalent HTTPS (port 443).">Un bloc serveur minimaliste pour forcer toutes les requêtes HTTP (port 80) de tous vos domaines vers leur équivalent HTTPS (port 443).</p>
-          <pre is:raw><code>server {
-    listen 80 default_server;
-    listen [::]:80 default_server;
-    server_name _;
-    return 301 https://$host$request_uri;
-}</code></pre>
-        </div>
-      </details>
+      {snippets.map((t) => (
+        <details class="tuto" id={t.id}>
+          <summary><span class="tuto-k">{t.k}</span><span class="tuto-title" data-i18n={t.q}>{t.q}</span></summary>
+          <div class="tuto-body">
+            <p class="tuto-lead" data-i18n-html={t.lead} set:html={t.lead} />
+            {t.code && t.code.map((c) => (
+              <figure class="tuto-code">
+                <figcaption data-i18n={c.label}>{c.label}</figcaption>
+                <pre><code>{c.body}</code></pre>
+              </figure>
+            ))}
+          </div>
+        </details>
+      ))}
     </div>
 
     <aside class="site-ask">
       <div>
-        <h2 data-i18n="Un snippet ne marche pas chez vous ?">Un snippet ne marche pas chez vous ?</h2>
-        <p data-i18n="Une erreur, une variante à proposer : écrivez-moi, j'aime bien en parler.">Une erreur, une variante à proposer : écrivez-moi, j'aime bien en parler.</p>
+        <h2 data-i18n="Une question qui n'est pas là ?">Une question qui n'est pas là ?</h2>
+        <p data-i18n="Un bout de config qui coince, un choix de stack à discuter : écrivez-moi, la réponse finira peut-être ici.">Un bout de config qui coince, un choix de stack à discuter : écrivez-moi, la réponse finira peut-être ici.</p>
       </div>
       <a class="sw-btn sw-btn--accent" href="/contact/"><span data-i18n="M'écrire">M'écrire</span> →</a>
     </aside>
   </section>
+
+  <Fragment slot="scripts">
+    <script is:inline>
+      // Ouvre le guide visé par l'ancre (#exposer-sans-port…) depuis le sommaire ou un lien partagé.
+      (function () {
+        function openFromHash() {
+          var id = decodeURIComponent(location.hash.slice(1));
+          if (!id) return;
+          var el = document.getElementById(id);
+          if (el && el.tagName === 'DETAILS') el.open = true;
+        }
+        document.addEventListener('astro:page-load', openFromHash);
+        window.addEventListener('hashchange', openFromHash);
+      })();
+    </script>
+  </Fragment>
 </Layout>

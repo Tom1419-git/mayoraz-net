@@ -8,7 +8,7 @@ interface Item {
   text: string;
   tags: { label: string; i18n?: boolean }[];
   status?: string;
-  link?: { href: string; label: string; download?: boolean };
+  link?: { href: string; label: string; download?: boolean; external?: boolean };
 }
 const { items } = Astro.props as { items: Item[] };
 ---
@@ -28,7 +28,9 @@ const { items } = Astro.props as { items: Item[] };
         {p.link && (
           p.link.download
             ? <a class="sw-btn sw-btn--primary work-act" href={p.link.href} download=""><span data-i18n={p.link.label}>{p.link.label}</span> ↓</a>
-            : <a class="sw-link work-act" href={p.link.href}><span data-i18n={p.link.label}>{p.link.label}</span> →</a>
+            : p.link.external
+              ? <a class="sw-link work-act" href={p.link.href} target="_blank" rel="noopener noreferrer"><span data-i18n={p.link.label}>{p.link.label}</span> ↗<span class="sr-only"> (nouvel onglet)</span></a>
+              : <a class="sw-link work-act" href={p.link.href}><span data-i18n={p.link.label}>{p.link.label}</span> →</a>
         )}
       </dd>
     </div>
