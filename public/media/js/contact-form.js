@@ -77,28 +77,59 @@ document.addEventListener('astro:page-load', () => {
         const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10 Mo
         let fileErrorShown = false;
 
-        const checkFileSize = (file) => {
-            if (file && file.size > MAX_FILE_SIZE) {
-                const sizeMo = (file.size / 1024 / 1024).toFixed(1);
-                const tpl = 'Fichier trop lourd ({taille} Mo). Maximum : 10 Mo.';
-                fileErrorShown = true;
-                showFormError((window.t ? window.t(tpl) : tpl).replace('{taille}', sizeMo));
-                if (fileInput) fileInput.value = '';
-                if (fileNameEl) fileNameEl.textContent = '';
-                return false;
-            }
-            // Le message de taille disparaît dès qu'un fichier valide est choisi,
-            // sans effacer une erreur d'envoi éventuelle.
-            if (fileErrorShown) { hideFormError(); fileErrorShown = false; }
-            return true;
+        // Confort pour le visiteur uniquement : ce contrôle se contourne. Le vrai
+        // filtre est le nœud « File Check » du workflow n8n, à garder aligné.
+        const FILE_TYPES = {
+            pdf:  [0x25, 0x50, 0x44, 0x46, 0x2d],
+            jpg:  [0xff, 0xd8, 0xff],
+            jpeg: [0xff, 0xd8, 0xff],
+            png:  [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a],
+            webp: [0x52, 0x49, 0x46, 0x46]
         };
 
-        if (fileInput && fileNameEl) {
-            fileInput.addEventListener('change', () => {
-                const f = fileInput.files[0];
-                if (!checkFileSize(f)) return;
-                fileNameEl.textContent = f ? '✓ ' + f.name + ' (' + (f.size / 1024 / 1024).toFixed(2) + ' Mo)' : '';
-            });
+        const rejectFile = (text) => {
+            fileErrorShown = true;
+            showFormError(text);
+            if (fileInput) fileInput.value = '';
+            if (fileNameEl) fileNameEl.textContent = '';
+        };
+
+        const checkFile = async (file) => {
+            if (!file) {
+                if (fileNameEl) fileNameEl.textContent = '';
+                return;
+            }
+            if (file.size > MAX_FILE_SIZE) {
+                const sizeMo = (file.size / 1024 / 1024).toFixed(1);
+                const tpl = 'Fichier trop lourd ({taille} Mo). Maximum : 10 Mo.';
+                rejectFile((window.t ? window.t(tpl) : tpl).replace('{taille}', sizeMo));
+                return;
+            }
+            // L'extension et les premiers octets doivent concorder.
+            const ext = (/\.([a-z0-9]+)$/i.exec(file.name) || [])[1];
+            const key = ext ? ext.toLowerCase() : '';
+            const magic = Object.hasOwn(FILE_TYPES, key) ? FILE_TYPES[key] : null;
+            let valid = false;
+            if (magic) {
+                try {
+                    const head = new Uint8Array(await file.slice(0, 16).arrayBuffer());
+                    valid = magic.every((octet, i) => head[i] === octet);
+                } catch (e) { valid = false; }
+            }
+            // Un autre fichier a pu être choisi pendant la lecture.
+            if (fileInput && fileInput.files[0] !== file) return;
+            if (!valid) {
+                rejectFile('Fichier refusé. Formats acceptés : PDF, JPG, PNG ou WebP, sans contenu actif.');
+                return;
+            }
+            // Le message de fichier disparaît dès qu'un fichier valide est choisi,
+            // sans effacer une erreur d'envoi éventuelle.
+            if (fileErrorShown) { hideFormError(); fileErrorShown = false; }
+            if (fileNameEl) fileNameEl.textContent = '✓ ' + file.name + ' (' + (file.size / 1024 / 1024).toFixed(2) + ' Mo)';
+        };
+
+        if (fileInput) {
+            fileInput.addEventListener('change', () => checkFile(fileInput.files[0]));
         }
         if (fileLabel) {
             fileLabel.addEventListener('dragover', e => { e.preventDefault(); fileLabel.classList.add('dragover'); });
@@ -107,10 +138,11 @@ document.addEventListener('astro:page-load', () => {
                 e.preventDefault();
                 fileLabel.classList.remove('dragover');
                 if (e.dataTransfer.files.length && fileInput) {
-                    const f = e.dataTransfer.files[0];
-                    if (!checkFileSize(f)) return;
-                    fileInput.files = e.dataTransfer.files;
-                    if (fileNameEl) fileNameEl.textContent = '✓ ' + f.name + ' (' + (f.size / 1024 / 1024).toFixed(2) + ' Mo)';
+                    // Un seul fichier accepté, même si plusieurs sont déposés.
+                    const one = new DataTransfer();
+                    one.items.add(e.dataTransfer.files[0]);
+                    fileInput.files = one.files;
+                    checkFile(fileInput.files[0]);
                 }
             });
         }
@@ -172,6 +204,10 @@ document.addEventListener('astro:page-load', () => {
                             try { window.turnstile.reset(); } catch (e) {}
                         }
                         showFormError('Vérification anti-robot échouée. Rechargez la page et réessayez, ou écrivez-moi à', true);
+                    } else if (res.status === 413 || res.status === 415) {
+                        rejectFile('Fichier refusé. Formats acceptés : PDF, JPG, PNG ou WebP, sans contenu actif.');
+                    } else if (res.status === 400) {
+                        showFormError('Vérifiez votre adresse e-mail et la longueur de vos réponses, ou écrivez-moi à', true);
                     } else if (res.status === 429) {
                         showFormError('Trop de messages envoyés depuis cet appareil. Réessayez plus tard, ou écrivez-moi à', true);
                     } else {
