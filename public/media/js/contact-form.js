@@ -205,7 +205,10 @@ document.addEventListener('astro:page-load', () => {
                         }
                         showFormError('Vérification anti-robot échouée. Rechargez la page et réessayez, ou écrivez-moi à', true);
                     } else if (res.status === 413 || res.status === 415) {
-                        rejectFile('Fichier refusé. Formats acceptés : PDF, JPG, PNG ou WebP, sans contenu actif.');
+                        // Le serveur précise quand un vrai PDF est refusé pour son contenu.
+                        res.text().catch(() => '').then(raison => rejectFile(raison.includes('PDF avec')
+                            ? 'Ce PDF contient un script ou un fichier intégré. Réenregistrez-le avec « Imprimer en PDF », puis réessayez.'
+                            : 'Fichier refusé. Formats acceptés : PDF, JPG, PNG ou WebP, sans contenu actif.'));
                     } else if (res.status === 400) {
                         showFormError('Vérifiez votre adresse e-mail et la longueur de vos réponses, ou écrivez-moi à', true);
                     } else if (res.status === 429) {
