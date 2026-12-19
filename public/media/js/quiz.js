@@ -644,7 +644,12 @@ document.addEventListener('astro:page-load', () => {
                 let medal = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : `${rank}.`;
                 const t = typeof window.t === 'function' ? window.t : text => text;
                 const displayPseudo = player.isReal ? player.pseudo : t(player.pseudo);
-                tr.innerHTML = `<td>${medal}</td><td>${displayPseudo}</td><td>${player.score}/15</td>`;
+                // textContent : le pseudo est saisi par le visiteur, il ne doit jamais être lu comme du HTML.
+                [medal, displayPseudo, `${player.score}/15`].forEach((texte) => {
+                    const td = document.createElement('td');
+                    td.textContent = texte;
+                    tr.appendChild(td);
+                });
                 leaderboardBody.appendChild(tr);
             });
 
