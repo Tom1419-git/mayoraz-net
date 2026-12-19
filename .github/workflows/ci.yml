@@ -4,6 +4,10 @@ on:
   push:
   pull_request:
 
+# Le jeton GitHub de la CI ne peut que lire le depot.
+permissions:
+  contents: read
+
 jobs:
   build-check:
     runs-on: ubuntu-latest
@@ -88,7 +92,7 @@ jobs:
 
       - name: Mark dev as noindex
         run: |
-          printf '\n# Version de dev, hors des moteurs de recherche\n/*\n  X-Robots-Tag: noindex, nofollow\n' >> dist/_headers
+          printf '\n# Version de dev, hors des moteurs de recherche\nhttps://dev.mayoraz-net.ch/*\n  X-Robots-Tag: noindex, nofollow\n' >> dist/_headers
           tail -4 dist/_headers
 
       - name: Deploy to Cloudflare Workers (dev)
