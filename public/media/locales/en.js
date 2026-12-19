@@ -1350,6 +1350,7 @@ const frToEn = {
     "Outils du homelab": "Homelab tools",
     "PDF, JPG, PNG ou WebP : max 10 Mo": "PDF, JPG, PNG or WebP: max 10 MB",
     "Fichier refusé. Formats acceptés : PDF, JPG, PNG ou WebP, sans contenu actif.": "File rejected. Accepted formats: PDF, JPG, PNG or WebP, without active content.",
+    "Ce PDF contient un script ou un fichier intégré. Réenregistrez-le avec « Imprimer en PDF », puis réessayez.": "This PDF contains a script or an embedded file. Save it again using “Print to PDF”, then try again.",
     "Vérifiez votre adresse e-mail et la longueur de vos réponses, ou écrivez-moi à": "Check your email address and the length of your answers, or write to me at",
     "Lausanne & environs": "Lausanne & surroundings",
     "Portail": "Portal",
