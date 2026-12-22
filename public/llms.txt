@@ -10,7 +10,7 @@
 - [Sites web](https://mayoraz-net.ch/sites-web/): réalisations web (vitrines et applications).
 - [Projets C#](https://mayoraz-net.ch/projets-csharp/): applications desktop et outils en C#.
 - [Autres projets](https://mayoraz-net.ch/autres-projets/): scripts, outils et expérimentations.
-- [Builds PC](https://mayoraz-net.ch/builds-pc/): configurations PC sur mesure documentées.
+- [Builds PC](https://mayoraz-net.ch/builds-pc/): mon PC, choisi pièce par pièce et monté moi-même.
 
 ## Données structurées (JSON, lisibles par machine)
 

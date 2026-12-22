@@ -2,6 +2,7 @@
 import { ClientRouter } from 'astro:transitions';
 import '@fontsource-variable/inter';
 import '@fontsource-variable/jetbrains-mono';
+import { buildHash } from '../lib/build';
 
 export interface Props {
 	title: string;
@@ -19,8 +20,6 @@ const {
 	ogImage = "https://mayoraz-net.ch/media/img/og-suisse.jpg?v=20261217"
 } = Astro.props;
 
-// Cache-buster: string unique généré à chaque build pour forcer le rafraîchissement du cache navigateur
-const buildHash = Date.now().toString(36);
 ---
 <!DOCTYPE html>
 <html lang="fr">
@@ -184,12 +183,12 @@ const buildHash = Date.now().toString(36);
 
     </div>
 
-    <div id="search-modal" class="search-modal" role="dialog" aria-modal="true" aria-label="Recherche">
+    <div id="search-modal" class="search-modal" role="dialog" aria-modal="true" aria-label="Recherche" data-i18n-aria="Recherche">
         <div class="search-modal-backdrop" id="search-backdrop"></div>
         <div class="search-modal-content">
             <div class="search-header">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-                <input type="text" id="search-input" placeholder="Rechercher partout (ex. docker, radarr…)" autocomplete="off" />
+                <input type="text" id="search-input" placeholder="Rechercher partout (ex. docker, radarr…)" data-i18n-placeholder="Rechercher partout (ex. docker, radarr…)" aria-label="Recherche" data-i18n-aria="Recherche" autocomplete="off" />
                 <span class="search-kbd">ESC</span>
             </div>
             <ul id="search-results" class="search-results">

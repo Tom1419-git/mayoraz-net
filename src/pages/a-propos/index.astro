@@ -4,10 +4,10 @@ import Layout from '../../layouts/Layout.astro';
 const description = "Thomas Mayoraz, apprenti informaticien (voie Infra avec Maturité) à l'ETML de Lausanne : parcours, compétences et homelab de niveau production.";
 
 const skills = [
-  { k: 'Réseau', title: 'Administration Réseau & Serveurs', level: 90 },
-  { k: 'Matériel', title: 'Hardware, Montage PC & Dépannage', level: 95 },
-  { k: 'Systèmes', title: 'Systèmes, Sécurité & Haute Disponibilité', level: 85 },
-  { k: 'Code', title: 'Développement & Automatisation (Python, CI/CD)', level: 75 },
+  { k: 'Réseau', title: 'Administration Réseau & Serveurs', proof: 'DNS et DHCP redondants, VPN NetBird, reverse proxy Caddy' },
+  { k: 'Matériel', title: 'Hardware, Montage PC & Dépannage', proof: 'Mon PC en watercooling, montage sur mesure, dépannage' },
+  { k: 'Systèmes', title: 'Systèmes, Sécurité & Haute Disponibilité', proof: 'Une vingtaine de conteneurs Proxmox, SSO Authentik, sauvegardes testées' },
+  { k: 'Code', title: 'Développement & Automatisation (Python, CI/CD)', proof: 'Vektor en Python, Sonora en Rust, ce site en Astro' },
 ];
 
 const secrets = [
@@ -40,7 +40,7 @@ const secrets = [
     </div>
     <div class="ap-text">
       <p class="ap-first" id="about-intro">
-        <span data-i18n="Bonjour ! Je m'appelle Thomas Mayoraz, j'ai ">Bonjour ! Je m'appelle Thomas Mayoraz, j'ai </span><strong id="dynamic-age">17</strong><span data-i18n=" ans et je suis actuellement en "> ans et je suis actuellement en </span><strong id="dynamic-year">3ème</strong><span data-i18n=" année d'apprentissage informaticien (voie Infra avec Maturité) à l'ETML à Lausanne. Passionné par l'informatique depuis tout petit, j'ai décidé de faire de cette passion un métier."> année d'apprentissage informaticien (voie Infra avec Maturité) à l'ETML à Lausanne. Passionné par l'informatique depuis tout petit, j'ai décidé de faire de cette passion un métier.</span>
+        <span data-i18n="Bonjour ! Je m'appelle Thomas Mayoraz et je suis actuellement en ">Bonjour ! Je m'appelle Thomas Mayoraz et je suis actuellement en </span><strong id="dynamic-year">3ème</strong><span data-i18n=" année d'apprentissage informaticien (voie Infra avec Maturité) à l'ETML à Lausanne. Passionné par l'informatique depuis tout petit, j'ai décidé de faire de cette passion un métier."> année d'apprentissage informaticien (voie Infra avec Maturité) à l'ETML à Lausanne. Passionné par l'informatique depuis tout petit, j'ai décidé de faire de cette passion un métier.</span>
       </p>
       <p data-i18n="Mon parcours scolaire à l'ETML m'a permis d'acquérir des bases solides en programmation, administration réseau, gestion de bases de données et montage PC. Mais ce n'est qu'un début : je continue à apprendre chaque jour grâce à mes projets personnels, mes lectures techniques et mes collaborations.">Mon parcours scolaire à l'ETML m'a permis d'acquérir des bases solides en programmation, administration réseau, gestion de bases de données et montage PC. Mais ce n'est qu'un début : je continue à apprendre chaque jour grâce à mes projets personnels, mes lectures techniques et mes collaborations.</p>
       <p data-i18n-html="En dehors de l'école, je conçois et j'exploite un <strong>homelab de niveau production</strong> : une vingtaine de conteneurs sur Proxmox, un VPS d'entrée relié par NetBird, une connexion unique Authentik avec passkeys, des sauvegardes chiffrées testées automatiquement et des bascules de secours qui ont déjà servi en vraie panne. J'y ai développé <strong>Vektor</strong>, un assistant IA qui pilote cette infrastructure en langage naturel (LLM local, double confirmation obligatoire, déploiement continu), et Sonora, un lecteur de musique web écrit en Rust.">En dehors de l'école, je conçois et j'exploite un <strong>homelab de niveau production</strong> : une vingtaine de conteneurs sur Proxmox, un VPS d'entrée relié par NetBird, une connexion unique Authentik avec passkeys, des sauvegardes chiffrées testées automatiquement et des bascules de secours qui ont déjà servi en vraie panne. J'y ai développé <strong>Vektor</strong>, un assistant IA qui pilote cette infrastructure en langage naturel (LLM local, double confirmation obligatoire, déploiement continu), et Sonora, un lecteur de musique web écrit en Rust.</p>
@@ -64,8 +64,7 @@ const secrets = [
         <li class="skill">
           <span class="skill-k" data-i18n={s.k}>{s.k}</span>
           <span class="skill-t" data-i18n={s.title}>{s.title}</span>
-          <svg class="skill-bar" aria-hidden="true" preserveAspectRatio="none"><rect class="skill-track" width="100%" height="100%" /><rect class="skill-fill" width={`${s.level}%`} height="100%" /></svg>
-          <span class="skill-v">{s.level}%</span>
+          <span class="skill-p" data-i18n={s.proof}>{s.proof}</span>
         </li>
       ))}
     </ul>
@@ -114,15 +113,10 @@ const secrets = [
   <Fragment slot="scripts">
     <script is:inline>
       function updateDynamicText() {
-        const ageSpan = document.getElementById('dynamic-age');
         const yearSpan = document.getElementById('dynamic-year');
-        if (!ageSpan || !yearSpan) return;
+        if (!yearSpan) return;
 
-        const birthDate = new Date('2009-01-14');
         const today = new Date();
-        let age = today.getFullYear() - birthDate.getFullYear();
-        const m = today.getMonth() - birthDate.getMonth();
-        if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) age--;
 
         // Année scolaire : commence en août. 1ère = 2024-2025 … 4ème = 2027-2028
         const startApprenticeship = new Date('2024-08-01');
@@ -132,7 +126,6 @@ const secrets = [
         if (year < 1) year = 1;
 
         const currentLang = localStorage.getItem('site_lang') || 'FR';
-        ageSpan.textContent = age;
         if (currentLang === 'EN') {
           yearSpan.textContent = year === 1 ? '1st' : year === 2 ? '2nd' : year === 3 ? '3rd' : '4th';
         } else if (currentLang === 'DE') {

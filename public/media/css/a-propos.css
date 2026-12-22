@@ -12,13 +12,10 @@
 
 /* 02 — Compétences */
 .skills { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--head); }
-.skill { display: grid; grid-template-columns: 120px 1fr 220px 56px; gap: 24px; align-items: center; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.skill { display: grid; grid-template-columns: 120px 1fr 1fr; gap: 24px; align-items: center; padding: 22px 0; border-bottom: 1px solid var(--line); }
 .skill-k { font-family: var(--font-mono); font-size: .76rem; color: var(--accent-ink); }
 .skill-t { font-size: 1.08rem; font-weight: 600; letter-spacing: -0.02em; color: var(--head); }
-.skill-bar { display: block; width: 100%; height: 6px; }
-.skill-track { fill: var(--line); }
-.skill-fill { fill: var(--accent-fill); }
-.skill-v { font-family: var(--font-mono); font-size: .95rem; font-weight: 600; color: var(--head); text-align: right; }
+.skill-p { font-size: .95rem; line-height: 1.5; color: var(--muted); }
 
 /* 03 — Secrets */
 .detail dd code { font-family: var(--font-mono); font-size: .88em; padding: 2px 6px; border-radius: var(--radius-sm); background: var(--term-bg); color: var(--term-text); }
@@ -31,8 +28,5 @@
   .ap-intro .about-mark { order: -1; }
 }
 @media (max-width: 760px) {
-  .skill { grid-template-columns: 1fr 56px; gap: 8px 16px; }
-  .skill-k { grid-column: 1 / -1; }
-  .skill-bar { grid-column: 1; grid-row: 3; }
-  .skill-v { grid-row: 2 / 4; grid-column: 2; align-self: center; }
+  .skill { grid-template-columns: 1fr; gap: 6px; }
 }

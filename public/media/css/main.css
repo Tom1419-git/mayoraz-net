@@ -1562,10 +1562,6 @@ footer p a:hover {
 /* Badge de deploy (footer) : dernier deploy reussi par la CI + date de mise
    a jour. Alimente par /build.json au moment du deploiement Workers. La puce
    est coloree en JS (vert = frais, orange = ancien, ambre = info incomplete). */
-#deploy-badge {
-    margin-left: 8px;
-}
-
 #deploy-indicator {
     display: inline-block;
     width: 8px;
@@ -2384,7 +2380,6 @@ body.fade-out {
     font-size: 0.85rem;
     font-weight: 600;
     vertical-align: middle;
-    margin-left: 5px;
 }
 .status-badge:hover {
     background: color-mix(in srgb, var(--bg-dark) 80%, transparent);
@@ -2897,7 +2892,8 @@ code, kbd, pre { font-family: var(--font-mono); }
 
 /* Navigation */
 .main-nav { background: var(--nav-bg); border-bottom: 1px solid var(--line); }
-.nav-container { max-width: var(--wrap); padding: 0 32px; }
+/* Même largeur que .container : le logo tombe pile sur le bord du contenu. */
+.nav-container { max-width: 1200px; padding: 0 20px; }
 .logo { font-family: var(--font-heading); font-weight: 700; letter-spacing: -0.02em; font-size: 1.08rem; color: var(--head); }
 .logo:hover { color: var(--head); }
 .logo-dot { color: var(--accent); }
@@ -2947,6 +2943,8 @@ code, kbd, pre { font-family: var(--font-mono); }
 .site-footer .footer-nav a:hover { color: var(--head); }
 .site-footer .footer-bottom { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding-top: 22px; border-top: 1px solid var(--line); }
 .site-footer .footer-bottom p { font-size: 0.82rem; color: var(--muted); margin: 0; }
+.site-footer .footer-badges { display: flex; flex-wrap: wrap; gap: 8px; }
+.site-footer .footer-badges .status-badge { margin: 0; }
 .site-footer .footer-bottom p > a:not(.status-badge) { padding: 0; border: none; background: none; color: var(--muted); font-weight: 400; }
 .site-footer .footer-bottom p > a:not(.status-badge):hover { color: var(--head); }
 .status-badge { background: var(--tint) !important; border: 1px solid var(--line) !important; color: var(--muted) !important; font-family: var(--font-mono); font-size: 0.75rem !important; }
@@ -3071,6 +3069,9 @@ a.work-act.sw-link { display: inline-block; }
 @media (max-width: 900px) {
     .about-photo, .about-mark { width: 180px; }
     .am-letters { font-size: 4.4rem; }
+    .about-mark::before { width: 104px; height: 104px; right: -40px; top: -40px; }
+    .about-mark { padding: 16px; }
+    .am-meta { font-size: 0.6rem; }
 }
 @media (max-width: 760px) {
     .detail { grid-template-columns: 1fr; gap: 12px; }

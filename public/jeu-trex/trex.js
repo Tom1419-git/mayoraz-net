@@ -1,4 +1,15 @@
-﻿
+// ClientRouter n'exécute ce fichier qu'une fois par visite du site : le jeu est donc
+// (ré)initialisé à chaque affichage de la page, et démonté quand on la quitte.
+document.addEventListener('astro:page-load', () => {
+if (!document.getElementById('gameCanvas')) return;
+const controller = new AbortController();
+const { signal } = controller;
+document.addEventListener('astro:before-swap', () => {
+    gameRunning = false;
+    cancelAnimationFrame(animationId);
+    controller.abort();
+}, { once: true });
+
 const canvas = document.getElementById('gameCanvas');
 const ctx = canvas.getContext('2d');
 const scoreEl = document.getElementById('current-score');
@@ -201,6 +212,7 @@ function gameOver() {
 
 // Controls
 window.addEventListener('keydown', (e) => {
+    if (e.target.closest && e.target.closest('input, textarea, select, .search-modal')) return;
     if ((e.code === 'Space' || e.code === 'ArrowUp') && gameRunning) {
         e.preventDefault();
         player.jump();
@@ -208,16 +220,14 @@ window.addEventListener('keydown', (e) => {
         e.preventDefault();
         resetGame();
     }
-});
+}, { signal });
 
-canvas.addEventListener('touchstart', (e) => {
+// Tout le cadre répond au toucher, pas seulement le canvas (très bas sur mobile).
+document.querySelector('.game-container').addEventListener('touchstart', (e) => {
+    if (!gameRunning || e.target.closest('button')) return;
     e.preventDefault();
-    if (gameRunning) {
-        player.jump();
-    } else {
-        resetGame();
-    }
-});
+    player.jump();
+}, { passive: false });
 
 startBtn.addEventListener('click', resetGame);
 restartBtn.addEventListener('click', resetGame);
@@ -247,7 +257,7 @@ if (fullscreenBtn) {
     fullscreenBtn.addEventListener('click', () => {
         if (!document.fullscreenElement) {
             gameContainer.requestFullscreen().catch(err => {
-                console.error("Erreur plein ?cran: " + err.message);
+                console.error("Erreur plein écran: " + err.message);
             });
         } else {
             document.exitFullscreen();
@@ -257,11 +267,13 @@ if (fullscreenBtn) {
 
 
 document.addEventListener('keydown', (e) => {
-    if (e.key.toLowerCase() === 'f') {
+    if (e.target.closest && e.target.closest('input, textarea, select')) return;
+    if (e.key.toLowerCase() === 'f' && !e.ctrlKey && !e.metaKey) {
         if (!document.fullscreenElement) {
             gameContainer.requestFullscreen().catch(err => console.error(err));
         } else {
             document.exitFullscreen();
         }
     }
+}, { signal });
 });

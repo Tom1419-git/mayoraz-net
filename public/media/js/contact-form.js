@@ -8,8 +8,9 @@ document.addEventListener('astro:page-load', () => {
             const chips  = group.querySelectorAll('.chip');
             chips.forEach(chip => {
                 chip.addEventListener('click', () => {
-                    chips.forEach(c => c.classList.remove('active'));
+                    chips.forEach(c => { c.classList.remove('active'); c.setAttribute('aria-pressed', 'false'); });
                     chip.classList.add('active');
+                    chip.setAttribute('aria-pressed', 'true');
                     if (hidden) hidden.value = chip.dataset.value;
                 });
             });
@@ -41,7 +42,7 @@ document.addEventListener('astro:page-load', () => {
             textarea.addEventListener('input', () => {
                 const len = textarea.value.length;
                 charCount.textContent = len;
-                charCount.style.color = len > 900 ? '#ff6060' : '';
+                charCount.style.color = len > 2700 ? 'var(--danger)' : '';
             });
         }
 
@@ -165,6 +166,13 @@ document.addEventListener('astro:page-load', () => {
             const form      = this;
             const submitBtn = form.querySelector('button[type="submit"]');
             const origHTML  = submitBtn.innerHTML;
+            // Un jeton Turnstile ne sert qu'une fois : après tout échec, il en faut un neuf,
+            // sinon le renvoi serait refusé par la vérification anti-robot.
+            const renewToken = () => {
+                if (window.turnstile && typeof window.turnstile.reset === 'function') {
+                    try { window.turnstile.reset(); } catch (e) {}
+                }
+            };
             submitBtn.innerHTML = '<svg class="spinner" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="animation: spin 1s linear infinite;"><line x1="12" y1="2" x2="12" y2="6"></line><line x1="12" y1="18" x2="12" y2="22"></line><line x1="4.93" y1="4.93" x2="7.76" y2="7.76"></line><line x1="16.24" y1="16.24" x2="19.07" y2="19.07"></line><line x1="2" y1="12" x2="6" y2="12"></line><line x1="18" y1="12" x2="22" y2="12"></line><line x1="4.93" y1="19.07" x2="7.76" y2="16.24"></line><line x1="16.24" y1="7.76" x2="19.07" y2="4.93"></line></svg> <span>' + (window.t ? window.t('Envoi en cours...') : 'Envoi en cours...') + '</span>';
             submitBtn.disabled  = true;
             submitBtn.style.opacity = '0.7';
@@ -197,13 +205,9 @@ document.addEventListener('astro:page-load', () => {
             }).then(res => {
                 if (res.ok) { window.location.href = '/contact/merci/'; }
                 else {
+                    renewToken();
                     if (res.status === 403) {
-                        // Le serveur a refusé le token Turnstile : on redonne un token
-                        // neuf au visiteur au lieu de le laisser buter sur le même.
-                        if (window.turnstile && typeof window.turnstile.reset === 'function') {
-                            try { window.turnstile.reset(); } catch (e) {}
-                        }
-                        showFormError('Vérification anti-robot échouée. Rechargez la page et réessayez, ou écrivez-moi à', true);
+                        showFormError('Vérification anti-robot échouée. Attendez la nouvelle vérification et réessayez, ou écrivez-moi à', true);
                     } else if (res.status === 413 || res.status === 415) {
                         // Le serveur précise quand un vrai PDF est refusé pour son contenu.
                         res.text().catch(() => '').then(raison => rejectFile(raison.includes('PDF avec')
@@ -222,6 +226,7 @@ document.addEventListener('astro:page-load', () => {
                     submitBtn.style.cursor = 'pointer';
                 }
             }).catch(() => {
+                renewToken();
                 showFormError('Connexion interrompue. Vérifiez votre réseau, ou écrivez-moi à', true);
                 submitBtn.innerHTML = origHTML;
                 submitBtn.disabled  = false;

@@ -16,21 +16,44 @@
     const MIN_CHARS = 2;
 
     let indexPromise = null;   // promesse de construction de l'index
+    let indexLang = null;      // langue de l'index construit
     let lastQueryToken = 0;    // annulation des requêtes obsolètes
 
     // ---------- Construction de l'index ----------
 
+    /** Dictionnaire anglais si le site est affiché en anglais, sinon null. */
+    async function currentDict() {
+        if (localStorage.getItem('site_lang') !== 'EN' || typeof loadEnDict !== 'function') return null;
+        try { await loadEnDict(); return frToEn; } catch (e) { return null; }
+    }
+
+    /** Les pages sont écrites en français : on les traduit avant de les indexer. */
+    function translateDoc(doc, dict) {
+        doc.querySelectorAll('[data-i18n]').forEach(el => {
+            const val = dict[el.getAttribute('data-i18n')];
+            if (val) el.textContent = val;
+        });
+        doc.querySelectorAll('[data-i18n-html]').forEach(el => {
+            const val = dict[el.getAttribute('data-i18n-html')];
+            if (val) el.innerHTML = val;
+        });
+    }
+
     function fetchIndex() {
+        const lang = localStorage.getItem('site_lang') === 'EN' ? 'EN' : 'FR';
+        if (indexLang !== lang) { indexPromise = null; indexLang = lang; }
         if (!indexPromise) {
             indexPromise = fetch(INDEX_URL)
                 .then(r => (r.ok ? r.json() : Promise.reject('index HTTP ' + r.status)))
                 .then(async (manifest) => {
+                    const dict = await currentDict();
                     const entries = await Promise.all(manifest.pages.map(async (p) => {
                         try {
                             const res = await fetch(p.url);
                             if (!res.ok) return null;
                             const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
-                            return extractSections(doc, p);
+                            if (dict) translateDoc(doc, dict);
+                            return extractSections(doc, dict ? { ...p, title: dict[p.title] || p.title } : p);
                         } catch (e) { return null; }
                     }));
                     return entries.flat().filter(Boolean);

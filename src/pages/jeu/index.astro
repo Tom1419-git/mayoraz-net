@@ -1,5 +1,5 @@
 ---
-const buildHash = Date.now().toString(36);
+import { buildHash } from '../../lib/build';
 import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
 ---
@@ -13,7 +13,7 @@ import Layout from '../../layouts/Layout.astro';
 
         <div id="intro-container" class="intro-box">
     <h2 data-i18n="Prêt pour le défi ?">Prêt pour le défi ?</h2>
-    <p data-i18n="15 questions techniques tirées au hasard. Un classement remis à zéro chaque minuit.">15 questions techniques tirées au hasard. Un classement remis à zéro chaque minuit.</p>
+    <p data-i18n="15 questions techniques tirées au hasard, et un classement face à des joueurs 100 % inventés.">15 questions techniques tirées au hasard, et un classement face à des joueurs 100 % inventés.</p>
     <input type="text" id="pseudo-input" class="pseudo-input" placeholder="Entrez votre pseudo..." data-i18n-placeholder="Entrez votre pseudo..." maxlength="15" aria-label="Ton pseudo">
     <br>
     <button id="start-quiz-btn" class="btn-primary start-quiz-btn" data-i18n="Commencer le Quiz">Commencer le Quiz</button>
@@ -37,7 +37,7 @@ import Layout from '../../layouts/Layout.astro';
 
     
     <div id="leaderboard-container" class="leaderboard-box" style="display: none;">
-        <h2 data-i18n="🏆 Classement du Jour">🏆 Classement du Jour</h2>
+        <h2 data-i18n="🏆 Classement">🏆 Classement</h2>
         <table class="leaderboard-table">
             <thead>
                 <tr>
@@ -49,7 +49,7 @@ import Layout from '../../layouts/Layout.astro';
             <tbody id="leaderboard-body">
             </tbody>
         </table>
-        <p class="leaderboard-footer" data-i18n="Le classement se réinitialise tous les jours à minuit.">Le classement se réinitialise tous les jours à minuit.</p>
+        <p class="leaderboard-footer" data-i18n="Les autres joueurs sont inventés. Votre score, lui, est bien réel.">Les autres joueurs sont inventés. Votre score, lui, est bien réel.</p>
     </div>
 
     <div id="all-answers"></div>

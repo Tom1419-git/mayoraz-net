@@ -98,6 +98,9 @@ document.addEventListener('astro:page-load', () => {
 
         document.documentElement.lang = lang.toLowerCase();
 
+        // Titre de l'onglet (en français, il revient avec le rechargement de la page)
+        if (dict[document.title]) document.title = dict[document.title];
+
         // Textes simples
         document.querySelectorAll('[data-i18n]').forEach(el => {
             const key = el.getAttribute('data-i18n');
@@ -128,7 +131,7 @@ document.addEventListener('astro:page-load', () => {
         // Placeholders
         document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
             const key = el.getAttribute('data-i18n-placeholder');
-            el.setAttribute('placeholder', dict[key]);
+            if (dict[key]) el.setAttribute('placeholder', dict[key]);
         });
 
         document.dispatchEvent(new Event('languageChanged'));

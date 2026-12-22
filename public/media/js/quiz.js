@@ -1,4 +1,5 @@
 document.addEventListener('astro:page-load', () => {
+    if (!document.getElementById('quiz-container')) return; // autre page que le quiz
     const questions = [
         {
             question: "Qu'est-ce qu'une variable en programmation ?",

@@ -50,6 +50,11 @@
     white-space: nowrap;
 }
 
+/* Rouge d'erreur lisible (AA) dans les deux thèmes */
+:root { --danger: #B3261E; }
+:root[data-theme="dark"] { --danger: #FF8A80; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --danger: #FF8A80; } }
+
 /* Formulaire */
 .contact-form { display: flex; flex-direction: column; gap: 22px; }
 
@@ -65,13 +70,19 @@
     gap: 7px;
 }
 
-.form-group label {
+.form-group label,
+.form-label {
     font-size: 0.82rem;
     font-weight: 600;
     color: var(--text-muted);
     letter-spacing: 0.02em;
     text-transform: uppercase;
 }
+
+.form-label { margin: 0; }
+/* L'écart entre champs vient du gap du formulaire, pas des marges de main.css. */
+.contact-form .form-group,
+.contact-form .form-row { margin-bottom: 0; }
 
 .required { color: var(--accent); }
 .label-optional {
@@ -142,7 +153,6 @@
 .char-counter {
     font-size: 0.75rem;
     color: var(--text-muted);
-    opacity: 0.5;
     text-align: right;
     margin-top: 2px;
 }
@@ -178,12 +188,12 @@
 }
 .chip-urgent {
     border-color: rgba(255, 80, 80, 0.4);
-    color: #ff6060;
+    color: var(--danger);
 }
 .chip-urgent:hover, .chip-urgent.active {
     border-color: #ff4444;
     background: rgba(255, 68, 68, 0.12);
-    color: #ff4444;
+    color: var(--danger);
 }
 
 /* Radio pills (préférence de contact) */
@@ -198,7 +208,9 @@
     width: 0;
     height: 0;
 }
-.radio-pill span {
+.form-group label.radio-pill { position: relative; margin: 0; text-transform: none; letter-spacing: 0; }
+.radio-pill input:focus-visible + span { outline: 2px solid var(--accent-fill); outline-offset: 2px; }
+.radio-pill > span {
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -212,7 +224,7 @@
     transition: all 0.18s ease;
     user-select: none;
 }
-.radio-pill span:hover {
+.radio-pill > span:hover {
     border-color: var(--accent);
     color: var(--accent);
 }
@@ -224,7 +236,11 @@
 }
 
 /* Zone de dépôt de fichier */
-.file-upload-label {
+.form-group .file-upload-label {
+    position: relative;
+    margin: 0;
+    text-transform: none;
+    letter-spacing: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -244,9 +260,11 @@
     background: rgba(var(--accent-rgb), 0.05);
     color: var(--accent);
 }
-.file-input { display: none; }
+/* Masqué à l'œil mais atteignable au clavier */
+.form-group .file-input { position: absolute; width: 1px; height: 1px; padding: 0; opacity: 0; overflow: hidden; }
+.form-group .file-upload-label:focus-within { border-color: var(--accent); }
 .file-upload-text { font-size: 0.9rem; }
-.file-upload-hint { font-size: 0.75rem; opacity: 0.5; }
+.file-upload-hint { font-size: 0.75rem; font-weight: 400; }
 .file-name {
     font-size: 0.82rem;
     color: var(--accent);
@@ -358,7 +376,7 @@
     border: 1px solid rgba(239, 68, 68, 0.4);
     border-radius: 6px;
     background: rgba(239, 68, 68, 0.08);
-    color: #fca5a5;
+    color: var(--danger);
     font-size: 0.85rem;
     line-height: 1.5;
 }
@@ -410,6 +428,9 @@
 }
 
 .form-extra {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
     margin-bottom: 6px;
 }
 
@@ -460,15 +481,15 @@
     .contact-form select { padding-right: 36px; }
     .contact-form textarea { min-height: 120px; }
 
-    .form-group label { font-size: 0.76rem; letter-spacing: 0.05em; margin-bottom: 0; }
+    .form-group label:not(.radio-pill):not(.file-upload-label), .form-label { font-size: 0.76rem; letter-spacing: 0.05em; margin-bottom: 0; }
 
     .chip-group { gap: 7px; }
     .chip { padding: 8px 12px; font-size: 0.85rem; }
 
     .radio-group { gap: 8px; }
-    .radio-pill span { padding: 9px 12px; font-size: 0.85rem; }
+    .radio-pill > span { padding: 9px 12px; font-size: 0.85rem; }
 
-    .file-upload-label { padding: 16px 12px; gap: 6px; }
+    .form-group .file-upload-label { padding: 16px 12px; gap: 6px; }
     .file-upload-text { font-size: 0.85rem; }
     .file-upload-hint { font-size: 0.72rem; }
 
@@ -484,3 +505,7 @@
 
     .contact-list a, .contact-list .cl-row { grid-template-columns: 84px 1fr 20px; }
 }
+
+/* Page de confirmation */
+.merci-list { max-width: 620px; }
+.merci-home { margin-top: 40px; }

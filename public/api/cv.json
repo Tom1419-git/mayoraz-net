@@ -1,6 +1,5 @@
 {
   "name": "Thomas Mayoraz",
-  "age": 17,
   "role": "Apprenti Informaticien (Voie Infra avec Maturité)",
   "location": "Lausanne, VD, CH",
   "school": {
@@ -9,7 +8,6 @@
     "started": "2024-08-01",
     "diploma_expected": "2028 : CFC Informaticien + Maturité Professionnelle"
   },
-  "generated_note": "Champs datés calculables à la volée (âge, année scolaire) : la logique canonique est dans src/pages/a-propos/index.astro — né le 2009-01-14, apprentissage commencé en août 2024, 4 ans (CFC 2028).",
   "contact": {
     "email": "contact@mayoraz-net.ch",
     "website": "https://mayoraz-net.ch",
@@ -105,7 +103,7 @@
         "CSS Vanilla",
         "GitHub Actions"
       ],
-      "description": "Portfolio professionnel avec glassmorphism, i18n FR/EN, animations"
+      "description": "Portfolio statique bilingue FR/EN, thèmes clair et sombre, recherche globale et déploiement automatique"
     }
   ],
   "easter_egg": {

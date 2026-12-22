@@ -1,0 +1,144 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Page introuvable — Thomas Mayoraz" description="Cette page n'existe pas ou a été déplacée." robots="noindex">
+  <section class="sw-section page-intro">
+    <p class="sw-eyebrow">// 404</p>
+    <h1 class="sw-title page-title" data-i18n-html="Oups,<br><span class='hero-dim'>page introuvable.</span>">Oups,<br><span class="hero-dim">page introuvable.</span></h1>
+    <p class="sw-lead" data-i18n="Il semble que vous soyez perdu dans le cyberespace. La page que vous cherchez a peut-être été supprimée, renommée, ou n'a tout simplement jamais existé.">Il semble que vous soyez perdu dans le cyberespace. La page que vous cherchez a peut-être été supprimée, renommée, ou n'a tout simplement jamais existé.</p>
+    <p class="nf-home"><a class="sw-btn sw-btn--primary" href="/">← <span data-i18n="Retour à l'accueil">Retour à l'accueil</span></a></p>
+  </section>
+
+  <section class="sw-section sw-band" aria-labelledby="snake-title">
+    <div class="sw-head">
+      <div>
+        <h2 class="sw-title" id="snake-title">SysAdmin Snake</h2>
+        <p class="sw-lead" data-i18n="Avez-vous essayé de l'éteindre et de la rallumer ?">Avez-vous essayé de l'éteindre et de la rallumer ?</p>
+      </div>
+    </div>
+    <div class="snake">
+      <canvas id="snake-game" width="400" height="300"></canvas>
+      <button type="button" id="snake-overlay" class="snake-overlay">
+        <strong id="snake-msg" data-i18n="Cliquez pour jouer !">Cliquez pour jouer !</strong>
+        <span id="snake-sub" data-i18n="(Flèches ou glissement du doigt pour diriger)">(Flèches ou glissement du doigt pour diriger)</span>
+      </button>
+    </div>
+  </section>
+
+  <Fragment slot="scripts">
+    <script is:inline>
+      (function () {
+        document.addEventListener('astro:page-load', initSnake, { once: true });
+
+        function initSnake() {
+          const canvas = document.getElementById('snake-game');
+          if (!canvas) return;
+          const ctx = canvas.getContext('2d');
+          const overlay = document.getElementById('snake-overlay');
+          const msg = document.getElementById('snake-msg');
+          const sub = document.getElementById('snake-sub');
+          const t = (s) => (window.t ? window.t(s) : s);
+          const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+          const G = 20;
+          let snake, food, dx, dy, turned, score, loop = null;
+
+          function spawnFood() {
+            do {
+              food = {
+                x: Math.floor(Math.random() * (canvas.width / G)) * G,
+                y: Math.floor(Math.random() * (canvas.height / G)) * G,
+              };
+            } while (snake.some((p) => p.x === food.x && p.y === food.y));
+          }
+          function reset() {
+            snake = [{ x: 160, y: 160 }, { x: 140, y: 160 }, { x: 120, y: 160 }];
+            dx = G; dy = 0; score = 0; turned = false;
+            spawnFood();
+          }
+          function draw() {
+            ctx.fillStyle = css('--term-bg');
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = css('--live');
+            ctx.fillRect(food.x, food.y, G - 2, G - 2);
+            snake.forEach((p, i) => {
+              ctx.globalAlpha = i === 0 ? 1 : 0.6;
+              ctx.fillStyle = css('--accent-fill');
+              ctx.fillRect(p.x, p.y, G - 2, G - 2);
+            });
+            ctx.globalAlpha = 1;
+            ctx.fillStyle = css('--term-text');
+            ctx.font = '14px monospace';
+            ctx.fillText(t('Bugs corrigés : ') + score, 10, 20);
+          }
+          function step() {
+            const head = { x: snake[0].x + dx, y: snake[0].y + dy };
+            turned = false;
+            const out = head.x < 0 || head.x >= canvas.width || head.y < 0 || head.y >= canvas.height;
+            if (out || snake.some((p) => p.x === head.x && p.y === head.y)) return gameOver();
+            snake.unshift(head);
+            if (head.x === food.x && head.y === food.y) { score++; spawnFood(); } else snake.pop();
+            draw();
+          }
+          function gameOver() {
+            clearInterval(loop); loop = null;
+            msg.textContent = 'Kernel Panic ! Score : ' + score;
+            msg.removeAttribute('data-i18n');
+            sub.textContent = t('Cliquez pour relancer');
+            sub.setAttribute('data-i18n', 'Cliquez pour relancer');
+            overlay.hidden = false;
+          }
+          // Un seul virage par pas : deux touches rapides feraient demi-tour sur soi-même.
+          function turn(x, y) {
+            if (turned || (x && dx) || (y && dy)) return;
+            dx = x * G; dy = y * G; turned = true;
+          }
+
+          overlay.addEventListener('click', () => {
+            overlay.hidden = true;
+            overlay.blur();
+            reset(); draw();
+            clearInterval(loop);
+            loop = setInterval(step, 110);
+          });
+
+          const DIR = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] };
+          const onKey = (e) => {
+            if (!loop || !DIR[e.key]) return;
+            e.preventDefault();
+            turn(...DIR[e.key]);
+          };
+          window.addEventListener('keydown', onKey);
+
+          let sx = 0, sy = 0;
+          canvas.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+          canvas.addEventListener('touchmove', (e) => {
+            if (!loop) return;
+            e.preventDefault();
+            const mx = e.touches[0].clientX - sx, my = e.touches[0].clientY - sy;
+            if (Math.max(Math.abs(mx), Math.abs(my)) < 18) return;
+            if (Math.abs(mx) > Math.abs(my)) turn(Math.sign(mx), 0); else turn(0, Math.sign(my));
+            sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+          }, { passive: false });
+
+          document.addEventListener('astro:before-swap', () => {
+            clearInterval(loop); loop = null;
+            window.removeEventListener('keydown', onKey);
+          }, { once: true });
+
+          reset(); draw();
+        }
+      })();
+    </script>
+  </Fragment>
+</Layout>
+
+<style>
+  .nf-home { margin: 28px 0 0; }
+  .snake { position: relative; width: 100%; max-width: 520px; border: 1px solid var(--line-strong); border-radius: var(--radius); overflow: hidden; }
+  .snake canvas { display: block; width: 100%; height: auto; }
+  .snake-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px; padding: 16px; border: 0; background: rgba(0, 0, 0, .72); color: #fff; font: inherit; text-align: center; cursor: pointer; }
+  .snake-overlay[hidden] { display: none; }
+  .snake-overlay strong { font-size: 1.15rem; font-weight: 600; }
+  .snake-overlay span { font-size: .85rem; color: #C9C6BF; }
+</style>

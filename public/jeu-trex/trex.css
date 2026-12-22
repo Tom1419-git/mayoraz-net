@@ -1,4 +1,4 @@
-﻿
+
 .game-section {
     display: flex;
     justify-content: center;
@@ -9,7 +9,7 @@
     position: relative;
     width: 100%;
     max-width: 800px;
-    background: var(--card-bg, var(--glass-bg));
+    background: var(--bg);
     border: 2px solid var(--primary);
     border-radius: 12px;
     overflow: hidden;
@@ -46,7 +46,7 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background: var(--glass-bg, rgba(0, 0, 0, 0.85));
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
     backdrop-filter: blur(4px);
     display: flex;
     flex-direction: column;
@@ -87,7 +87,19 @@ kbd {
 .game-links { margin: 22px 0 0; }
 .score-right { display: flex; gap: 15px; align-items: center; }
 #fullscreen-btn { background: none; border: 0; padding: 0; display: flex; align-items: center; color: var(--accent-ink); cursor: pointer; }
-.game-overlay p[data-i18n="Appuyez sur Espace"] { margin-bottom: 20px; }
 .difficulty-selector { margin: 15px 0; display: flex; gap: 10px; justify-content: center; }
 .diff-btn { padding: 6px 16px; border-radius: var(--radius-sm); border: 1px solid var(--accent-fill); background: transparent; color: var(--accent-ink); font: inherit; cursor: pointer; }
 .diff-btn.active { background: var(--accent-fill); color: var(--on-accent); }
+.game-overlay p { margin: 0 0 10px; line-height: 1.5; }
+.game-overlay h2 { margin: 0 0 10px; }
+.game-overlay .cta-button { padding: 11px 22px; background: var(--head); border-color: var(--head); color: var(--bg) !important; font: inherit; font-weight: 500; cursor: pointer; }
+.game-overlay .cta-button:hover { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--on-accent) !important; }
+
+/* Mobile : le canvas ne fait que 125 px de haut. Le cadre est agrandi pour que le
+   menu tienne en entier, et la piste est posée en bas. */
+@media (max-width: 700px) {
+    .game-container { min-height: 330px; display: flex; flex-direction: column; justify-content: flex-end; touch-action: manipulation; }
+    .score-board { font-size: 0.95rem; padding: 10px 14px; }
+    .game-overlay { padding: 16px; }
+    .game-overlay h2 { font-size: 1.5rem; }
+}

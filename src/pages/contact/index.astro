@@ -1,5 +1,5 @@
 ---
-const buildHash = Date.now().toString(36);
+import { buildHash } from '../../lib/build';
 import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
 
@@ -112,8 +112,8 @@ const serviceLd = {
                     <!-- Message -->
                     <div class="form-group">
                         <label for="message" data-i18n-html="form_message">Décrivez votre projet <span class="required">*</span></label>
-                        <textarea id="message" name="message" data-i18n="Décrivez votre besoin, vos contraintes et vos délais. Plus votre demande est précise, mieux je pourrai vous aider." placeholder="Décrivez votre besoin, vos contraintes et vos délais. Plus votre demande est précise, mieux je pourrai vous aider." required></textarea>
-                        <span class="char-counter"><span id="char-count">0</span> / 1000</span>
+                        <textarea id="message" name="message" data-i18n="Décrivez votre besoin, vos contraintes et vos délais. Plus votre demande est précise, mieux je pourrai vous aider." placeholder="Décrivez votre besoin, vos contraintes et vos délais. Plus votre demande est précise, mieux je pourrai vous aider." maxlength="3000" required></textarea>
+                        <span class="char-counter"><span id="char-count">0</span> / 3000</span>
                     </div>
 
                     <button type="button" class="form-toggle" id="toggle-extra" aria-expanded="false" aria-controls="form-extra">
@@ -129,14 +129,14 @@ const serviceLd = {
                             </div>
                             <div class="form-group">
                                 <label for="commune" data-i18n="Commune / Ville">Commune / Ville</label>
-                                <input type="text" id="commune" name="commune" placeholder="Lausanne, Morges, Renens..." data-i18n-placeholder="Lausanne, Morges, Renens...">
+                                <input type="text" id="commune" name="commune" placeholder="Lausanne, Morges, Renens…" data-i18n-placeholder="Lausanne, Morges, Renens…">
                             </div>
                         </div>
 
                     <!-- A : Urgence -->
                     <div class="form-group">
-                        <label data-i18n="Délai souhaité">Délai souhaité</label>
-                        <div class="chip-group" id="urgence-chips">
+                        <p class="form-label" id="lbl-delai" data-i18n="Délai souhaité">Délai souhaité</p>
+                        <div class="chip-group" id="urgence-chips" role="group" aria-labelledby="lbl-delai">
                             <input type="hidden" id="urgence" name="urgence" value="">
                             <button type="button" class="chip" data-value="pas-urgent" data-i18n="Pas urgent">Pas urgent</button>
                             <button type="button" class="chip" data-value="1-2-semaines" data-i18n="1–2 semaines">1–2 semaines</button>
@@ -147,8 +147,8 @@ const serviceLd = {
 
                     <!-- Budget -->
                     <div class="form-group">
-                        <label data-i18n="Budget approximatif (CHF)">Budget approximatif (CHF)</label>
-                        <div class="chip-group" id="budget-chips">
+                        <p class="form-label" id="lbl-budget" data-i18n="Budget approximatif (CHF)">Budget approximatif (CHF)</p>
+                        <div class="chip-group" id="budget-chips" role="group" aria-labelledby="lbl-budget">
                             <input type="hidden" id="budget" name="budget" value="">
                             <button type="button" class="chip" data-value="" data-i18n="Non défini">Non défini</button>
                             <button type="button" class="chip" data-value="0-500">0–500</button>
@@ -160,8 +160,8 @@ const serviceLd = {
 
                     <!-- E : Préférence de contact -->
                     <div class="form-group">
-                        <label data-i18n="Préférence de contact">Préférence de contact</label>
-                        <div class="radio-group">
+                        <p class="form-label" id="lbl-pref" data-i18n="Préférence de contact">Préférence de contact</p>
+                        <div class="radio-group" role="radiogroup" aria-labelledby="lbl-pref">
                             <label class="radio-pill">
                                 <input type="radio" name="contact_pref" value="Email" checked>
                                 <span>
@@ -188,7 +188,7 @@ const serviceLd = {
 
                     <!-- D : Pièce jointe -->
                     <div class="form-group">
-                        <label for="attachment" data-i18n="Pièce jointe (optionnel)">Pièce jointe <span class="label-optional" data-i18n="optionnel">optionnel</span></label>
+                        <label for="attachment"><span data-i18n="Pièce jointe">Pièce jointe</span> <span class="label-optional" data-i18n="optionnel">optionnel</span></label>
                         <label class="file-upload-label" for="attachment">
                             <input type="file" id="attachment" name="attachment" accept=".pdf,.jpg,.jpeg,.png,.webp" class="file-input">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
@@ -275,63 +275,44 @@ const serviceLd = {
 <script is:inline src={`/media/js/contact-form.js?v=${buildHash}`} defer></script>
 
 <script is:inline>
-        // Turnstile chargé À LA DEMANDE (au premier focus du formulaire) : les 9+ requêtes
-        // challenges.cloudflare.com ne tirent plus sur la chargement initial (LCP/TBT).
-        // Le rendu du widget reste prêt avant le submit (l'utilisateur remplit le form).
-        let turnstileWidgetId = null;
-        let turnstileLoaded = false;
-        let turnstileLoading = false;
+        // Turnstile chargé À LA DEMANDE (au premier focus du formulaire) : ses requêtes
+        // ne pèsent pas sur le chargement initial, et le widget est prêt avant l'envoi.
+        (function () {
+            let widgetId = null;
+            let loading = false;
 
-        function loadTurnstile() {
-            if (turnstileLoaded || turnstileLoading) return;
-            turnstileLoading = true;
-            const s = document.createElement('script');
-            s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onloadTurnstileCallback';
-            s.async = true;
-            s.onload = () => { turnstileLoading = false; turnstileLoaded = true; };
-            s.onerror = () => { turnstileLoading = false; };
-            document.head.appendChild(s);
-        }
-        window.loadTurnstile = loadTurnstile;
-
-        window.onloadTurnstileCallback = function () {
-            renderTurnstile();
-        };
-
-        function renderTurnstile() {
-            if (typeof turnstile === 'undefined') return;
-            // Le widget suit le thème forcé du site, sinon celui de l'appareil.
-            if (turnstileWidgetId !== null) {
-                turnstile.remove(turnstileWidgetId);
+            function renderTurnstile() {
+                if (typeof turnstile === 'undefined' || !document.getElementById('cf-turnstile-container')) return;
+                if (widgetId !== null) turnstile.remove(widgetId);
+                // Le widget suit le thème forcé du site, sinon celui de l'appareil.
+                widgetId = turnstile.render('#cf-turnstile-container', {
+                    sitekey: '0x4AAAAAADhc2UTooOzxGXSX',
+                    theme: document.documentElement.dataset.theme || 'auto',
+                    language: document.documentElement.lang || 'auto',
+                    size: 'flexible'
+                });
             }
+            window.onloadTurnstileCallback = renderTurnstile;
 
-            turnstileWidgetId = turnstile.render('#cf-turnstile-container', {
-                sitekey: '0x4AAAAAADhc2UTooOzxGXSX',
-                theme: document.documentElement.dataset.theme || 'auto',
-                size: 'flexible'
+            window.loadTurnstile = function () {
+                if (loading || typeof turnstile !== 'undefined') return;
+                loading = true;
+                const s = document.createElement('script');
+                s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onloadTurnstileCallback';
+                s.async = true;
+                s.onload = s.onerror = () => { loading = false; };
+                document.head.appendChild(s);
+            };
+
+            document.addEventListener('astro:page-load', () => {
+                widgetId = null; // l'ancien widget est parti avec l'ancienne page
+                const form = document.querySelector('.contact-form');
+                if (!form) return;
+                form.addEventListener('focusin', window.loadTurnstile);
+                form.addEventListener('pointerdown', window.loadTurnstile);
+                renderTurnstile();
             });
-        }
-
-        // Observer pour détecter quand le bouton thème est cliqué
-        let observer;
-        
-        document.addEventListener('astro:page-load', () => {
-            const container = document.getElementById('cf-turnstile-container');
-            if (container) {
-                // Chargement au premier focus/interaction dans le formulaire
-                const form = container.closest('form');
-                if (form) {
-                    const trigger = () => loadTurnstile();
-                    form.addEventListener('focusin', trigger, { once: false, capture: true });
-                    form.addEventListener('pointerdown', trigger, { once: false, capture: true });
-                }
-                if (typeof turnstile !== 'undefined' && turnstileLoaded) {
-                    renderTurnstile();
-                }
-                
-
-            }
-        });
+        })();
     </script>
     </Fragment>
     <script type="application/ld+json" set:html={JSON.stringify(serviceLd)} />

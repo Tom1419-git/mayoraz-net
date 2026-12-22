@@ -1,9 +1,10 @@
 ---
 import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
+import { buildHash } from '../../lib/build';
 ---
 
-<Layout title="Admin Run — Thomas Mayoraz" description="Mini-jeu caché T-Rex version SysAdmin. Évitez les pannes réseau !" cssFile="/jeu-trex/trex.css?v=1782221779" robots="noindex, nofollow">
+<Layout title="Admin Run — Thomas Mayoraz" description="Mini-jeu caché T-Rex version SysAdmin. Évitez les pannes réseau !" cssFile="/jeu-trex/trex.css" robots="noindex, nofollow">
   <section class="sw-section page-intro game-intro">
     <p class="sw-eyebrow">// <span data-i18n="Jeu caché">Jeu caché</span></p>
     <h1 class="sw-title page-title"><span data-i18n="Admin Run">Admin Run</span><br><span class="hero-dim" data-i18n="Mission : Maintenir le serveur en ligne !">Mission : Maintenir le serveur en ligne !</span></h1>
@@ -14,13 +15,13 @@ import Layout from '../../layouts/Layout.astro';
                 <div class="game-container">
                     <div class="score-board">
                         <span><span data-i18n="Score:">Score:</span> <span id="current-score">0</span></span>
-                        <div class="score-right"><span><span data-i18n="Record:">Record:</span> <span id="high-score">0</span></span><button id="fullscreen-btn" aria-label="Plein écran" data-i18n-aria="Plein écran" title="Plein écran (F)" data-i18n="Plein écran (F)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg></button></div>
+                        <div class="score-right"><span><span data-i18n="Record:">Record:</span> <span id="high-score">0</span></span><button id="fullscreen-btn" aria-label="Plein écran" data-i18n-aria="Plein écran" title="Plein écran (F)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg></button></div>
                     </div>
                     <canvas id="gameCanvas" width="800" height="300"></canvas>
                     
                     <div id="start-overlay" class="game-overlay">
                         <h2 data-i18n="Prêt à courir ?">Prêt à courir ?</h2>
-                        <p data-i18n="Appuyez sur Espace">Appuyez sur <kbd data-i18n="Espace">Espace</kbd> ou <span data-i18n="touchez l'écran pour sauter.">touchez l'écran pour sauter.</span></p>
+                        <p data-i18n-html="<kbd>Espace</kbd> ou un toucher pour sauter."><kbd>Espace</kbd> ou un toucher pour sauter.</p>
                         <p data-i18n="Évitez les Routeurs en feu (🔥) et les Bugs (🐛) !">Évitez les Routeurs en feu (🔥) et les Bugs (🐛) !</p>
                         
                         <div class="difficulty-selector">
@@ -42,6 +43,6 @@ import Layout from '../../layouts/Layout.astro';
             </section>
     
     <Fragment slot="scripts">
-        <script is:inline src="/jeu-trex/trex.js?v=1782221779"></script>
+        <script is:inline src={`/jeu-trex/trex.js?v=${buildHash}`}></script>
     </Fragment>
 </Layout>

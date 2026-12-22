@@ -1,5 +1,5 @@
 ---
-const buildHash = Date.now().toString(36);
+import { buildHash } from '../../lib/build';
 import { Image } from 'astro:assets';
 import setup1Img from '../../assets/img/builds-pc/pc-setup1.webp';
 import setup2Img from '../../assets/img/builds-pc/pc-setup2.webp';
@@ -45,7 +45,7 @@ const buildLd = {
   <section class="sw-section page-intro">
     <p class="sw-eyebrow">// <span data-i18n="Builds PC">Builds PC</span></p>
     <h1 class="sw-title page-title" data-i18n-html="Monté à la main,<br><span class='hero-dim'>pièce par pièce.</span>">Monté à la main,<br><span class="hero-dim">pièce par pièce.</span></h1>
-    <p class="sw-lead" data-i18n="Découvrez mes configurations PC personnalisées, assemblées avec soin pour différents usages : gaming, workstation et home server. Chaque build est optimisé pour son usage spécifique.">Découvrez mes configurations PC personnalisées, assemblées avec soin pour différents usages : gaming, workstation et home server. Chaque build est optimisé pour son usage spécifique.</p>
+    <p class="sw-lead" data-i18n="Mon PC de tous les jours, choisi pièce par pièce et monté moi-même. Il sert au développement, à la virtualisation et à un peu de jeu.">Mon PC de tous les jours, choisi pièce par pièce et monté moi-même. Il sert au développement, à la virtualisation et à un peu de jeu.</p>
   </section>
 
   <!-- 01 — Setup actuel -->
