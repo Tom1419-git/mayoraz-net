@@ -1,7 +1,4 @@
 document.addEventListener('astro:page-load', () => {
-        // Les boutons d'appel sont traités par /media/js/call.js, partagé avec
-        // les pages de remerciement.
-
         // ── Chips génériques (budget + urgence) ──────────────────────────
         document.querySelectorAll('.chip-group').forEach(group => {
             const hidden = group.querySelector('input[type="hidden"]');

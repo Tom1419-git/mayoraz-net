@@ -3,7 +3,6 @@
    ==================================================== */
 
 /* Intro DA Suisse (page-intro + sw-lead viennent de main.css) */
-.contact-appel { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 22px 0 0; color: var(--muted); font-size: .95rem; }
 .contact-intro-wrap { padding-bottom: 48px; }
 
 /* Honeypot anti-spam : hors écran */
@@ -295,35 +294,6 @@
     top: 90px;
 }
 .contact-aside-title { display: block; text-align: left; margin: 0 0 24px; font-size: 1.5rem; letter-spacing: -0.03em; color: var(--head); }
-.contact-list .contact-info-call { width: 100%; cursor: pointer; }
-
-/* Bouton d'appel : le numéro n'est pas affiché, seul le libellé l'est. */
-.btn-call {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 8px 14px;
-    border: 1px solid var(--line-strong);
-    border-radius: var(--radius);
-    background: transparent;
-    color: var(--head);
-    font-family: inherit;
-    font-size: 0.85rem;
-    font-weight: 600;
-    line-height: 1.2;
-    text-decoration: none;
-    cursor: pointer;
-    vertical-align: middle;
-    transition: var(--transition);
-    /* iOS Safari imposait sinon son bouton natif (fond blanc, texte noir). */
-    -webkit-appearance: none;
-    appearance: none;
-}
-.btn-call:hover { border-color: var(--head); }
-.btn-call svg { color: var(--accent-fill); }
-.btn-call svg { flex-shrink: 0; }
-
-.contact-info-call { cursor: pointer; -webkit-appearance: none; appearance: none; }
 
 /* Disponibilité */
 .contact-availability {
@@ -460,9 +430,6 @@
 
     /* Un libellé doit être plus proche de son champ que du champ précédent. */
     .form-row { grid-template-columns: 1fr; gap: 20px; }
-
-    .contact-appel { gap: 8px; }
-    .btn-call { margin-left: 0; min-height: 40px; padding: 8px 18px; font-size: 0.9rem; }
 
     .contact-form-header { margin-bottom: 18px; gap: 8px; }
     .contact-form-header h2 { font-size: 1.2rem; }
