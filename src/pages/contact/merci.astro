@@ -1,6 +1,5 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import { buildHash } from '../../lib/build';
 ---
 
 <Layout title="Message envoyé — Thomas Mayoraz" description="Confirmation d'envoi du message. Merci de m'avoir contacté, je vous répondrai rapidement." cssFile="/media/css/contact.css" robots="noindex, nofollow">
@@ -14,17 +13,12 @@ import { buildHash } from '../../lib/build';
     <div class="sw-head">
       <div>
         <h2 class="sw-title" id="urgent-title" data-i18n="C'est urgent ?">C'est urgent ?</h2>
-        <p class="sw-lead" data-i18n="Appelez-moi, ou écrivez-moi directement par e-mail.">Appelez-moi, ou écrivez-moi directement par e-mail.</p>
+        <p class="sw-lead" data-i18n="Écrivez-moi directement par e-mail.">Écrivez-moi directement par e-mail.</p>
       </div>
     </div>
     <ul class="contact-list merci-list">
-      <li><a class="contact-info-call" data-call="[numero retire]"><span class="cl-k" data-i18n="Téléphone">Téléphone</span><span class="cl-v" data-i18n="Appeler">Appeler</span><span class="cl-a" aria-hidden="true">→</span></a></li>
       <li><!--email_off--><a href="mailto:contact@mayoraz-net.ch"><span class="cl-k" data-i18n="Email">Email</span><span class="cl-v">contact@mayoraz-net.ch</span><span class="cl-a" aria-hidden="true">→</span></a><!--/email_off--></li>
     </ul>
     <p class="merci-home"><a class="sw-btn sw-btn--primary" href="/">← <span data-i18n="Retour à l'accueil">Retour à l'accueil</span></a></p>
   </section>
-
-  <Fragment slot="scripts">
-    <script is:inline src={`/media/js/call.js?v=${buildHash}`} defer></script>
-  </Fragment>
 </Layout>
