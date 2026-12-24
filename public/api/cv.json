@@ -64,6 +64,14 @@
     "french": "Native",
     "english": "Professional / B2"
   },
+  "services": [
+    {
+      "name": "Création de site internet",
+      "url": "https://mayoraz-net.ch/creation-site-internet/",
+      "area": "Lausanne et Suisse romande",
+      "price": "Dès 800 CHF, première année comprise, puis 69 CHF par an"
+    }
+  ],
   "projects": [
     {
       "name": "Vektor",
@@ -93,7 +101,7 @@
         "Loki",
         "restic"
       ],
-      "description": "Petite infra de production exploitée seul : Proxmox (~20 LXC + 1 VM), VPS d'entrée relié par NetBird, SSO Authentik avec copie de secours restaurée en moins d'une minute, conteneurs de secours automatiques, sauvegardes quotidiennes chiffrées avec tests de restauration, supervision Prometheus/Grafana/Loki/Uptime Kuma."
+      "description": "Petite infra de production exploitée seul : Proxmox (une vingtaine de conteneurs LXC), VPS d'entrée relié par NetBird, SSO Authentik avec copie de secours restaurée en moins d'une minute, conteneurs de secours automatiques, sauvegardes quotidiennes chiffrées avec tests de restauration, supervision Prometheus/Grafana/Loki/Uptime Kuma."
     },
     {
       "name": "Site Portfolio",
