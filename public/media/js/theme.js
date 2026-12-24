@@ -157,8 +157,7 @@ document.addEventListener('astro:page-load', () => {
             const email = this.getAttribute('href').replace('mailto:', '');
             navigator.clipboard.writeText(email).then(() => {
                 if (typeof showToast === 'function') {
-                    let msg = document.documentElement.lang === 'en' ? 'Email copied to clipboard!' : (document.documentElement.lang === 'de' ? 'E-Mail in die Zwischenablage kopiert!' : 'Email copié dans le presse-papier !');
-                    showToast(msg, 'success');
+                    showToast(document.documentElement.lang === 'en' ? 'E-mail address copied' : 'Adresse e-mail copiée');
                 }
             });
             // On ne fait pas e.preventDefault() pour que l'app mail s'ouvre normalement !

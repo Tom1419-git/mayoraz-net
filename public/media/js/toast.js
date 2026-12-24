@@ -1,32 +1,20 @@
 // media/js/toast.js
-
-document.addEventListener('astro:page-load', () => {
-    // Inject the toast container into the body
-    const container = document.createElement('div');
-    container.id = 'toast-container';
-    document.body.appendChild(container);
-
-    // Global function to show toasts
-    window.showToast = function(message, type = 'info', duration = 4000) {
-        const toast = document.createElement('div');
-        toast.className = `toast ${type}`;
-        
-        toast.innerHTML = `
-            ${message}
-            <div class="toast-progress">
-                <div class="toast-progress-bar" style="animation-duration: ${duration}ms"></div>
-            </div>
-        `;
-        
-        document.getElementById('toast-container').appendChild(toast);
-        
-        // Trigger animation
-        setTimeout(() => toast.classList.add('show'), 10);
-        
-        // Remove after duration
-        setTimeout(() => {
-            toast.classList.remove('show');
-            setTimeout(() => toast.remove(), 400); // Wait for transition
-        }, duration);
+// Petite confirmation en bas de l'écran, une seule à la fois. À réserver aux actions
+// dont le résultat ne se voit pas (adresse copiée), jamais à un changement déjà visible.
+(() => {
+    let timer;
+    window.showToast = (message, duration = 2600) => {
+        let el = document.getElementById('toast');
+        if (!el) {
+            el = document.createElement('p');
+            el.id = 'toast';
+            el.setAttribute('role', 'status');
+            document.body.appendChild(el);
+            el.getBoundingClientRect(); // l'état de départ doit être peint pour que l'apparition s'anime
+        }
+        el.textContent = message;
+        el.classList.add('show');
+        clearTimeout(timer);
+        timer = setTimeout(() => el.classList.remove('show'), duration);
     };
-});
+})();
