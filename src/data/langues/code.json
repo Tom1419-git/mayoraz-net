@@ -1,0 +1,112 @@
+{
+  "SSO devant l'app, voir le guide suivant": {
+    "en": "SSO in front of the app, see the next guide",
+    "de": "SSO vor der App, siehe nächste Anleitung",
+    "it": "SSO davanti all'app, vedi la guida seguente"
+  },
+  "principal, puis secours": {
+    "en": "primary, then backup",
+    "de": "Hauptserver, dann Ersatz",
+    "it": "principale, poi riserva"
+  },
+  "doit répondre une IP": {
+    "en": "should return an IP",
+    "de": "muss eine IP liefern",
+    "it": "deve rispondere un IP"
+  },
+  "doit répondre 0.0.0.0": {
+    "en": "should return 0.0.0.0",
+    "de": "muss 0.0.0.0 liefern",
+    "it": "deve rispondere 0.0.0.0"
+  },
+  "version fixée, pas latest": {
+    "en": "pinned version, not latest",
+    "de": "feste Version, nicht latest",
+    "it": "versione fissa, non latest"
+  },
+  "on remet l'ancienne image": {
+    "en": "put the old image back",
+    "de": "altes Image zurücksetzen",
+    "it": "si ripristina la vecchia immagine"
+  },
+  "agrandi à chaud": {
+    "en": "grown while running",
+    "de": "im laufenden Betrieb vergrössert",
+    "it": "ingrandito a caldo"
+  },
+  "avant mise à jour": {
+    "en": "before update",
+    "de": "vor dem Update",
+    "it": "prima dell'aggiornamento"
+  },
+  "… modification …": {
+    "en": "… change …",
+    "de": "… Änderung …",
+    "it": "… modifica …"
+  },
+  "si ça a mal tourné": {
+    "en": "if it went wrong",
+    "de": "falls es schiefging",
+    "it": "se è andata male"
+  },
+  "si tout va bien": {
+    "en": "if all is well",
+    "de": "wenn alles gut läuft",
+    "it": "se va tutto bene"
+  },
+  "la moindre erreur arrête tout": {
+    "en": "any error stops everything",
+    "de": "jeder Fehler stoppt alles",
+    "it": "il minimo errore ferma tutto"
+  },
+  "… sauvegarde …": {
+    "en": "… backup …",
+    "de": "… Backup …",
+    "it": "… backup …"
+  },
+  "expire dans $jours jours": {
+    "en": "expires in $jours days",
+    "de": "läuft in $jours Tagen ab",
+    "it": "scade tra $jours giorni"
+  },
+  "« pas cette nuit »": {
+    "en": "“not tonight”",
+    "de": "«heute Nacht nicht»",
+    "it": "«non stanotte»"
+  },
+  "se remet à « d » à chaque démarrage": {
+    "en": "goes back to “d” at every boot",
+    "de": "springt bei jedem Start auf «d» zurück",
+    "it": "torna a «d» a ogni avvio"
+  },
+  "plan B : réveil BIOS": {
+    "en": "plan B: BIOS wake-up",
+    "de": "Plan B: Wecken per BIOS",
+    "it": "piano B: sveglia del BIOS"
+  },
+  "Proxmox réveillé": {
+    "en": "Proxmox is awake",
+    "de": "Proxmox ist wach",
+    "it": "Proxmox è sveglio"
+  },
+  "qu'est-ce qui prend la place ?": {
+    "en": "what is taking up space?",
+    "de": "was braucht Platz?",
+    "it": "che cosa occupa spazio?"
+  },
+  "images inutilisées": {
+    "en": "unused images",
+    "de": "unbenutzte Images",
+    "it": "immagini inutilizzate"
+  },
+  "cache de construction": {
+    "en": "build cache",
+    "de": "Build-Cache",
+    "it": "cache di build"
+  },
+  "$n erreurs": {
+    "en": "$n errors",
+    "de": "$n Fehler",
+    "it": "$n errori"
+  }
+}

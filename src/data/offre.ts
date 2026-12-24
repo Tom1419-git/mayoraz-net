@@ -35,6 +35,8 @@ interface Texte {
   /** Étiquette de la formule mise en avant. Pas de « la plus choisie » tant que ce n'est pas vrai. */
   conseil: string;
   evolutif: [string, string];
+  /** Cloudflare est américain : ne pas écrire que tout est suisse, seulement le nom de domaine. */
+  hebergement: [string, string];
   ensuite: [string, string];
   enLigne: string;
   deroulement: string;
@@ -84,6 +86,7 @@ export const offre: Record<Langue, Texte> = {
     ],
     conseil: 'Recommandée',
     evolutif: ['Prix évolutif selon votre projet.', 'Vous connaissez le montant avant de commencer.'],
+    hebergement: ['Hébergement et nom de domaine.', 'En général, votre site est hébergé chez Cloudflare et votre nom de domaine est pris chez Infomaniak, en Suisse. Vous avez déjà un site ou un CMS ? Je m’adapte.'],
     ensuite: [`Suivi facultatif : ${suivi} CHF par an`, ", dès la deuxième année. Je m'occupe de votre nom de domaine, je surveille le site, je fais deux petites modifications par an et je vous envoie un bilan. Sans suivi, vous gérez votre nom de domaine vous-même. Une boutique en ligne ou un besoin particulier : je vous fais un devis avant de commencer."],
     enLigne: 'Sites déjà en ligne',
     deroulement: 'Comment ça se passe',
@@ -105,6 +108,14 @@ export const offre: Record<Langue, Texte> = {
       {
         q: `Le suivi à ${suivi} CHF par an est-il obligatoire ?`,
         a: 'Non. Il est utile si vous voulez que je m’occupe de votre nom de domaine, que je surveille le site et que je fasse deux petites modifications par an. Un bilan de l’année est aussi compris. Sans suivi, vous gérez votre nom de domaine vous-même. Les changements plus importants font l’objet d’un devis séparé.',
+      },
+      {
+        q: 'Où mon site est-il hébergé ?',
+        a: 'En général chez Cloudflare, un réseau mondial qui protège aussi le site contre les attaques. Il n’est pas hébergé chez moi : votre site ne dépend pas de mes serveurs. Le nom de domaine est pris chez Infomaniak, une entreprise suisse.',
+      },
+      {
+        q: 'J’ai déjà un site. Pouvez-vous partir de l’existant ?',
+        a: 'Oui. Je m’adapte à votre site, à votre hébergeur ou à votre outil de gestion (CMS) actuel. Je regarde d’abord ce que vous avez, puis je vous dis ce qui peut être gardé et combien coûtent les changements.',
       },
       {
         q: 'La maquette gratuite m’engage-t-elle ?',
@@ -158,6 +169,7 @@ export const offre: Record<Langue, Texte> = {
     ],
     conseil: 'Recommended',
     evolutif: ['The price depends on your project.', 'You know the amount before we start.'],
+    hebergement: ['Hosting and domain name.', 'Your website is usually hosted with Cloudflare and your domain name is registered with Infomaniak, in Switzerland. Already have a website or a CMS? I can work with it.'],
     ensuite: [`Optional yearly plan: CHF ${suivi}`, ', from the second year. I take care of your domain name, monitor the website, make two small changes a year and send you a yearly review. Without the plan, you manage your domain name yourself. For an online shop or a special request, I give you a quote before we start.'],
     enLigne: 'Websites already online',
     deroulement: 'How it works',
@@ -179,6 +191,14 @@ export const offre: Record<Langue, Texte> = {
       {
         q: `Is the CHF ${suivi} yearly plan compulsory?`,
         a: 'No. It is useful if you want me to take care of your domain name, monitor the website and make two small changes a year. A yearly review is also included. Without the plan, you manage your domain name yourself. Larger changes are quoted separately.',
+      },
+      {
+        q: 'Where is my website hosted?',
+        a: 'Usually with Cloudflare, a global network that also protects the website against attacks. It is not hosted at my home, so your website does not depend on my servers. The domain name is registered with Infomaniak, a Swiss company.',
+      },
+      {
+        q: 'I already have a website. Can you work with it?',
+        a: 'Yes. I adapt to your current website, hosting provider or content management system (CMS). I look at what you have first, then tell you what can be kept and how much the changes cost.',
       },
       {
         q: 'Does the free mockup commit me to anything?',
@@ -236,6 +256,7 @@ export const offre: Record<Langue, Texte> = {
     ],
     conseil: 'Empfohlen',
     evolutif: ['Der Preis richtet sich nach Ihrem Projekt.', 'Sie kennen den Betrag, bevor es losgeht.'],
+    hebergement: ['Hosting und Domainname.', 'Ihre Website wird in der Regel bei Cloudflare gehostet, Ihr Domainname wird bei Infomaniak in der Schweiz registriert. Sie haben bereits eine Website oder ein CMS? Ich passe mich an.'],
     ensuite: [`Betreuung auf Wunsch: CHF ${suivi} pro Jahr`, ', ab dem zweiten Jahr. Ich kümmere mich um Ihren Domainnamen, überwache die Website, nehme zwei kleine Änderungen pro Jahr vor und schicke Ihnen einen Jahresrückblick. Ohne Betreuung verwalten Sie Ihren Domainnamen selbst. Für einen Onlineshop oder besondere Wünsche erhalten Sie eine Offerte, bevor es losgeht.'],
     enLigne: 'Websites, die bereits online sind',
     deroulement: 'So läuft es ab',
@@ -247,7 +268,7 @@ export const offre: Record<Langue, Texte> = {
     ],
     qui: 'Wer die Website macht',
     quiTexte: 'Ich, von der ersten Nachricht bis zur Veröffentlichung. Ich mache eine Informatiklehre an der ETML in Lausanne und betreibe auch meine eigenen Server.',
-    parcours: 'Mein Werdegang (auf Französisch)',
+    parcours: 'Mein Werdegang',
     questions: 'Häufige Fragen',
     faq: [
       {
@@ -257,6 +278,14 @@ export const offre: Record<Langue, Texte> = {
       {
         q: `Ist die Betreuung für CHF ${suivi} pro Jahr obligatorisch?`,
         a: 'Nein. Sie lohnt sich, wenn ich mich um Ihren Domainnamen kümmern, die Website überwachen und zwei kleine Änderungen pro Jahr vornehmen soll. Ein Jahresrückblick ist ebenfalls inbegriffen. Ohne Betreuung verwalten Sie Ihren Domainnamen selbst. Für grössere Änderungen erhalten Sie eine separate Offerte.',
+      },
+      {
+        q: 'Wo wird meine Website gehostet?',
+        a: 'In der Regel bei Cloudflare, einem weltweiten Netzwerk, das die Website auch vor Angriffen schützt. Sie läuft nicht bei mir zu Hause und hängt daher nicht von meinen Servern ab. Der Domainname wird bei Infomaniak registriert, einem Schweizer Unternehmen.',
+      },
+      {
+        q: 'Ich habe bereits eine Website. Können Sie darauf aufbauen?',
+        a: 'Ja. Ich passe mich an Ihre bestehende Website, Ihren Hosting-Anbieter oder Ihr Content-Management-System (CMS) an. Zuerst schaue ich mir an, was Sie haben, dann sage ich Ihnen, was bleiben kann und was die Änderungen kosten.',
       },
       {
         q: 'Verpflichtet mich der kostenlose Entwurf zu etwas?',
@@ -286,9 +315,9 @@ export const offre: Record<Langue, Texte> = {
     accueil: 'Pagina iniziale',
     surtitre: 'Losanna e Svizzera romanda',
     h1: ['Creazione di siti web', 'a Losanna.'],
-    intro: 'Creo siti web per negozi, artigiani e associazioni di Losanna e della Svizzera romanda. Un sito semplice parte da CHF 600, primo anno incluso. Prima di decidere, vede una bozza gratuita.',
-    demander: 'Richiedere una bozza gratuita',
-    voirPrix: 'Vedere i prezzi',
+    intro: 'Creo siti web per negozi, artigiani e associazioni di Losanna e della Svizzera romanda. Un sito semplice parte da CHF 600, primo anno incluso. Prima di decidere, può vedere una bozza gratuita.',
+    demander: 'Richiedi una bozza gratuita',
+    voirPrix: 'Vedi i prezzi',
     prix: 'Prezzi',
     des: (n) => `da CHF ${n}`,
     formules: [
@@ -314,7 +343,8 @@ export const offre: Record<Langue, Texte> = {
     ],
     conseil: 'Consigliato',
     evolutif: ['Il prezzo dipende dal Suo progetto.', 'Conosce l’importo prima di iniziare.'],
-    ensuite: [`Assistenza facoltativa: CHF ${suivi} all’anno`, ', dal secondo anno. Mi occupo del Suo nome di dominio, tengo sotto controllo il sito, faccio due piccole modifiche all’anno e Le invio un bilancio annuale. Senza assistenza, gestisce Lei il Suo nome di dominio. Per un negozio online o un’esigenza particolare, Le preparo un preventivo prima di iniziare.'],
+    hebergement: ['Hosting e nome di dominio.', 'Di norma, il Suo sito è ospitato da Cloudflare e il Suo nome di dominio è registrato presso Infomaniak, in Svizzera. Ha già un sito o un CMS? Mi adatto.'],
+    ensuite: [`Assistenza facoltativa: CHF ${suivi} all’anno`, ', dal secondo anno. Mi occupo del Suo nome di dominio, tengo sotto controllo il sito, faccio due piccole modifiche all’anno e Le invio un resoconto annuale. Senza assistenza, gestisce Lei il Suo nome di dominio. Per un negozio online o un’esigenza particolare, Le preparo un preventivo prima di iniziare.'],
     enLigne: 'Siti già online',
     deroulement: 'Come funziona',
     etapes: [
@@ -325,7 +355,7 @@ export const offre: Record<Langue, Texte> = {
     ],
     qui: 'Chi realizza il sito',
     quiTexte: 'Io, dal primo messaggio alla messa online. Sono apprendista informatico all’ETML di Losanna e gestisco anche i miei server.',
-    parcours: 'Il mio percorso (in francese)',
+    parcours: 'Il mio percorso',
     questions: 'Domande frequenti',
     faq: [
       {
@@ -334,7 +364,15 @@ export const offre: Record<Langue, Texte> = {
       },
       {
         q: `L’assistenza a CHF ${suivi} all’anno è obbligatoria?`,
-        a: 'No. È utile se desidera che mi occupi del Suo nome di dominio, tenga sotto controllo il sito e faccia due piccole modifiche all’anno. È incluso anche un bilancio annuale. Senza assistenza, gestisce Lei il Suo nome di dominio. Per le modifiche più importanti preparo un preventivo separato.',
+        a: 'No. È utile se desidera che mi occupi del Suo nome di dominio, tenga sotto controllo il sito e faccia due piccole modifiche all’anno. È incluso anche un resoconto annuale. Senza assistenza, gestisce Lei il Suo nome di dominio. Per le modifiche più importanti preparo un preventivo separato.',
+      },
+      {
+        q: 'Dov’è ospitato il mio sito?',
+        a: 'Di norma da Cloudflare, una rete mondiale che protegge il sito anche dagli attacchi. Non è ospitato a casa mia, quindi il Suo sito non dipende dai miei server. Il nome di dominio è registrato presso Infomaniak, un’azienda svizzera.',
+      },
+      {
+        q: 'Ho già un sito. Può partire da quello?',
+        a: 'Sì. Mi adatto al Suo sito, al Suo fornitore di hosting o al Suo sistema di gestione dei contenuti (CMS) attuale. Prima guardo che cosa ha già, poi Le dico che cosa si può tenere e quanto costano le modifiche.',
       },
       {
         q: 'La bozza gratuita mi impegna in qualche modo?',

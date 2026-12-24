@@ -12,7 +12,6 @@
     if (window.__searchWired) return;
     window.__searchWired = true;
 
-    const INDEX_URL = '/search-index.json';
     const MIN_CHARS = 2;
 
     let indexPromise = null;   // promesse de construction de l'index
@@ -21,39 +20,19 @@
 
     // ---------- Construction de l'index ----------
 
-    /** Dictionnaire anglais si le site est affiché en anglais, sinon null. */
-    async function currentDict() {
-        if (localStorage.getItem('site_lang') !== 'EN' || typeof loadEnDict !== 'function') return null;
-        try { await loadEnDict(); return frToEn; } catch (e) { return null; }
-    }
-
-    /** Les pages sont écrites en français : on les traduit avant de les indexer. */
-    function translateDoc(doc, dict) {
-        doc.querySelectorAll('[data-i18n]').forEach(el => {
-            const val = dict[el.getAttribute('data-i18n')];
-            if (val) el.textContent = val;
-        });
-        doc.querySelectorAll('[data-i18n-html]').forEach(el => {
-            const val = dict[el.getAttribute('data-i18n-html')];
-            if (val) el.innerHTML = val;
-        });
-    }
-
+    /** Chaque langue a sa liste de pages, déjà traduites. */
     function fetchIndex() {
-        const lang = localStorage.getItem('site_lang') === 'EN' ? 'EN' : 'FR';
+        const lang = document.documentElement.lang || 'fr';
         if (indexLang !== lang) { indexPromise = null; indexLang = lang; }
         if (!indexPromise) {
-            indexPromise = fetch(INDEX_URL)
+            indexPromise = fetch(lang === 'fr' ? '/search-index.json' : `/search-index-${lang}.json`)
                 .then(r => (r.ok ? r.json() : Promise.reject('index HTTP ' + r.status)))
                 .then(async (manifest) => {
-                    const dict = await currentDict();
                     const entries = await Promise.all(manifest.pages.map(async (p) => {
                         try {
                             const res = await fetch(p.url);
                             if (!res.ok) return null;
-                            const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
-                            if (dict) translateDoc(doc, dict);
-                            return extractSections(doc, dict ? { ...p, title: dict[p.title] || p.title } : p);
+                            return extractSections(new DOMParser().parseFromString(await res.text(), 'text/html'), p);
                         } catch (e) { return null; }
                     }));
                     return entries.flat().filter(Boolean);
@@ -296,10 +275,6 @@
 
         // Préchauffe l'index en arrière-plan après chargement (expérience instantanée)
         setTimeout(() => { fetchIndex().catch(() => {}); }, 2500);
-
-        document.addEventListener('languageChanged', () => {
-            if (modal.classList.contains('open')) onInput();
-        });
     }
 
     document.addEventListener('astro:page-load', () => {

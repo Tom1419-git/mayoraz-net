@@ -3,8 +3,9 @@
 // a jour. Le badge reste cache si le fetch echoue ou si build.json n'existe
 // pas encore : aucun bruit console, aucun blocage du rendu (fetch asynchrone).
 // La date est composee en JS (Intl.DateTimeFormat) avec la langue courante du
-// document, et re-rendue sur languageChanged pour suivre les bascules FR/EN.
+// document.
 (function () {
+    const MAJ = 'Date de dernière mise à jour : ';
     const DAY_MS = 24 * 60 * 60 * 1000;
     const FRESH_DAYS = 30; // au-dela, le badge passe en "deploiement ancien"
     let timer = null;
@@ -55,13 +56,13 @@
                 labelFallback: 'Déploiement dégradé',
                 color: '#F59E0B', shadow: '0 0 10px rgba(245, 158, 11, 0.6)',
                 animation: 'none',
-                title: 'Date de derniere mise a jour : ' + (currentDatePart(data.timestamp) || 'inconnue')
+                title: (window.t ? window.t(MAJ) : MAJ) + (currentDatePart(data.timestamp) || '?')
             };
         }
         const ts = Date.parse(data.timestamp);
         const ageDays = Math.floor((Date.now() - ts) / DAY_MS);
         const iso = new Date(ts).toISOString().replace('T', ' ').slice(0, 16) + ' UTC';
-        const title = 'Date de derniere mise a jour : ' + iso + ' · build ' + data.sha.slice(0, 7);
+        const title = (window.t ? window.t(MAJ) : MAJ) + iso + ' · build ' + data.sha.slice(0, 7);
         if (ageDays > FRESH_DAYS) {
             return {
                 labelKey: 'Déploiement ancien',
@@ -103,11 +104,4 @@
         clearTimeout(timer);
         timer = setTimeout(fetchBuildInfo, 150);
     });
-
-    if (!window.__buildinfoLangBound) {
-        window.__buildinfoLangBound = true;
-        document.addEventListener('languageChanged', () => {
-            if (lastData) render(classify(lastData));
-        });
-    }
 })();

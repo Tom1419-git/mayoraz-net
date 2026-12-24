@@ -4,7 +4,7 @@ import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
 ---
 
-<Layout title="Quiz Tech — Thomas Mayoraz" description="Quiz interactif sur l'informatique avec Thomas Mayoraz. Testez vos connaissances en programmation, sécurité, hardware et technologies web. 15 questions techniques pour évaluer votre niveau." cssFile="/media/css/jeu.css">
+<Layout title="Quiz Tech — Thomas Mayoraz" description="Quiz informatique de Thomas Mayoraz : 15 questions sur la programmation, la sécurité, le matériel et les technologies web. Testez vos connaissances." cssFile="/media/css/jeu.css">
   <section class="sw-section page-intro game-intro">
     <p class="sw-eyebrow">// <span data-i18n="Jeu">Jeu</span></p>
     <h1 class="sw-title page-title"><span data-i18n="Quiz Tech">Quiz Tech</span><br><span class="hero-dim" data-i18n="Testez vos connaissances informatiques">Testez vos connaissances informatiques</span></h1>
@@ -14,7 +14,7 @@ import Layout from '../../layouts/Layout.astro';
         <div id="intro-container" class="intro-box">
     <h2 data-i18n="Prêt pour le défi ?">Prêt pour le défi ?</h2>
     <p data-i18n="15 questions techniques tirées au hasard, et un classement face à des joueurs 100 % inventés.">15 questions techniques tirées au hasard, et un classement face à des joueurs 100 % inventés.</p>
-    <input type="text" id="pseudo-input" class="pseudo-input" placeholder="Entrez votre pseudo..." data-i18n-placeholder="Entrez votre pseudo..." maxlength="15" aria-label="Ton pseudo">
+    <input type="text" id="pseudo-input" class="pseudo-input" placeholder="Entrez votre pseudo..." data-i18n-placeholder="Entrez votre pseudo..." maxlength="15" aria-label="Votre pseudo" data-i18n-aria="Votre pseudo">
     <br>
     <button id="start-quiz-btn" class="btn-primary start-quiz-btn" data-i18n="Commencer le Quiz">Commencer le Quiz</button>
 </div>

@@ -1,0 +1,29 @@
+// Adresse de chaque page dans chaque langue. Une seule source : menu de langue, hreflang,
+// plan du site et fabrication des pages traduites (scripts/langues.mjs).
+export const LANGUES = ['fr', 'en', 'de', 'it'];
+export const SITE = 'https://mayoraz-net.ch';
+
+const p = (fr, en, de, it, plus = {}) => ({ fr, en: `/en${en}`, de: `/de${de}`, it: `/it${it}`, ...plus });
+
+export const PAGES = [
+  p('/', '/', '/', '/'),
+  p('/a-propos/', '/about/', '/ueber-mich/', '/chi-sono/'),
+  p('/sites-web/', '/websites/', '/websites/', '/siti-web/'),
+  // Écrite à part dans chaque langue (src/data/offre.ts), donc pas fabriquée par scripts/langues.mjs.
+  p('/creation-site-internet/', '/web-design-lausanne/', '/website-erstellen-lassen/', '/creazione-siti-web/', { aPart: true }),
+  p('/builds-pc/', '/pc-builds/', '/pc-eigenbau/', '/pc-assemblati/'),
+  p('/projets-csharp/', '/csharp-projects/', '/csharp-projekte/', '/progetti-csharp/'),
+  p('/autres-projets/', '/other-projects/', '/weitere-projekte/', '/altri-progetti/'),
+  p('/homelab/', '/homelab/', '/homelab/', '/homelab/'),
+  p('/tutoriels/', '/tutorials/', '/anleitungen/', '/guide/'),
+  p('/jeu/', '/quiz/', '/quiz/', '/quiz/'),
+  p('/contact/', '/contact/', '/kontakt/', '/contatti/'),
+  p('/confidentialite/', '/privacy/', '/datenschutz/', '/privacy/'),
+  p('/cgu/', '/terms/', '/nutzungsbedingungen/', '/condizioni-uso/'),
+  // Hors des moteurs de recherche.
+  p('/contact/merci/', '/contact/thank-you/', '/kontakt/danke/', '/contatti/grazie/', { cachee: true }),
+  p('/jeu-trex/', '/admin-run/', '/admin-run/', '/admin-run/', { cachee: true }),
+];
+
+/** Les quatre adresses de la page dont on donne une adresse, dans n'importe quelle langue. */
+export const versionsDe = (chemin) => PAGES.find((page) => LANGUES.some((l) => page[l] === chemin));
