@@ -36,8 +36,10 @@
 
 # Refonte DA Suisse (décembre 2026) : l'offre PME et le site d'apprentissage du
 # CTT Montriond sont retirés. Les anciennes URL renvoient vers la page la plus proche.
-/offre-pme /contact/ 301
-/offre-pme/ /contact/ 301
-/offre-pme/* /contact/ 301
+# Depuis le 24/12/2026, l'offre a de nouveau sa page : /creation-site-internet/.
+/offre-pme /creation-site-internet/ 301
+/offre-pme/ /creation-site-internet/ 301
+/offre-pme/* /creation-site-internet/ 301
+/creation-site-internet /creation-site-internet/ 301
 /sites-web/ctt_montriond_version_club /sites-web/ 301
 /sites-web/ctt_montriond_version_club/* /sites-web/ 301

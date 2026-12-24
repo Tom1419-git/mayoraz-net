@@ -3,6 +3,7 @@
     { "url": "/", "title": "Accueil", "kind": "page" },
     { "url": "/a-propos/", "title": "À propos", "kind": "page" },
     { "url": "/sites-web/", "title": "Sites Web", "kind": "projects" },
+    { "url": "/creation-site-internet/", "title": "Création de site internet", "kind": "page" },
     { "url": "/projets-csharp/", "title": "Projets C#", "kind": "projects" },
     { "url": "/autres-projets/", "title": "Autres Projets", "kind": "projects" },
     { "url": "/builds-pc/", "title": "Builds PC", "kind": "projects" },
