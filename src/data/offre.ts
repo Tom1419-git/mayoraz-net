@@ -1,5 +1,5 @@
 // Offre de sites web : une seule source pour les prix, les pages (fr, en, de, it) et les données structurées.
-// Entrée à 600 CHF décidée par Thomas le 25/12/2026, 1000 CHF le 25/12/2026, 1300 CHF le 26/10/2026 ; contenu du suivi à 69 CHF décidé le 24/12/2026.
+// Entrée à 600 CHF décidée par Thomas le 25/12/2026, 1000 CHF le 25/12/2026, 1300 CHF le 26/10/2026 ; contenu du suivi à 69 CHF décidé le 24/12/2026, facultatif depuis le 25/12/2026.
 // Allemand : orthographe suisse (ss, jamais d'eszett) et vouvoiement (Sie). Italien : vouvoiement (Lei).
 // Toute modification d'un texte doit être faite dans les quatre langues.
 
@@ -50,7 +50,7 @@ interface Texte {
 export const offre: Record<Langue, Texte> = {
   fr: {
     titre: 'Création de site internet à Lausanne, dès 600 CHF | Thomas Mayoraz',
-    description: 'Création de sites internet pour commerces, artisans et associations à Lausanne et en Suisse romande. Dès 600 CHF, maquette gratuite, puis 69 CHF par an.',
+    description: 'Création de sites internet pour commerces, artisans et associations à Lausanne et en Suisse romande. Dès 600 CHF, première année comprise, maquette gratuite.',
     service: 'Création de site internet',
     zones: ['Lausanne', 'Vaud', 'Valais', 'Suisse romande'],
     accueil: 'Accueil',
@@ -84,14 +84,14 @@ export const offre: Record<Langue, Texte> = {
     ],
     conseil: 'Recommandée',
     evolutif: ['Prix évolutif selon votre projet.', 'Vous connaissez le montant avant de commencer.'],
-    ensuite: [`Ensuite, ${suivi} CHF par an`, " : nom de domaine, surveillance du site, deux petites modifications et un bilan de l'année. Une boutique en ligne ou un besoin particulier : je vous fais un devis avant de commencer."],
+    ensuite: [`Suivi facultatif : ${suivi} CHF par an`, ", dès la deuxième année. Je m'occupe de votre nom de domaine, je surveille le site, je fais deux petites modifications par an et je vous envoie un bilan. Sans suivi, vous gérez votre nom de domaine vous-même. Une boutique en ligne ou un besoin particulier : je vous fais un devis avant de commencer."],
     enLigne: 'Sites déjà en ligne',
     deroulement: 'Comment ça se passe',
     etapes: [
       ["Vous m'écrivez", 'Votre activité, votre commune et votre site actuel si vous en avez un.'],
       ['Je prépare une maquette', 'Elle est gratuite et ne vous engage à rien.'],
       ['Je construis le site', "Vous m'envoyez vos textes, vos horaires et vos photos."],
-      ['Il est en ligne', 'Je surveille le site et je renouvelle votre nom de domaine.'],
+      ['Il est en ligne', 'La première année, je surveille le site et je m’occupe de votre nom de domaine. Ensuite, vous choisissez.'],
     ],
     qui: 'Qui fait le site',
     quiTexte: "Moi, du premier message à la mise en ligne. Je suis apprenti informaticien à l'ETML, à Lausanne, et je fais aussi tourner mes propres serveurs.",
@@ -100,11 +100,11 @@ export const offre: Record<Langue, Texte> = {
     faq: [
       {
         q: 'Combien coûte un site internet pour un commerce à Lausanne ?',
-        a: `Chez moi, un site vitrine de quelques pages avec un formulaire de contact commence à ${vitrine} CHF, première année comprise. Un site complet, avec une page par service et la fiche Google mise à jour, commence à ${complet} CHF. Un site que vous modifiez vous-même, avec la fiche Google entièrement refaite, commence à ${gere} CHF. Le prix évolue selon votre projet. Ensuite, le suivi coûte ${suivi} CHF par an.`,
+        a: `Chez moi, un site vitrine de quelques pages avec un formulaire de contact commence à ${vitrine} CHF, première année comprise. Un site complet, avec une page par service et la fiche Google mise à jour, commence à ${complet} CHF. Un site que vous modifiez vous-même, avec la fiche Google entièrement refaite, commence à ${gere} CHF. Le prix évolue selon votre projet. Dès la deuxième année, le suivi à ${suivi} CHF par an est facultatif.`,
       },
       {
-        q: `Que comprend le suivi à ${suivi} CHF par an ?`,
-        a: 'Le renouvellement du nom de domaine, la surveillance du site, deux petites modifications par an et un bilan de l’année. Les changements plus importants font l’objet d’un devis séparé.',
+        q: `Le suivi à ${suivi} CHF par an est-il obligatoire ?`,
+        a: 'Non. Il est utile si vous voulez que je m’occupe de votre nom de domaine, que je surveille le site et que je fasse deux petites modifications par an. Un bilan de l’année est aussi compris. Sans suivi, vous gérez votre nom de domaine vous-même. Les changements plus importants font l’objet d’un devis séparé.',
       },
       {
         q: 'La maquette gratuite m’engage-t-elle ?',
@@ -124,7 +124,7 @@ export const offre: Record<Langue, Texte> = {
 
   en: {
     titre: 'Web design in Lausanne, from CHF 600 | Thomas Mayoraz',
-    description: 'Websites for shops, tradespeople and associations in Lausanne and French-speaking Switzerland. From CHF 600, free mockup, then CHF 69 a year.',
+    description: 'Websites for shops, tradespeople and associations in Lausanne and French-speaking Switzerland. From CHF 600, first year included, free mockup.',
     service: 'Web design',
     zones: ['Lausanne', 'Vaud', 'Valais', 'French-speaking Switzerland'],
     accueil: 'Home',
@@ -158,14 +158,14 @@ export const offre: Record<Langue, Texte> = {
     ],
     conseil: 'Recommended',
     evolutif: ['The price depends on your project.', 'You know the amount before we start.'],
-    ensuite: [`After that, CHF ${suivi} a year`, ': domain name, website monitoring, two small changes and a yearly review. For an online shop or a special request, I give you a quote before we start.'],
+    ensuite: [`Optional yearly plan: CHF ${suivi}`, ', from the second year. I take care of your domain name, monitor the website, make two small changes a year and send you a yearly review. Without the plan, you manage your domain name yourself. For an online shop or a special request, I give you a quote before we start.'],
     enLigne: 'Websites already online',
     deroulement: 'How it works',
     etapes: [
       ['You write to me', 'Tell me about your business, where you are based and your current website, if you have one.'],
       ['I prepare a mockup', 'It is free and commits you to nothing.'],
       ['I build the website', 'You send me your text, opening hours and photos.'],
-      ['It goes online', 'I monitor the website and renew your domain name.'],
+      ['It goes online', 'For the first year, I monitor the website and take care of your domain name. After that, you choose.'],
     ],
     qui: 'Who builds the website',
     quiTexte: 'I do, from the first message to the launch. I am an IT apprentice at ETML in Lausanne, and I also run my own servers.',
@@ -174,11 +174,11 @@ export const offre: Record<Langue, Texte> = {
     faq: [
       {
         q: 'How much does a website cost for a business in Lausanne?',
-        a: `With me, a simple website with a few pages and a contact form starts at CHF ${vitrine}, first year included. A complete website, with one page per service and your Google Business Profile updated, starts at CHF ${complet}. A website you can edit yourself, with your Google Business Profile completely redone, starts at CHF ${gere}. The price depends on your project. After that, the yearly plan costs CHF ${suivi}.`,
+        a: `With me, a simple website with a few pages and a contact form starts at CHF ${vitrine}, first year included. A complete website, with one page per service and your Google Business Profile updated, starts at CHF ${complet}. A website you can edit yourself, with your Google Business Profile completely redone, starts at CHF ${gere}. The price depends on your project. From the second year, the yearly plan at CHF ${suivi} is optional.`,
       },
       {
-        q: `What does the CHF ${suivi} yearly plan include?`,
-        a: 'Domain name renewal, website monitoring, two small changes a year and a yearly review. Larger changes are quoted separately.',
+        q: `Is the CHF ${suivi} yearly plan compulsory?`,
+        a: 'No. It is useful if you want me to take care of your domain name, monitor the website and make two small changes a year. A yearly review is also included. Without the plan, you manage your domain name yourself. Larger changes are quoted separately.',
       },
       {
         q: 'Does the free mockup commit me to anything?',
@@ -202,7 +202,7 @@ export const offre: Record<Langue, Texte> = {
 
   de: {
     titre: 'Website erstellen lassen in Lausanne, ab CHF 600 | Thomas Mayoraz',
-    description: 'Websites für Geschäfte, Handwerksbetriebe und Vereine in Lausanne und der Westschweiz. Ab CHF 600, kostenloser Entwurf, danach CHF 69 pro Jahr.',
+    description: 'Websites für Geschäfte, Handwerksbetriebe und Vereine in Lausanne und der Westschweiz. Ab CHF 600, erstes Jahr inbegriffen, kostenloser Entwurf.',
     service: 'Erstellung von Websites',
     zones: ['Lausanne', 'Waadt', 'Wallis', 'Westschweiz'],
     accueil: 'Startseite',
@@ -236,14 +236,14 @@ export const offre: Record<Langue, Texte> = {
     ],
     conseil: 'Empfohlen',
     evolutif: ['Der Preis richtet sich nach Ihrem Projekt.', 'Sie kennen den Betrag, bevor es losgeht.'],
-    ensuite: [`Danach CHF ${suivi} pro Jahr`, ': Domainname, Überwachung der Website, zwei kleine Änderungen und ein Jahresrückblick. Für einen Onlineshop oder besondere Wünsche erhalten Sie eine Offerte, bevor es losgeht.'],
+    ensuite: [`Betreuung auf Wunsch: CHF ${suivi} pro Jahr`, ', ab dem zweiten Jahr. Ich kümmere mich um Ihren Domainnamen, überwache die Website, nehme zwei kleine Änderungen pro Jahr vor und schicke Ihnen einen Jahresrückblick. Ohne Betreuung verwalten Sie Ihren Domainnamen selbst. Für einen Onlineshop oder besondere Wünsche erhalten Sie eine Offerte, bevor es losgeht.'],
     enLigne: 'Websites, die bereits online sind',
     deroulement: 'So läuft es ab',
     etapes: [
       ['Sie schreiben mir', 'Was Sie machen, in welcher Gemeinde Sie sind und welche Website Sie heute haben, falls es eine gibt.'],
       ['Ich bereite einen Entwurf vor', 'Er ist kostenlos und verpflichtet Sie zu nichts.'],
       ['Ich baue die Website', 'Sie schicken mir Ihre Texte, Öffnungszeiten und Fotos.'],
-      ['Die Website ist online', 'Ich überwache die Website und erneuere Ihren Domainnamen.'],
+      ['Die Website ist online', 'Im ersten Jahr überwache ich die Website und kümmere mich um Ihren Domainnamen. Danach entscheiden Sie.'],
     ],
     qui: 'Wer die Website macht',
     quiTexte: 'Ich, von der ersten Nachricht bis zur Veröffentlichung. Ich mache eine Informatiklehre an der ETML in Lausanne und betreibe auch meine eigenen Server.',
@@ -252,11 +252,11 @@ export const offre: Record<Langue, Texte> = {
     faq: [
       {
         q: 'Was kostet eine Website für ein Geschäft in Lausanne?',
-        a: `Bei mir gibt es eine einfache Website mit einigen Seiten und einem Kontaktformular ab CHF ${vitrine}, das erste Jahr ist inbegriffen. Eine umfassende Website mit einer Seite pro Dienstleistung und aktualisiertem Google-Unternehmensprofil gibt es ab CHF ${complet}. Eine Website, die Sie selbst bearbeiten können, mit komplett überarbeitetem Google-Unternehmensprofil, gibt es ab CHF ${gere}. Der Preis richtet sich nach Ihrem Projekt. Danach kostet die Betreuung CHF ${suivi} pro Jahr.`,
+        a: `Bei mir gibt es eine einfache Website mit einigen Seiten und einem Kontaktformular ab CHF ${vitrine}, das erste Jahr ist inbegriffen. Eine umfassende Website mit einer Seite pro Dienstleistung und aktualisiertem Google-Unternehmensprofil gibt es ab CHF ${complet}. Eine Website, die Sie selbst bearbeiten können, mit komplett überarbeitetem Google-Unternehmensprofil, gibt es ab CHF ${gere}. Der Preis richtet sich nach Ihrem Projekt. Ab dem zweiten Jahr ist die Betreuung für CHF ${suivi} pro Jahr freiwillig.`,
       },
       {
-        q: `Was ist in der Betreuung für CHF ${suivi} pro Jahr enthalten?`,
-        a: 'Die Erneuerung des Domainnamens, die Überwachung der Website, zwei kleine Änderungen pro Jahr und ein Jahresrückblick. Für grössere Änderungen erhalten Sie eine separate Offerte.',
+        q: `Ist die Betreuung für CHF ${suivi} pro Jahr obligatorisch?`,
+        a: 'Nein. Sie lohnt sich, wenn ich mich um Ihren Domainnamen kümmern, die Website überwachen und zwei kleine Änderungen pro Jahr vornehmen soll. Ein Jahresrückblick ist ebenfalls inbegriffen. Ohne Betreuung verwalten Sie Ihren Domainnamen selbst. Für grössere Änderungen erhalten Sie eine separate Offerte.',
       },
       {
         q: 'Verpflichtet mich der kostenlose Entwurf zu etwas?',
@@ -280,7 +280,7 @@ export const offre: Record<Langue, Texte> = {
 
   it: {
     titre: 'Creazione di siti web a Losanna, da CHF 600 | Thomas Mayoraz',
-    description: 'Siti web per negozi, artigiani e associazioni a Losanna e nella Svizzera romanda. Da CHF 600, bozza gratuita, poi CHF 69 all’anno.',
+    description: 'Siti web per negozi, artigiani e associazioni a Losanna e nella Svizzera romanda. Da CHF 600, primo anno incluso, bozza gratuita.',
     service: 'Creazione di siti web',
     zones: ['Losanna', 'Vaud', 'Vallese', 'Svizzera romanda'],
     accueil: 'Pagina iniziale',
@@ -314,14 +314,14 @@ export const offre: Record<Langue, Texte> = {
     ],
     conseil: 'Consigliato',
     evolutif: ['Il prezzo dipende dal Suo progetto.', 'Conosce l’importo prima di iniziare.'],
-    ensuite: [`In seguito, CHF ${suivi} all’anno`, ': nome di dominio, monitoraggio del sito, due piccole modifiche e un bilancio annuale. Per un negozio online o un’esigenza particolare, Le preparo un preventivo prima di iniziare.'],
+    ensuite: [`Assistenza facoltativa: CHF ${suivi} all’anno`, ', dal secondo anno. Mi occupo del Suo nome di dominio, tengo sotto controllo il sito, faccio due piccole modifiche all’anno e Le invio un bilancio annuale. Senza assistenza, gestisce Lei il Suo nome di dominio. Per un negozio online o un’esigenza particolare, Le preparo un preventivo prima di iniziare.'],
     enLigne: 'Siti già online',
     deroulement: 'Come funziona',
     etapes: [
       ['Lei mi scrive', 'Mi parli della Sua attività, del Suo comune e del Suo sito attuale, se ne ha uno.'],
       ['Preparo una bozza', 'È gratuita e non La impegna in alcun modo.'],
       ['Realizzo il sito', 'Lei mi invia i testi, gli orari e le foto.'],
-      ['Il sito è online', 'Tengo sotto controllo il sito e rinnovo il Suo nome di dominio.'],
+      ['Il sito è online', 'Il primo anno tengo sotto controllo il sito e mi occupo del Suo nome di dominio. Poi sceglie Lei.'],
     ],
     qui: 'Chi realizza il sito',
     quiTexte: 'Io, dal primo messaggio alla messa online. Sono apprendista informatico all’ETML di Losanna e gestisco anche i miei server.',
@@ -330,11 +330,11 @@ export const offre: Record<Langue, Texte> = {
     faq: [
       {
         q: 'Quanto costa un sito web per un negozio a Losanna?',
-        a: `Da me, un sito semplice con alcune pagine e un modulo di contatto parte da CHF ${vitrine}, primo anno incluso. Un sito completo, con una pagina per ogni servizio e il profilo Google aggiornato, parte da CHF ${complet}. Un sito che può modificare Lei, con il profilo Google completamente rifatto, parte da CHF ${gere}. Il prezzo dipende dal Suo progetto. In seguito, l’assistenza costa CHF ${suivi} all’anno.`,
+        a: `Da me, un sito semplice con alcune pagine e un modulo di contatto parte da CHF ${vitrine}, primo anno incluso. Un sito completo, con una pagina per ogni servizio e il profilo Google aggiornato, parte da CHF ${complet}. Un sito che può modificare Lei, con il profilo Google completamente rifatto, parte da CHF ${gere}. Il prezzo dipende dal Suo progetto. Dal secondo anno, l’assistenza a CHF ${suivi} all’anno è facoltativa.`,
       },
       {
-        q: `Che cosa comprende l’assistenza a CHF ${suivi} all’anno?`,
-        a: 'Il rinnovo del nome di dominio, il monitoraggio del sito, due piccole modifiche all’anno e un bilancio annuale. Per le modifiche più importanti preparo un preventivo separato.',
+        q: `L’assistenza a CHF ${suivi} all’anno è obbligatoria?`,
+        a: 'No. È utile se desidera che mi occupi del Suo nome di dominio, tenga sotto controllo il sito e faccia due piccole modifiche all’anno. È incluso anche un bilancio annuale. Senza assistenza, gestisce Lei il Suo nome di dominio. Per le modifiche più importanti preparo un preventivo separato.',
       },
       {
         q: 'La bozza gratuita mi impegna in qualche modo?',
