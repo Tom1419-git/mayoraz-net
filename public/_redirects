@@ -43,3 +43,14 @@
 /creation-site-internet /creation-site-internet/ 301
 /sites-web/ctt_montriond_version_club /sites-web/ 301
 /sites-web/ctt_montriond_version_club/* /sites-web/ 301
+
+# Page d'offre en anglais, allemand et italien (25/12/2026)
+/en /en/web-design-lausanne/ 302
+/en/ /en/web-design-lausanne/ 302
+/en/web-design-lausanne /en/web-design-lausanne/ 301
+/de /de/website-erstellen-lassen/ 302
+/de/ /de/website-erstellen-lassen/ 302
+/de/website-erstellen-lassen /de/website-erstellen-lassen/ 301
+/it /it/creazione-siti-web/ 302
+/it/ /it/creazione-siti-web/ 302
+/it/creazione-siti-web /it/creazione-siti-web/ 301

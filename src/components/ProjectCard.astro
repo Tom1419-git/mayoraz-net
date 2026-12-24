@@ -4,14 +4,18 @@
 // variant="full"    : besoin / réalisation / résultat (page Sites web).
 import SiteCover from './SiteCover.astro';
 import { statusLabel, type WebProject } from '../data/projects';
+import type { Langue } from '../data/offre';
+import { traduire } from '../lib/langues';
 
 interface Props {
   project: WebProject;
   variant?: 'compact' | 'full';
   eager?: boolean;
+  lang?: Langue;
 }
 
-const { project: p, variant = 'compact', eager = false } = Astro.props;
+const { project: p, variant = 'compact', eager = false, lang = 'fr' } = Astro.props;
+const tr = traduire(lang);
 const label = statusLabel[p.status];
 const target = p.external ? { target: '_blank', rel: 'noopener' } : {};
 ---
@@ -23,31 +27,31 @@ const target = p.external ? { target: '_blank', rel: 'noopener' } : {};
   </a>
   <div class="pcard-body">
     <div class="pcard-meta">
-      <span class={`pcard-status pcard-status--${p.status}`} data-i18n={label}>{label}</span>
-      <span class="pcard-date" data-i18n={p.date}>{p.date}</span>
+      <span class={`pcard-status pcard-status--${p.status}`} data-i18n={label}>{tr(label)}</span>
+      <span class="pcard-date" data-i18n={p.date}>{tr(p.date)}</span>
     </div>
     <h3 class="pcard-title">{p.title}</h3>
-    <p class="pcard-sub" data-i18n={p.subtitle}>{p.subtitle}</p>
+    <p class="pcard-sub" data-i18n={p.subtitle}>{tr(p.subtitle)}</p>
 
     {variant === 'full' ? (
       <dl class="pcard-story">
-        <dt data-i18n="Le besoin">Le besoin</dt>
-        <dd data-i18n={p.need}>{p.need}</dd>
-        <dt data-i18n="La réalisation">La réalisation</dt>
-        <dd data-i18n={p.work}>{p.work}</dd>
-        <dt data-i18n="Le résultat">Le résultat</dt>
-        <dd data-i18n={p.result}>{p.result}</dd>
+        <dt data-i18n="Le besoin">{tr('Le besoin')}</dt>
+        <dd data-i18n={p.need}>{tr(p.need)}</dd>
+        <dt data-i18n="La réalisation">{tr('La réalisation')}</dt>
+        <dd data-i18n={p.work}>{tr(p.work)}</dd>
+        <dt data-i18n="Le résultat">{tr('Le résultat')}</dt>
+        <dd data-i18n={p.result}>{tr(p.result)}</dd>
       </dl>
     ) : (
-      <p class="pcard-desc" data-i18n={p.work}>{p.work}</p>
+      <p class="pcard-desc" data-i18n={p.work}>{tr(p.work)}</p>
     )}
 
     <div class="pcard-tags">
-      {p.tags.map((t) => <span data-i18n={t}>{t}</span>)}
+      {p.tags.map((t) => <span data-i18n={t}>{tr(t)}</span>)}
     </div>
     <a class="pcard-link" href={p.href} {...target}>
-      <span data-i18n={p.linkLabel}>{p.linkLabel}</span> <span aria-hidden="true">↗</span>
-      {p.external && <span class="sr-only" data-i18n="(nouvel onglet)">(nouvel onglet)</span>}
+      <span data-i18n={p.linkLabel}>{tr(p.linkLabel)}</span> <span aria-hidden="true">↗</span>
+      {p.external && <span class="sr-only" data-i18n="(nouvel onglet)">{tr('(nouvel onglet)')}</span>}
     </a>
   </div>
 </article>

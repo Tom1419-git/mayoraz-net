@@ -3,6 +3,8 @@ import { ClientRouter } from 'astro:transitions';
 import '@fontsource-variable/inter';
 import '@fontsource-variable/jetbrains-mono';
 import { buildHash } from '../lib/build';
+import { traduire } from '../lib/langues';
+import { adresses, type Langue } from '../data/offre';
 
 export interface Props {
 	title: string;
@@ -10,6 +12,12 @@ export interface Props {
 	cssFile?: string;
 	robots?: string;
 	ogImage?: string;
+	/** Langue écrite dans la page. */
+	lang?: Langue;
+	/** Page qui a une vraie adresse par langue : le menu de langue y mène au lieu de traduire sur place. */
+	versions?: Record<Langue, string>;
+	/** Page traduite sur place, avec en plus l'allemand et l'italien (formulaire de contact). */
+	quatreLangues?: boolean;
 }
 
 const { 
@@ -17,12 +25,18 @@ const {
 	description = "Services informatiques professionnels à Lausanne : développement web, montage PC et dépannage.", 
 	cssFile,
 	robots = "index, follow",
-	ogImage = "https://mayoraz-net.ch/media/img/og-suisse.jpg?v=20261217"
+	ogImage = "https://mayoraz-net.ch/media/img/og-suisse.jpg?v=20261217",
+	lang = 'fr',
+	versions,
+	quatreLangues = false
 } = Astro.props;
+const tr = traduire(lang);
+const contact = lang === 'fr' ? '/contact/' : `/contact/?lang=${lang}`;
+const langues = versions || quatreLangues ? ['FR', 'EN', 'DE', 'IT'] : ['FR', 'EN'];
 
 ---
 <!DOCTYPE html>
-<html lang="fr">
+<html lang={lang} data-langue-page={versions ? lang.toUpperCase() : undefined}>
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
@@ -30,6 +44,8 @@ const {
     <meta name="description" content={description}/>
     <meta name="robots" content={robots}/>
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    {versions && Object.entries(versions).map(([l, a]) => <link rel="alternate" hreflang={l} href={new URL(a, Astro.site)} />)}
+    {versions && <link rel="alternate" hreflang="x-default" href={new URL(versions.fr, Astro.site)} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261108" />
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png?v=20261217" />
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png?v=20261217" />
@@ -127,31 +143,30 @@ const {
             <a class="logo" href="/">Thomas Mayoraz<span class="logo-dot">.</span></a>
             <ul class="nav-links" id="nav-links">
                 <li class="nav-dropdown">
-                    <button class="nav-dropbtn" type="button" aria-haspopup="true" aria-expanded="false" data-i18n="Projets">Projets</button>
+                    <button class="nav-dropbtn" type="button" aria-haspopup="true" aria-expanded="false" data-i18n="Projets">{tr("Projets")}</button>
                     <ul class="nav-dropdown-menu">
-                        <li><a href="/sites-web/" data-i18n="Sites Web">Sites Web</a></li>
-                        <li><a href="/builds-pc/" data-i18n="Builds PC">Builds PC</a></li>
-                        <li><a href="/projets-csharp/" data-i18n="Projets C#">Projets C#</a></li>
-                        <li><a href="/autres-projets/" data-i18n="Autres Projets">Autres Projets</a></li>
+                        <li><a href="/sites-web/" data-i18n="Sites Web">{tr("Sites Web")}</a></li>
+                        <li><a href="/builds-pc/" data-i18n="Builds PC">{tr("Builds PC")}</a></li>
+                        <li><a href="/projets-csharp/" data-i18n="Projets C#">{tr("Projets C#")}</a></li>
+                        <li><a href="/autres-projets/" data-i18n="Autres Projets">{tr("Autres Projets")}</a></li>
                     </ul>
                 </li>
-                <li><a href="/homelab/" data-i18n="Homelab">Homelab</a></li>
-                <li><a href="/tutoriels/" data-i18n="Tutoriels">Tutoriels</a></li>
-                <li><a href='/a-propos/' data-i18n="À propos">À propos</a></li>
-                <li class="nav-lang-item"><select id="lang-select" class="lang-select" aria-label="Changer de langue" data-i18n-aria="Changer de langue">
-                    <option value="FR">FR</option>
-                    <option value="EN">EN</option>
+                <li><a href="/homelab/" data-i18n="Homelab">{tr("Homelab")}</a></li>
+                <li><a href="/tutoriels/" data-i18n="Tutoriels">{tr("Tutoriels")}</a></li>
+                <li><a href='/a-propos/' data-i18n="À propos">{tr("À propos")}</a></li>
+                <li class="nav-lang-item"><select id="lang-select" class="lang-select" aria-label={tr("Changer de langue")} data-i18n-aria="Changer de langue">
+                    {langues.map((l) => <option value={l} selected={l === lang.toUpperCase()} data-adresse={versions?.[l.toLowerCase() as Langue]}>{l}</option>)}
                 </select></li>
-                <li class="nav-search-item"><button id="search-toggle" class="theme-toggle" aria-label="Recherche globale (Cmd+K)" data-i18n-aria="Recherche globale (Cmd+K)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></button></li>
-                <li class="nav-theme-item"><button id="theme-switch" class="theme-toggle" type="button" aria-label="Basculer le thème clair ou sombre" data-i18n-aria="Basculer le thème clair ou sombre">
+                <li class="nav-search-item"><button id="search-toggle" class="theme-toggle" aria-label={tr("Recherche globale (Cmd+K)")} data-i18n-aria="Recherche globale (Cmd+K)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></button></li>
+                <li class="nav-theme-item"><button id="theme-switch" class="theme-toggle" type="button" aria-label={tr("Basculer le thème clair ou sombre")} data-i18n-aria="Basculer le thème clair ou sombre">
                     <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
                     <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
                 </button></li>
             </ul>
             <div class="nav-actions">
-                <a href="/contact/" class="nav-cta" data-i18n="Contact">Contact</a>
+                <a href={contact} class="nav-cta" data-i18n="Contact">{tr("Contact")}</a>
                 <button class="burger" id="burger" type="button"
-                        aria-label="Ouvrir le menu" data-i18n-aria="Ouvrir le menu" aria-expanded="false" aria-controls="nav-links">
+                        aria-label={tr("Ouvrir le menu")} data-i18n-aria="Ouvrir le menu" aria-expanded="false" aria-controls="nav-links">
                     <span></span><span></span><span></span>
                 </button>
             </div>
@@ -167,32 +182,32 @@ const {
             <div class="footer-top">
                 <div class="footer-brand">
                     <a class="logo" href="/">Thomas Mayoraz<span class="logo-dot">.</span></a>
-                    <p data-i18n="Informaticien · Lausanne">Informaticien · Lausanne</p>
+                    <p data-i18n="Informaticien · Lausanne">{tr("Informaticien · Lausanne")}</p>
                 </div>
-                <nav class="footer-nav" aria-label="Pied de page" data-i18n-aria="Pied de page">
-                    <a href="/sites-web/" data-i18n="Sites Web">Sites Web</a>
-                    <a href="/creation-site-internet/" data-i18n="Création de site internet">Création de site internet</a>
-                    <a href="/homelab/" data-i18n="Homelab">Homelab</a>
-                    <a href="/tutoriels/" data-i18n="Tutoriels">Tutoriels</a>
-                    <a href="/a-propos/" data-i18n="À propos">À propos</a>
-                    <a href="/contact/" data-i18n="Contact">Contact</a>
+                <nav class="footer-nav" aria-label={tr("Pied de page")} data-i18n-aria="Pied de page">
+                    <a href="/sites-web/" data-i18n="Sites Web">{tr("Sites Web")}</a>
+                    <a href={adresses[lang]} data-i18n="Création de site internet">{tr("Création de site internet")}</a>
+                    <a href="/homelab/" data-i18n="Homelab">{tr("Homelab")}</a>
+                    <a href="/tutoriels/" data-i18n="Tutoriels">{tr("Tutoriels")}</a>
+                    <a href="/a-propos/" data-i18n="À propos">{tr("À propos")}</a>
+                    <a href={contact} data-i18n="Contact">{tr("Contact")}</a>
                     <a href="https://github.com/Tom1419-git" target="_blank" rel="noopener">GitHub</a>
                 </nav>
             </div>
             <div class="footer-bottom">
-                <p>&copy; {new Date().getFullYear()} Thomas Mayoraz · <a href="/confidentialite/" data-i18n="Confidentialité">Confidentialité</a> · <a href="/cgu/" data-i18n="CGU">CGU</a></p>
-                <p class="footer-badges"><a href="https://status.mayoraz-net.ch" target="_blank" rel="noopener noreferrer" class="status-badge"><span id="status-indicator"></span><span id="status-text" data-i18n="Vérification...">Vérification...</span></a> <a href="/build.json" target="_blank" rel="noopener noreferrer" class="status-badge deploy-badge" id="deploy-badge" style="display: none;"><span id="deploy-indicator" aria-hidden="true"></span><span id="deploy-text" data-i18n="Déploiement réussi">Déploiement réussi</span></a></p>
+                <p>&copy; {new Date().getFullYear()} Thomas Mayoraz · <a href="/confidentialite/" data-i18n="Confidentialité">{tr("Confidentialité")}</a> · <a href="/cgu/" data-i18n="CGU">{tr("CGU")}</a></p>
+                <p class="footer-badges"><a href="https://status.mayoraz-net.ch" target="_blank" rel="noopener noreferrer" class="status-badge"><span id="status-indicator"></span><span id="status-text" data-i18n="Vérification...">{tr("Vérification...")}</span></a> <a href="/build.json" target="_blank" rel="noopener noreferrer" class="status-badge deploy-badge" id="deploy-badge" style="display: none;"><span id="deploy-indicator" aria-hidden="true"></span><span id="deploy-text" data-i18n="Déploiement réussi">{tr("Déploiement réussi")}</span></a></p>
             </div>
         </footer>
 
     </div>
 
-    <div id="search-modal" class="search-modal" role="dialog" aria-modal="true" aria-label="Recherche" data-i18n-aria="Recherche">
+    <div id="search-modal" class="search-modal" role="dialog" aria-modal="true" aria-label={tr("Recherche")} data-i18n-aria="Recherche">
         <div class="search-modal-backdrop" id="search-backdrop"></div>
         <div class="search-modal-content">
             <div class="search-header">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-                <input type="text" id="search-input" placeholder="Rechercher partout (ex. docker, radarr…)" data-i18n-placeholder="Rechercher partout (ex. docker, radarr…)" aria-label="Recherche" data-i18n-aria="Recherche" autocomplete="off" />
+                <input type="text" id="search-input" placeholder={tr("Rechercher partout (ex. docker, radarr…)")} data-i18n-placeholder="Rechercher partout (ex. docker, radarr…)" aria-label={tr("Recherche")} data-i18n-aria="Recherche" autocomplete="off" />
                 <span class="search-kbd">ESC</span>
             </div>
             <ul id="search-results" class="search-results">
@@ -201,7 +216,7 @@ const {
         </div>
     </div>
 
-    <button id="backToTop" aria-label="Retour en haut de page" data-i18n-aria="Retour en haut de page">&#8593;</button>
+    <button id="backToTop" aria-label={tr("Retour en haut de page")} data-i18n-aria="Retour en haut de page">&#8593;</button>
 
     <script is:inline src={`/media/js/theme.js?v=${buildHash}`} defer></script>
     <script is:inline src={`/media/js/nav-dropdown.js?v=${buildHash}`} defer></script>

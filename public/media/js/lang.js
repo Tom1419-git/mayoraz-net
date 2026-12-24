@@ -22,14 +22,44 @@ function loadEnDict() {
     return enDictPromise;
 }
 
+// Allemand et italien : petits dictionnaires (menu, pied de page, formulaire de contact).
+const autresDicos = {};
+async function loadDict(lang) {
+    if (lang === 'EN') {
+        await loadEnDict();
+        return frToEn;
+    }
+    if (!autresDicos[lang]) {
+        const res = await fetch('/media/locales/' + lang.toLowerCase() + '.json');
+        if (!res.ok) throw new Error('Dictionnaire ' + lang + ' introuvable');
+        autresDicos[lang] = await res.json();
+    }
+    return autresDicos[lang];
+}
+
+// La page d'offre a une vraie adresse par langue : depuis une page traduite, les liens y mènent.
+const OFFRE_FR = '/creation-site-internet/';
+const OFFRE = { EN: '/en/web-design-lausanne/', DE: '/de/website-erstellen-lassen/', IT: '/it/creazione-siti-web/' };
+
 document.addEventListener('astro:page-load', () => {
     const langSelects = document.querySelectorAll('.lang-select');
     if (langSelects.length === 0) return;
 
+    // Page écrite dans une langue précise : elle garde sa langue, quel que soit le choix enregistré.
+    const languePage = document.documentElement.dataset.languePage;
+    const langues = [...langSelects[0].options].map((o) => o.value);
+
     // --- Auto-detect browser language for first-time visitors ---
     function detectBrowserLang() {
+        // Lien venant d'une page d'offre traduite (?lang=de) : ce choix est gardé pour la suite.
+        const voulue = (new URLSearchParams(location.search).get('lang') || '').toUpperCase();
+        if (langues.includes(voulue)) {
+            localStorage.setItem('site_lang', voulue);
+            return voulue;
+        }
         const saved = localStorage.getItem('site_lang');
-        if (saved) return saved;
+        // Allemand et italien n'existent que sur quelques pages : ailleurs, le français d'origine.
+        if (saved) return langues.includes(saved) ? saved : 'FR';
 
         const nav = (navigator.language || navigator.userLanguage || 'fr').toLowerCase();
         if (nav.startsWith('en')) return 'EN';
@@ -37,28 +67,20 @@ document.addEventListener('astro:page-load', () => {
     }
 
     const hadSavedLang = !!localStorage.getItem('site_lang');
-    let currentLang = detectBrowserLang();
+    let currentLang = languePage || detectBrowserLang();
     // Persist immediately so next page load is consistent
-    if (!localStorage.getItem('site_lang')) {
+    if (!languePage && !localStorage.getItem('site_lang')) {
         localStorage.setItem('site_lang', currentLang);
     }
 
-    // --- window.t() helper — used by quiz and dynamic JS ---
-    window.t = function(key) {
-        if (!key) return key;
-        if (currentLang === 'EN' && typeof frToEn !== 'undefined' && frToEn[key]) return frToEn[key];
-        return key; // fallback to French (the key itself)
-    };
+    // --- window.t() : textes affichés par les scripts (quiz, formulaire, badges) ---
+    let dict = null;
+    window.t = (key) => (dict && dict[key]) || key; // à défaut, le français (la clé)
 
     async function applyLanguage(lang) {
         currentLang = lang;
-        window.t = function(key) {
-            if (!key) return key;
-            if (lang === 'EN' && typeof frToEn !== 'undefined' && frToEn[key]) return frToEn[key];
-            return key;
-        };
-
         if (lang === 'FR') {
+            dict = null;
             document.documentElement.lang = 'fr';
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
@@ -80,19 +102,10 @@ document.addEventListener('astro:page-load', () => {
             return;
         }
 
-        let dict = null;
-        if (lang === 'EN') {
-            try {
-                await loadEnDict();
-            } catch (e) {
-                console.error(e.message);
-                return;
-            }
-            dict = typeof frToEn !== 'undefined' ? frToEn : null;
-        }
-
-        if (!dict) {
-            console.error('Dictionary for ' + lang + ' is not loaded.');
+        try {
+            dict = await loadDict(lang);
+        } catch (e) {
+            console.error(e.message);
             return;
         }
 
@@ -134,6 +147,11 @@ document.addEventListener('astro:page-load', () => {
             if (dict[key]) el.setAttribute('placeholder', dict[key]);
         });
 
+        document.querySelectorAll('.home-ask a, .footer-nav a, .site-ask a, .ap-links a').forEach((a) => {
+            const href = a.getAttribute('href');
+            if (href === OFFRE_FR || Object.values(OFFRE).includes(href)) a.setAttribute('href', OFFRE[lang]);
+        });
+
         document.dispatchEvent(new Event('languageChanged'));
     }
 
@@ -147,7 +165,7 @@ document.addEventListener('astro:page-load', () => {
     // navigateur : le dictionnaire EN pèse 169 Ko et n'a pas à retarder le
     // premier rendu. Une préférence enregistrée s'applique tout de suite, et le
     // français est le HTML d'origine, donc rien à faire.
-    if (hadSavedLang || currentLang === 'FR') {
+    if (languePage || hadSavedLang || currentLang === 'FR') {
         applyLanguage(currentLang);
     } else {
         const whenIdle = window.requestIdleCallback || ((cb) => setTimeout(cb, 600));
@@ -159,6 +177,18 @@ document.addEventListener('astro:page-load', () => {
         select.addEventListener('change', (e) => {
             currentLang = e.target.value;
             localStorage.setItem('site_lang', currentLang);
+
+            const adresse = e.target.selectedOptions[0].dataset.adresse;
+            if (adresse) {
+                location.href = adresse;
+                return;
+            }
+            // Un ?lang= resté dans l'adresse l'emporterait au rechargement suivant.
+            const url = new URL(location.href);
+            if (url.searchParams.has('lang')) {
+                url.searchParams.delete('lang');
+                history.replaceState(history.state, '', url);
+            }
 
             if (currentLang === 'FR') {
                 // Recharger pour restaurer parfaitement le HTML français
