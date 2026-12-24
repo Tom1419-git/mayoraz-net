@@ -165,9 +165,6 @@ document.addEventListener('astro:page-load', () => {
                 location.reload();
             } else {
                 applyLanguage(currentLang);
-                if (typeof showToast === 'function') {
-                    showToast('Language: English 🇬🇧', 'success');
-                }
             }
 
             // Sync tous les sélecteurs (si plusieurs sur la page)

@@ -20,7 +20,7 @@ function activateMatrixMode() {
     if (document.getElementById('matrix-canvas')) return;
 
     if (typeof showToast === 'function') {
-        showToast('Wake up, Neo... 🐇', 'success');
+        showToast('Wake up, Neo...');
     }
 
     const canvas = document.createElement('canvas');
