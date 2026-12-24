@@ -40,7 +40,7 @@ const secrets = [
     </div>
     <div class="ap-text">
       <p class="ap-first" id="about-intro">
-        <span data-i18n="Bonjour ! Je m'appelle Thomas Mayoraz et je suis actuellement en ">Bonjour ! Je m'appelle Thomas Mayoraz et je suis actuellement en </span><strong id="dynamic-year">3ème</strong><span data-i18n=" année d'apprentissage informaticien (voie Infra avec Maturité) à l'ETML à Lausanne. Passionné par l'informatique depuis tout petit, j'ai décidé de faire de cette passion un métier."> année d'apprentissage informaticien (voie Infra avec Maturité) à l'ETML à Lausanne. Passionné par l'informatique depuis tout petit, j'ai décidé de faire de cette passion un métier.</span>
+        <span data-i18n="Bonjour ! Je m'appelle Thomas Mayoraz et je suis actuellement en ">Bonjour ! Je m'appelle Thomas Mayoraz et je suis actuellement en </span><strong id="dynamic-year">3e</strong><span data-i18n=" année d'apprentissage informaticien (voie Infra avec Maturité) à l'ETML à Lausanne. Passionné par l'informatique depuis tout petit, j'ai décidé de faire de cette passion un métier."> année d'apprentissage informaticien (voie Infra avec Maturité) à l'ETML à Lausanne. Passionné par l'informatique depuis tout petit, j'ai décidé de faire de cette passion un métier.</span>
       </p>
       <p data-i18n="Mon parcours scolaire à l'ETML m'a permis d'acquérir des bases solides en programmation, administration réseau, gestion de bases de données et montage PC. Mais ce n'est qu'un début : je continue à apprendre chaque jour grâce à mes projets personnels, mes lectures techniques et mes collaborations.">Mon parcours scolaire à l'ETML m'a permis d'acquérir des bases solides en programmation, administration réseau, gestion de bases de données et montage PC. Mais ce n'est qu'un début : je continue à apprendre chaque jour grâce à mes projets personnels, mes lectures techniques et mes collaborations.</p>
       <p data-i18n-html="En dehors de l'école, je conçois et j'exploite un <strong>homelab de niveau production</strong> : une vingtaine de conteneurs sur Proxmox, un VPS d'entrée relié par NetBird, une connexion unique Authentik avec passkeys, des sauvegardes chiffrées testées automatiquement et des bascules de secours qui ont déjà servi en vraie panne. J'y ai développé <strong>Vektor</strong>, un assistant IA qui pilote cette infrastructure en langage naturel (LLM local, double confirmation obligatoire, déploiement continu), et Sonora, un lecteur de musique web écrit en Rust.">En dehors de l'école, je conçois et j'exploite un <strong>homelab de niveau production</strong> : une vingtaine de conteneurs sur Proxmox, un VPS d'entrée relié par NetBird, une connexion unique Authentik avec passkeys, des sauvegardes chiffrées testées automatiquement et des bascules de secours qui ont déjà servi en vraie panne. J'y ai développé <strong>Vektor</strong>, un assistant IA qui pilote cette infrastructure en langage naturel (LLM local, double confirmation obligatoire, déploiement continu), et Sonora, un lecteur de musique web écrit en Rust.</p>
@@ -119,20 +119,18 @@ const secrets = [
 
         const today = new Date();
 
-        // Année scolaire : commence en août. 1ère = 2024-2025 … 4ème = 2027-2028
+        // Année scolaire : commence en août. 1re = 2024-2025 … 4e = 2027-2028
         const startApprenticeship = new Date('2024-08-01');
         const schoolYearStart = today.getMonth() >= 7 ? today.getFullYear() : today.getFullYear() - 1;
         let year = schoolYearStart - startApprenticeship.getFullYear() + 1;
         if (year > 4) year = 4;
         if (year < 1) year = 1;
 
-        const currentLang = localStorage.getItem('site_lang') || 'FR';
+        const currentLang = document.documentElement.lang.toUpperCase();
         if (currentLang === 'EN') {
           yearSpan.textContent = year === 1 ? '1st' : year === 2 ? '2nd' : year === 3 ? '3rd' : '4th';
-        } else if (currentLang === 'DE') {
-          yearSpan.textContent = year + '.';
         } else {
-          yearSpan.textContent = year === 1 ? '1ère' : year + 'ème';
+          yearSpan.textContent = year === 1 ? '1re' : year + 'e';
         }
       }
       document.addEventListener('astro:page-load', updateDynamicText);

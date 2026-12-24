@@ -22,7 +22,7 @@
         if (typeof timestamp !== 'string') return null;
         const ts = Date.parse(timestamp);
         if (Number.isNaN(ts)) return null;
-        const locale = document.documentElement.lang === 'en' ? 'en-GB' : 'fr-CH';
+        const locale = { en: 'en-GB', de: 'de-CH', it: 'it-CH' }[document.documentElement.lang] || 'fr-CH';
         return new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(ts));
     }
 

@@ -1,0 +1,115 @@
+---
+// Page d'offre, commune aux quatre langues. Les textes sont dans src/data/offre.ts.
+// Le reste du site est un portfolio et ne fait que renvoyer ici.
+import Layout from '../layouts/Layout.astro';
+import ProjectCard from './ProjectCard.astro';
+import { webProjects } from '../data/projects';
+import { offre, adresses, type Langue } from '../data/offre';
+
+interface Props { lang: Langue }
+const { lang } = Astro.props;
+const t = offre[lang];
+const site = 'https://mayoraz-net.ch';
+const url = site + adresses[lang];
+const contact = `/contact/?service=maquette-gratuite${lang === 'fr' ? '' : `&lang=${lang}`}`;
+const clients = webProjects.filter((p) => p.status === 'client');
+const ld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${url}#service`,
+    name: t.service,
+    serviceType: t.service,
+    description: t.description,
+    url,
+    provider: { '@type': 'Person', '@id': `${site}/#person`, name: 'Thomas Mayoraz' },
+    areaServed: t.zones.map((name) => ({ '@type': 'Place', name })),
+    offers: t.formules.map((f) => ({
+      '@type': 'Offer',
+      name: f.nom,
+      description: f.points.join(', '),
+      priceSpecification: { '@type': 'PriceSpecification', minPrice: f.prix, priceCurrency: 'CHF' },
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    inLanguage: lang,
+    mainEntity: t.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: t.accueil, item: `${site}/` },
+      { '@type': 'ListItem', position: 2, name: t.service, item: url },
+    ],
+  },
+];
+---
+<Layout title={t.titre} description={t.description} cssFile="/media/css/creation.css" lang={lang} versions={adresses}>
+  <section class="sw-section page-intro">
+    <p class="sw-eyebrow">// {t.surtitre}</p>
+    <h1 class="sw-title page-title">{t.h1[0]}<br><span class="hero-dim">{t.h1[1]}</span></h1>
+    <p class="sw-lead">{t.intro}</p>
+    <div class="hero-ctas">
+      <a href={contact} class="sw-btn sw-btn--accent">{t.demander} <span aria-hidden="true">→</span></a>
+      <a href="#prix" class="sw-btn">{t.voirPrix}</a>
+    </div>
+  </section>
+
+  <section class="cs-bloc" id="prix">
+    <h2 class="sw-title">{t.prix}</h2>
+    <div class="cs-prix">
+      {t.formules.map((f) => (
+        <article class:list={{ 'cs-conseil': f.conseille }}>
+          {f.conseille && <p class="cs-badge">{t.conseil}</p>}
+          <h3>{f.nom}</h3>
+          <p class="cs-montant">{t.des(f.prix)}</p>
+          <p>{f.pour}</p>
+          <ul>{f.points.map((x) => <li>{x}</li>)}</ul>
+        </article>
+      ))}
+    </div>
+    <p class="cs-suite"><strong>{t.evolutif[0]}</strong> {t.evolutif[1]}</p>
+    <p class="cs-suite"><strong>{t.ensuite[0]}</strong>{t.ensuite[1]}</p>
+  </section>
+
+  <section class="cs-bloc">
+    <h2 class="sw-title">{t.enLigne}</h2>
+    <div class="project-grid">
+      {clients.map((p) => <ProjectCard project={p} variant="full" lang={lang} />)}
+    </div>
+  </section>
+
+  <section class="cs-bloc">
+    <h2 class="sw-title">{t.deroulement}</h2>
+    <ol class="cs-etapes">
+      {t.etapes.map(([titre, texte]) => <li><h3>{titre}</h3><p>{texte}</p></li>)}
+    </ol>
+  </section>
+
+  <section class="cs-bloc">
+    <h2 class="sw-title">{t.qui}</h2>
+    <p class="sw-lead">{t.quiTexte} <a class="sw-link" href="/a-propos/">{t.parcours} →</a></p>
+  </section>
+
+  <section class="cs-bloc">
+    <h2 class="sw-title">{t.questions}</h2>
+    <div class="cs-faq">
+      {t.faq.map((f) => <div><h3>{f.q}</h3><p>{f.a}</p></div>)}
+    </div>
+  </section>
+
+  <aside class="site-ask">
+    <div>
+      <h2>{t.fin[0]}</h2>
+      <p>{t.fin[1]}</p>
+    </div>
+    <a href={contact} class="sw-btn sw-btn--accent">{t.demander} <span aria-hidden="true">→</span></a>
+  </aside>
+
+  <Fragment slot="scripts">
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(ld)} />
+  </Fragment>
+</Layout>

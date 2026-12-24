@@ -1,49 +1,358 @@
-// Offre de sites web : une seule source pour les prix, la page et les données structurées.
-// Entrée à 600 CHF décidée par Thomas le 25/12/2026, 1300 CHF le 26/10/2026 ; contenu du suivi à 69 CHF décidé le 24/12/2026.
+// Offre de sites web : une seule source pour les prix, les pages (fr, en, de, it) et les données structurées.
+// Entrée à 600 CHF décidée par Thomas le 25/12/2026, 1000 CHF le 25/12/2026, 1300 CHF le 26/10/2026 ; contenu du suivi à 69 CHF décidé le 24/12/2026.
+// Allemand : orthographe suisse (ss, jamais d'eszett) et vouvoiement (Sie). Italien : vouvoiement (Lei).
+// Toute modification d'un texte doit être faite dans les quatre langues.
 
-export interface Formule {
-  nom: string;
-  prix: number;
-  pour: string;
-  points: string[];
-}
-
-export const formules: Formule[] = [
-  {
-    nom: 'Site vitrine',
-    prix: 600,
-    pour: 'Pour être trouvé et contacté.',
-    points: ['Quelques pages', 'Formulaire de contact', 'Lisible sur téléphone', 'Première année comprise'],
-  },
-  {
-    nom: 'Site que vous gérez vous-même',
-    prix: 1300,
-    pour: 'Pour changer vos textes et vos photos sans moi.',
-    points: ['Tout le site vitrine', 'Un espace pour modifier vos textes et vos photos', 'Première année comprise'],
-  },
-];
+export type Langue = 'fr' | 'en' | 'de' | 'it';
 
 export const suivi = 69;
+const vitrine = 600;
+const complet = 1000;
+const gere = 1300;
 
-export const faq = [
-  {
-    q: 'Combien coûte un site internet pour un commerce à Lausanne ?',
-    a: `Chez moi, un site vitrine de quelques pages avec un formulaire de contact commence à 600 CHF, première année comprise. Un site que vous modifiez vous-même commence à 1300 CHF. Le prix évolue selon votre projet. Ensuite, le suivi coûte ${suivi} CHF par an.`,
+export const adresses: Record<Langue, string> = {
+  fr: '/creation-site-internet/',
+  en: '/en/web-design-lausanne/',
+  de: '/de/website-erstellen-lassen/',
+  it: '/it/creazione-siti-web/',
+};
+
+interface Texte {
+  titre: string;
+  description: string;
+  service: string;
+  zones: string[];
+  accueil: string;
+  surtitre: string;
+  h1: [string, string];
+  intro: string;
+  demander: string;
+  voirPrix: string;
+  prix: string;
+  /** Montant d'entrée, par exemple « dès 600 CHF ». */
+  des: (n: number) => string;
+  formules: { nom: string; prix: number; pour: string; points: string[]; conseille?: boolean }[];
+  /** Étiquette de la formule mise en avant. Pas de « la plus choisie » tant que ce n'est pas vrai. */
+  conseil: string;
+  evolutif: [string, string];
+  ensuite: [string, string];
+  enLigne: string;
+  deroulement: string;
+  etapes: [string, string][];
+  qui: string;
+  quiTexte: string;
+  parcours: string;
+  questions: string;
+  faq: { q: string; a: string }[];
+  fin: [string, string];
+}
+
+export const offre: Record<Langue, Texte> = {
+  fr: {
+    titre: 'Création de site internet à Lausanne, dès 600 CHF | Thomas Mayoraz',
+    description: 'Création de sites internet pour commerces, artisans et associations à Lausanne et en Suisse romande. Dès 600 CHF, maquette gratuite, puis 69 CHF par an.',
+    service: 'Création de site internet',
+    zones: ['Lausanne', 'Vaud', 'Valais', 'Suisse romande'],
+    accueil: 'Accueil',
+    surtitre: 'Lausanne et Suisse romande',
+    h1: ['Création de site internet', 'à Lausanne.'],
+    intro: 'Je crée des sites web pour des commerces, des artisans et des associations de Lausanne et de Suisse romande. Un site vitrine commence à 600 CHF, première année comprise. Vous voyez une maquette gratuite avant de décider.',
+    demander: 'Demander une maquette gratuite',
+    voirPrix: 'Voir les prix',
+    prix: 'Prix',
+    des: (n) => `dès ${n.toLocaleString('fr-CH').replace(/[’'\u202f]/g, ' ')} CHF`,
+    formules: [
+      {
+        nom: 'Site vitrine',
+        prix: vitrine,
+        pour: 'Pour être présent en ligne et contacté.',
+        points: ['Quelques pages', 'Formulaire de contact', 'Lisible sur téléphone', 'Première année comprise'],
+      },
+      {
+        nom: 'Site complet',
+        prix: complet,
+        conseille: true,
+        pour: 'Pour présenter chaque service et ressortir près de chez vous.',
+        points: ['Tout le site vitrine', 'Une page par service', 'Fiche Google mise à jour : adresse, horaires et lien vers le site', 'Première année comprise'],
+      },
+      {
+        nom: 'Site que vous gérez vous-même',
+        prix: gere,
+        pour: 'Pour changer vos textes et vos photos sans moi.',
+        points: ['Tout le site complet', 'Un espace pour modifier vos textes et vos photos', 'Fiche Google entièrement refaite : textes, photos, services et horaires', 'Première année comprise'],
+      },
+    ],
+    conseil: 'Recommandée',
+    evolutif: ['Prix évolutif selon votre projet.', 'Vous connaissez le montant avant de commencer.'],
+    ensuite: [`Ensuite, ${suivi} CHF par an`, " : nom de domaine, surveillance du site, deux petites modifications et un bilan de l'année. Une boutique en ligne ou un besoin particulier : je vous fais un devis avant de commencer."],
+    enLigne: 'Sites déjà en ligne',
+    deroulement: 'Comment ça se passe',
+    etapes: [
+      ["Vous m'écrivez", 'Votre activité, votre commune et votre site actuel si vous en avez un.'],
+      ['Je prépare une maquette', 'Elle est gratuite et ne vous engage à rien.'],
+      ['Je construis le site', "Vous m'envoyez vos textes, vos horaires et vos photos."],
+      ['Il est en ligne', 'Je surveille le site et je renouvelle votre nom de domaine.'],
+    ],
+    qui: 'Qui fait le site',
+    quiTexte: "Moi, du premier message à la mise en ligne. Je suis apprenti informaticien à l'ETML, à Lausanne, et je fais aussi tourner mes propres serveurs.",
+    parcours: 'Mon parcours',
+    questions: 'Questions fréquentes',
+    faq: [
+      {
+        q: 'Combien coûte un site internet pour un commerce à Lausanne ?',
+        a: `Chez moi, un site vitrine de quelques pages avec un formulaire de contact commence à ${vitrine} CHF, première année comprise. Un site complet, avec une page par service et la fiche Google mise à jour, commence à ${complet} CHF. Un site que vous modifiez vous-même, avec la fiche Google entièrement refaite, commence à ${gere} CHF. Le prix évolue selon votre projet. Ensuite, le suivi coûte ${suivi} CHF par an.`,
+      },
+      {
+        q: `Que comprend le suivi à ${suivi} CHF par an ?`,
+        a: 'Le renouvellement du nom de domaine, la surveillance du site, deux petites modifications par an et un bilan de l’année. Les changements plus importants font l’objet d’un devis séparé.',
+      },
+      {
+        q: 'La maquette gratuite m’engage-t-elle ?',
+        a: 'Non. Vous voyez à quoi votre page d’accueil pourrait ressembler. Si elle ne vous plaît pas, vous ne devez rien.',
+      },
+      {
+        q: 'Et si je ne veux plus continuer ?',
+        a: 'Je vous remets le nom de domaine et les fichiers du site. Vous pouvez les confier à quelqu’un d’autre.',
+      },
+      {
+        q: 'Travaillez-vous en dehors de Lausanne ?',
+        a: 'Oui, dans toute la Suisse romande. Le Garage Darbellay, par exemple, est à Martigny. Tout peut se faire à distance.',
+      },
+    ],
+    fin: ['Voir votre futur site avant de décider', 'Écrivez-moi quelques lignes, je réponds sous 24 heures ouvrées.'],
   },
-  {
-    q: 'Que comprend le suivi à 69 CHF par an ?',
-    a: 'Le renouvellement du nom de domaine, la surveillance du site, deux petites modifications par an et un bilan de l’année. Les changements plus importants font l’objet d’un devis séparé.',
+
+  en: {
+    titre: 'Web design in Lausanne, from CHF 600 | Thomas Mayoraz',
+    description: 'Websites for shops, tradespeople and associations in Lausanne and French-speaking Switzerland. From CHF 600, free mockup, then CHF 69 a year.',
+    service: 'Web design',
+    zones: ['Lausanne', 'Vaud', 'Valais', 'French-speaking Switzerland'],
+    accueil: 'Home',
+    surtitre: 'Lausanne and French-speaking Switzerland',
+    h1: ['Web design', 'in Lausanne.'],
+    intro: 'I build websites for shops, tradespeople and associations in Lausanne and French-speaking Switzerland. A simple website starts at CHF 600, first year included. You see a free mockup before you decide.',
+    demander: 'Request a free mockup',
+    voirPrix: 'See the prices',
+    prix: 'Prices',
+    des: (n) => `from CHF ${n}`,
+    formules: [
+      {
+        nom: 'Simple website',
+        prix: vitrine,
+        pour: 'So that you are online and people can get in touch.',
+        points: ['A few pages', 'Contact form', 'Easy to read on a phone', 'First year included'],
+      },
+      {
+        nom: 'Complete website',
+        prix: complet,
+        conseille: true,
+        pour: 'So that you can present each service and show up in local searches.',
+        points: ['Everything in the simple website', 'One page per service', 'Google Business Profile updated: address, opening hours and link to the website', 'First year included'],
+      },
+      {
+        nom: 'Website you manage yourself',
+        prix: gere,
+        pour: 'So that you can change your text and photos without me.',
+        points: ['Everything in the complete website', 'A private area to edit your text and photos', 'Google Business Profile completely redone: text, photos, services and opening hours', 'First year included'],
+      },
+    ],
+    conseil: 'Recommended',
+    evolutif: ['The price depends on your project.', 'You know the amount before we start.'],
+    ensuite: [`After that, CHF ${suivi} a year`, ': domain name, website monitoring, two small changes and a yearly review. For an online shop or a special request, I give you a quote before we start.'],
+    enLigne: 'Websites already online',
+    deroulement: 'How it works',
+    etapes: [
+      ['You write to me', 'Tell me about your business, where you are based and your current website, if you have one.'],
+      ['I prepare a mockup', 'It is free and commits you to nothing.'],
+      ['I build the website', 'You send me your text, opening hours and photos.'],
+      ['It goes online', 'I monitor the website and renew your domain name.'],
+    ],
+    qui: 'Who builds the website',
+    quiTexte: 'I do, from the first message to the launch. I am an IT apprentice at ETML in Lausanne, and I also run my own servers.',
+    parcours: 'My background',
+    questions: 'Frequently asked questions',
+    faq: [
+      {
+        q: 'How much does a website cost for a business in Lausanne?',
+        a: `With me, a simple website with a few pages and a contact form starts at CHF ${vitrine}, first year included. A complete website, with one page per service and your Google Business Profile updated, starts at CHF ${complet}. A website you can edit yourself, with your Google Business Profile completely redone, starts at CHF ${gere}. The price depends on your project. After that, the yearly plan costs CHF ${suivi}.`,
+      },
+      {
+        q: `What does the CHF ${suivi} yearly plan include?`,
+        a: 'Domain name renewal, website monitoring, two small changes a year and a yearly review. Larger changes are quoted separately.',
+      },
+      {
+        q: 'Does the free mockup commit me to anything?',
+        a: 'No. You see what your home page could look like. If you do not like it, you owe nothing.',
+      },
+      {
+        q: 'What if I no longer want to continue?',
+        a: 'I hand over the domain name and the website files. You can entrust them to someone else.',
+      },
+      {
+        q: 'Do you work outside Lausanne?',
+        a: 'Yes, throughout French-speaking Switzerland. Garage Darbellay, for example, is in Martigny. Everything can be done remotely.',
+      },
+      {
+        q: 'Which language do we work in?',
+        a: 'French or English, whichever you prefer. French is my native language.',
+      },
+    ],
+    fin: ['See your future website before you decide', 'Send me a few lines and I will reply within one working day.'],
   },
-  {
-    q: 'La maquette gratuite m’engage-t-elle ?',
-    a: 'Non. Vous voyez à quoi votre page d’accueil pourrait ressembler. Si elle ne vous plaît pas, vous ne devez rien.',
+
+  de: {
+    titre: 'Website erstellen lassen in Lausanne, ab CHF 600 | Thomas Mayoraz',
+    description: 'Websites für Geschäfte, Handwerksbetriebe und Vereine in Lausanne und der Westschweiz. Ab CHF 600, kostenloser Entwurf, danach CHF 69 pro Jahr.',
+    service: 'Erstellung von Websites',
+    zones: ['Lausanne', 'Waadt', 'Wallis', 'Westschweiz'],
+    accueil: 'Startseite',
+    surtitre: 'Lausanne und Westschweiz',
+    h1: ['Website erstellen lassen', 'in Lausanne.'],
+    intro: 'Ich erstelle Websites für Geschäfte, Handwerksbetriebe und Vereine in Lausanne und der Westschweiz. Eine einfache Website gibt es ab CHF 600, das erste Jahr ist inbegriffen. Bevor Sie sich entscheiden, sehen Sie einen kostenlosen Entwurf.',
+    demander: 'Kostenlosen Entwurf anfragen',
+    voirPrix: 'Preise ansehen',
+    prix: 'Preise',
+    des: (n) => `ab CHF ${n}`,
+    formules: [
+      {
+        nom: 'Einfache Website',
+        prix: vitrine,
+        pour: 'Damit Sie online präsent sind und man Sie kontaktieren kann.',
+        points: ['Einige Seiten', 'Kontaktformular', 'Auf dem Smartphone gut lesbar', 'Erstes Jahr inbegriffen'],
+      },
+      {
+        nom: 'Umfassende Website',
+        prix: complet,
+        conseille: true,
+        pour: 'Damit Sie jede Dienstleistung vorstellen und in der Umgebung gefunden werden.',
+        points: ['Alles aus der einfachen Website', 'Eine Seite pro Dienstleistung', 'Google-Unternehmensprofil aktualisiert: Adresse, Öffnungszeiten und Link zur Website', 'Erstes Jahr inbegriffen'],
+      },
+      {
+        nom: 'Website, die Sie selbst verwalten',
+        prix: gere,
+        pour: 'Damit Sie Texte und Fotos ohne mich ändern können.',
+        points: ['Alles aus der umfassenden Website', 'Ein Bereich, in dem Sie Ihre Texte und Fotos ändern', 'Google-Unternehmensprofil komplett überarbeitet: Texte, Fotos, Dienstleistungen und Öffnungszeiten', 'Erstes Jahr inbegriffen'],
+      },
+    ],
+    conseil: 'Empfohlen',
+    evolutif: ['Der Preis richtet sich nach Ihrem Projekt.', 'Sie kennen den Betrag, bevor es losgeht.'],
+    ensuite: [`Danach CHF ${suivi} pro Jahr`, ': Domainname, Überwachung der Website, zwei kleine Änderungen und ein Jahresrückblick. Für einen Onlineshop oder besondere Wünsche erhalten Sie eine Offerte, bevor es losgeht.'],
+    enLigne: 'Websites, die bereits online sind',
+    deroulement: 'So läuft es ab',
+    etapes: [
+      ['Sie schreiben mir', 'Was Sie machen, in welcher Gemeinde Sie sind und welche Website Sie heute haben, falls es eine gibt.'],
+      ['Ich bereite einen Entwurf vor', 'Er ist kostenlos und verpflichtet Sie zu nichts.'],
+      ['Ich baue die Website', 'Sie schicken mir Ihre Texte, Öffnungszeiten und Fotos.'],
+      ['Die Website ist online', 'Ich überwache die Website und erneuere Ihren Domainnamen.'],
+    ],
+    qui: 'Wer die Website macht',
+    quiTexte: 'Ich, von der ersten Nachricht bis zur Veröffentlichung. Ich mache eine Informatiklehre an der ETML in Lausanne und betreibe auch meine eigenen Server.',
+    parcours: 'Mein Werdegang (auf Französisch)',
+    questions: 'Häufige Fragen',
+    faq: [
+      {
+        q: 'Was kostet eine Website für ein Geschäft in Lausanne?',
+        a: `Bei mir gibt es eine einfache Website mit einigen Seiten und einem Kontaktformular ab CHF ${vitrine}, das erste Jahr ist inbegriffen. Eine umfassende Website mit einer Seite pro Dienstleistung und aktualisiertem Google-Unternehmensprofil gibt es ab CHF ${complet}. Eine Website, die Sie selbst bearbeiten können, mit komplett überarbeitetem Google-Unternehmensprofil, gibt es ab CHF ${gere}. Der Preis richtet sich nach Ihrem Projekt. Danach kostet die Betreuung CHF ${suivi} pro Jahr.`,
+      },
+      {
+        q: `Was ist in der Betreuung für CHF ${suivi} pro Jahr enthalten?`,
+        a: 'Die Erneuerung des Domainnamens, die Überwachung der Website, zwei kleine Änderungen pro Jahr und ein Jahresrückblick. Für grössere Änderungen erhalten Sie eine separate Offerte.',
+      },
+      {
+        q: 'Verpflichtet mich der kostenlose Entwurf zu etwas?',
+        a: 'Nein. Sie sehen, wie Ihre Startseite aussehen könnte. Wenn sie Ihnen nicht gefällt, schulden Sie mir nichts.',
+      },
+      {
+        q: 'Und wenn ich nicht mehr weitermachen möchte?',
+        a: 'Ich übergebe Ihnen den Domainnamen und die Dateien der Website. Sie können damit zu jemand anderem gehen.',
+      },
+      {
+        q: 'Arbeiten Sie auch ausserhalb von Lausanne?',
+        a: 'Ja, in der ganzen Westschweiz. Die Garage Darbellay zum Beispiel ist in Martigny. Alles lässt sich auch aus der Ferne erledigen.',
+      },
+      {
+        q: 'In welcher Sprache arbeiten wir zusammen?',
+        a: 'Sie können mir auf Deutsch schreiben, ich antworte auf Französisch oder Englisch. Meine Muttersprache ist Französisch. Die deutschen Texte für Ihre Website liefern Sie.',
+      },
+    ],
+    fin: ['Sehen Sie Ihre künftige Website, bevor Sie sich entscheiden', 'Schreiben Sie mir ein paar Zeilen, ich antworte innerhalb eines Arbeitstages auf Französisch oder Englisch.'],
   },
-  {
-    q: 'Et si je ne veux plus continuer ?',
-    a: 'Je vous remets le nom de domaine et les fichiers du site. Vous pouvez les confier à quelqu’un d’autre.',
+
+  it: {
+    titre: 'Creazione di siti web a Losanna, da CHF 600 | Thomas Mayoraz',
+    description: 'Siti web per negozi, artigiani e associazioni a Losanna e nella Svizzera romanda. Da CHF 600, bozza gratuita, poi CHF 69 all’anno.',
+    service: 'Creazione di siti web',
+    zones: ['Losanna', 'Vaud', 'Vallese', 'Svizzera romanda'],
+    accueil: 'Pagina iniziale',
+    surtitre: 'Losanna e Svizzera romanda',
+    h1: ['Creazione di siti web', 'a Losanna.'],
+    intro: 'Creo siti web per negozi, artigiani e associazioni di Losanna e della Svizzera romanda. Un sito semplice parte da CHF 600, primo anno incluso. Prima di decidere, vede una bozza gratuita.',
+    demander: 'Richiedere una bozza gratuita',
+    voirPrix: 'Vedere i prezzi',
+    prix: 'Prezzi',
+    des: (n) => `da CHF ${n}`,
+    formules: [
+      {
+        nom: 'Sito semplice',
+        prix: vitrine,
+        pour: 'Per essere presenti online e farsi contattare.',
+        points: ['Alcune pagine', 'Modulo di contatto', 'Leggibile sul telefono', 'Primo anno incluso'],
+      },
+      {
+        nom: 'Sito completo',
+        prix: complet,
+        conseille: true,
+        pour: 'Per presentare ogni servizio e farsi trovare nella Sua zona.',
+        points: ['Tutto ciò che offre il sito semplice', 'Una pagina per ogni servizio', 'Profilo Google aggiornato: indirizzo, orari e link al sito', 'Primo anno incluso'],
+      },
+      {
+        nom: 'Sito che gestisce Lei',
+        prix: gere,
+        pour: 'Per cambiare testi e foto senza di me.',
+        points: ['Tutto ciò che offre il sito completo', 'Un’area per modificare i Suoi testi e le Sue foto', 'Profilo Google completamente rifatto: testi, foto, servizi e orari', 'Primo anno incluso'],
+      },
+    ],
+    conseil: 'Consigliato',
+    evolutif: ['Il prezzo dipende dal Suo progetto.', 'Conosce l’importo prima di iniziare.'],
+    ensuite: [`In seguito, CHF ${suivi} all’anno`, ': nome di dominio, monitoraggio del sito, due piccole modifiche e un bilancio annuale. Per un negozio online o un’esigenza particolare, Le preparo un preventivo prima di iniziare.'],
+    enLigne: 'Siti già online',
+    deroulement: 'Come funziona',
+    etapes: [
+      ['Lei mi scrive', 'Mi parli della Sua attività, del Suo comune e del Suo sito attuale, se ne ha uno.'],
+      ['Preparo una bozza', 'È gratuita e non La impegna in alcun modo.'],
+      ['Realizzo il sito', 'Lei mi invia i testi, gli orari e le foto.'],
+      ['Il sito è online', 'Tengo sotto controllo il sito e rinnovo il Suo nome di dominio.'],
+    ],
+    qui: 'Chi realizza il sito',
+    quiTexte: 'Io, dal primo messaggio alla messa online. Sono apprendista informatico all’ETML di Losanna e gestisco anche i miei server.',
+    parcours: 'Il mio percorso (in francese)',
+    questions: 'Domande frequenti',
+    faq: [
+      {
+        q: 'Quanto costa un sito web per un negozio a Losanna?',
+        a: `Da me, un sito semplice con alcune pagine e un modulo di contatto parte da CHF ${vitrine}, primo anno incluso. Un sito completo, con una pagina per ogni servizio e il profilo Google aggiornato, parte da CHF ${complet}. Un sito che può modificare Lei, con il profilo Google completamente rifatto, parte da CHF ${gere}. Il prezzo dipende dal Suo progetto. In seguito, l’assistenza costa CHF ${suivi} all’anno.`,
+      },
+      {
+        q: `Che cosa comprende l’assistenza a CHF ${suivi} all’anno?`,
+        a: 'Il rinnovo del nome di dominio, il monitoraggio del sito, due piccole modifiche all’anno e un bilancio annuale. Per le modifiche più importanti preparo un preventivo separato.',
+      },
+      {
+        q: 'La bozza gratuita mi impegna in qualche modo?',
+        a: 'No. Vede come potrebbe essere la Sua pagina iniziale. Se non Le piace, non deve pagare nulla.',
+      },
+      {
+        q: 'E se non voglio più continuare?',
+        a: 'Le consegno il nome di dominio e i file del sito. Può affidarli a qualcun altro.',
+      },
+      {
+        q: 'Lavora anche fuori Losanna?',
+        a: 'Sì, in tutta la Svizzera romanda. Il Garage Darbellay, per esempio, è a Martigny. Si può fare tutto a distanza.',
+      },
+      {
+        q: 'In quale lingua lavoriamo?',
+        a: 'Può scrivermi in italiano: rispondo in francese o in inglese. La mia lingua madre è il francese. I testi in italiano per il Suo sito li fornisce Lei.',
+      },
+    ],
+    fin: ['Veda il Suo futuro sito prima di decidere', 'Mi scriva qualche riga: rispondo entro un giorno lavorativo, in francese o in inglese.'],
   },
-  {
-    q: 'Travaillez-vous en dehors de Lausanne ?',
-    a: 'Oui, dans toute la Suisse romande. Le Garage Darbellay, par exemple, est à Martigny. Tout peut se faire à distance.',
-  },
-];
+};
