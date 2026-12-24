@@ -5,9 +5,10 @@
 ## Pages principales
 
 - [Accueil](https://mayoraz-net.ch/): portfolio — sites web, homelab et PC montés à Lausanne.
-- [Homelab](https://mayoraz-net.ch/homelab/): infra de production à la maison — Proxmox (~20 LXC + 1 VM), VPS d'entrée relié par NetBird, SSO Authentik, bascules de secours automatiques (SSO, audio), sauvegardes chiffrées testées, supervision Prometheus/Grafana/Loki, assistant IA Vektor.
+- [Homelab](https://mayoraz-net.ch/homelab/): infra de production à la maison — Proxmox (une vingtaine de conteneurs LXC), VPS d'entrée relié par NetBird, SSO Authentik, bascules de secours automatiques (SSO, audio), sauvegardes chiffrées testées, supervision Prometheus/Grafana/Loki, assistant IA Vektor.
 - [À propos](https://mayoraz-net.ch/a-propos/): parcours, compétences systèmes/sécurité/haute disponibilité et développement.
 - [Sites web](https://mayoraz-net.ch/sites-web/): réalisations web (vitrines et applications).
+- [Création de site internet](https://mayoraz-net.ch/creation-site-internet/): sites pour commerces, artisans et associations à Lausanne et en Suisse romande. Site vitrine dès 800 CHF, site modifiable par le client dès 1300 CHF, première année comprise, puis 69 CHF par an. Maquette gratuite. Clients : Garage Darbellay (Martigny), Bionimaux (Lausanne).
 - [Projets C#](https://mayoraz-net.ch/projets-csharp/): applications desktop et outils en C#.
 - [Autres projets](https://mayoraz-net.ch/autres-projets/): scripts, outils et expérimentations.
 - [Builds PC](https://mayoraz-net.ch/builds-pc/): mon PC, choisi pièce par pièce et monté moi-même.

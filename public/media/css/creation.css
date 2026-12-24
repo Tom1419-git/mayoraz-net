@@ -1,0 +1,16 @@
+/* Page /creation-site-internet/ : reprend les couleurs et les titres de main.css. */
+.cs-bloc { padding: 56px 0; border-top: 1px solid var(--line); scroll-margin-top: 80px; }
+.cs-bloc .sw-title { margin-bottom: 28px; }
+.cs-prix { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 22px; }
+.cs-prix article { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
+.cs-bloc h3 { margin: 0; font-size: 1.15rem; font-weight: 600; letter-spacing: -0.02em; color: var(--head); }
+.cs-montant { margin: 10px 0 12px; font-size: 2.1rem; font-weight: 600; letter-spacing: -0.04em; color: var(--head); }
+.cs-prix p, .cs-prix li, .cs-etapes p, .cs-faq p, .cs-suite { color: var(--text); line-height: 1.6; }
+.cs-prix .cs-montant { color: var(--head); line-height: 1.1; }
+.cs-prix ul { margin: 14px 0 0; padding-left: 1.1em; }
+.cs-suite { margin: 24px 0 0; max-width: 70ch; }
+.cs-etapes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 28px; margin: 0; padding-left: 1.2em; }
+.cs-etapes li::marker { color: var(--accent-ink); font-weight: 600; }
+.cs-etapes p, .cs-faq p { margin: 6px 0 0; }
+.cs-faq { display: grid; gap: 26px; max-width: 72ch; }
+.page-intro .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
