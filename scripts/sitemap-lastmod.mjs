@@ -12,6 +12,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { versionsDe } from '../src/data/adresses.mjs';
 
 const ROOT = path.resolve(fileURLToPath(new URL('.', import.meta.url)), '..');
 const PAGES_DIR = path.join(ROOT, 'src/pages');
@@ -53,7 +54,10 @@ function lastCommitDate(files) {
 }
 
 function pageFileFor(url) {
-    const pathname = decodeURIComponent(new URL(url).pathname);
+    const demande = decodeURIComponent(new URL(url).pathname);
+    // Une page traduite est fabriquée depuis la page française.
+    const page = versionsDe(demande);
+    const pathname = page && !page.aPart ? page.fr : demande;
     const candidates = pathname.endsWith('/')
         ? [path.join(PAGES_DIR, pathname, 'index.astro'), path.join(PAGES_DIR, pathname, 'index.md')]
         : [path.join(PAGES_DIR, `${pathname}.astro`), path.join(PAGES_DIR, pathname, 'index.astro')];
@@ -82,8 +86,10 @@ export function createLastmodResolver() {
         if (!historyUsable) return null;
         if (cache.has(url)) return cache.get(url);
         const pageFile = pageFileFor(url);
+        const langue = new URL(url).pathname.match(/^\/(en|de|it)\//)?.[1];
+        const dico = langue ? [path.join(ROOT, `src/data/langues/${langue}.json`)] : [];
         const date = pageFile
-            ? lastCommitDate([...collectDependencies(pageFile)].map((f) => path.relative(ROOT, f)))
+            ? lastCommitDate([...collectDependencies(pageFile), ...dico].map((f) => path.relative(ROOT, f)))
             : null;
         cache.set(url, date);
         return date;

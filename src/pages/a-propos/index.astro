@@ -129,12 +129,15 @@ const secrets = [
         const currentLang = document.documentElement.lang.toUpperCase();
         if (currentLang === 'EN') {
           yearSpan.textContent = year === 1 ? '1st' : year === 2 ? '2nd' : year === 3 ? '3rd' : '4th';
+        } else if (currentLang === 'DE') {
+          yearSpan.textContent = year + '.';
+        } else if (currentLang === 'IT') {
+          yearSpan.textContent = year + '°';
         } else {
           yearSpan.textContent = year === 1 ? '1re' : year + 'e';
         }
       }
       document.addEventListener('astro:page-load', updateDynamicText);
-      document.addEventListener('languageChanged', updateDynamicText);
     </script>
   </Fragment>
 </Layout>

@@ -11,7 +11,7 @@ const { lang } = Astro.props;
 const t = offre[lang];
 const site = 'https://mayoraz-net.ch';
 const url = site + adresses[lang];
-const contact = `/contact/?service=maquette-gratuite${lang === 'fr' ? '' : `&lang=${lang}`}`;
+const contact = '/contact/?service=maquette-gratuite';
 const clients = webProjects.filter((p) => p.status === 'client');
 const ld = [
   {
@@ -41,13 +41,13 @@ const ld = [
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: t.accueil, item: `${site}/` },
+      { '@type': 'ListItem', position: 1, name: t.accueil, item: `${site}${lang === 'fr' ? '/' : `/${lang}/`}` },
       { '@type': 'ListItem', position: 2, name: t.service, item: url },
     ],
   },
 ];
 ---
-<Layout title={t.titre} description={t.description} cssFile="/media/css/creation.css" lang={lang} versions={adresses}>
+<Layout title={t.titre} description={t.description} cssFile="/media/css/creation.css" lang={lang}>
   <section class="sw-section page-intro">
     <p class="sw-eyebrow">// {t.surtitre}</p>
     <h1 class="sw-title page-title">{t.h1[0]}<br><span class="hero-dim">{t.h1[1]}</span></h1>
@@ -72,6 +72,7 @@ const ld = [
       ))}
     </div>
     <p class="cs-suite"><strong>{t.evolutif[0]}</strong> {t.evolutif[1]}</p>
+    <p class="cs-suite"><strong>{t.hebergement[0]}</strong> {t.hebergement[1]}</p>
     <p class="cs-suite"><strong>{t.ensuite[0]}</strong>{t.ensuite[1]}</p>
   </section>
 

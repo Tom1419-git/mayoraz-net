@@ -34,7 +34,7 @@ const serviceLd = {
 };
 ---
 
-<Layout title="Contact — Thomas Mayoraz" description="Un projet, une question ou juste envie d'échanger ? Écrivez à Thomas Mayoraz, apprenti informaticien à Lausanne : sites web, montage PC, dépannage." cssFile="/media/css/contact.css" quatreLangues>
+<Layout title="Contact — Thomas Mayoraz" description="Un projet, une question ou juste envie d'échanger ? Écrivez à Thomas Mayoraz, apprenti informaticien à Lausanne : sites web, montage PC, dépannage." cssFile="/media/css/contact.css">
 
   <section class="sw-section page-intro contact-intro-wrap">
     <p class="sw-eyebrow">// <span data-i18n="Contact">Contact</span></p>
@@ -58,7 +58,7 @@ const serviceLd = {
           </a>
         </div>
 
-                <form class="contact-form" action="https://n8n.mayoraz-net.ch/webhook/contact-form" method="POST">
+                <form class="contact-form" data-merci="/contact/merci/" action="https://n8n.mayoraz-net.ch/webhook/contact-form" method="POST">
 
                     <!-- Honeypot anti-spam : champ invisible, les bots le remplissent, pas les humains -->
                     <div class="hp-field" aria-hidden="true">

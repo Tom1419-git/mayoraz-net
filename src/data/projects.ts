@@ -68,7 +68,7 @@ export const webProjects: WebProject[] = [
     status: 'perso',
     date: '2026',
     need: 'Un endroit pour montrer mes projets, mon homelab et mes builds, qui reste rapide et simple à faire évoluer.',
-    work: 'Un site statique bilingue, thème clair et sombre, recherche globale et statut des serveurs en direct.',
+    work: 'Un site statique en quatre langues, thème clair et sombre, recherche globale et statut des serveurs en direct.',
     result: 'Déployé automatiquement à chaque modification, sans serveur à maintenir.',
     tags: ['Astro', 'Cloudflare Workers', 'CI/CD'],
     href: 'https://github.com/Tom1419-git/mayoraz-net',

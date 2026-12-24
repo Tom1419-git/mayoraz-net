@@ -200,7 +200,7 @@ document.addEventListener('astro:page-load', () => {
                 method: 'POST',
                 body: formData
             }).then(res => {
-                if (res.ok) { window.location.href = '/contact/merci/'; }
+                if (res.ok) { window.location.href = form.dataset.merci || '/contact/merci/'; }
                 else {
                     renewToken();
                     if (res.status === 403) {

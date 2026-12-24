@@ -26,7 +26,7 @@
   onReady(function () {
     // 1) Conversions : pages merci (contact + offre PME)
     var isMerci = document.querySelector('.success-container');
-    if (isMerci && /\/(contact|offre-pme)\/merci\//.test(location.pathname)) {
+    if (isMerci && /\/(merci|thank-you|danke|grazie)\/$/.test(location.pathname)) {
       var which = location.pathname.indexOf('/offre-pme/') === 0
         ? 'offre_pme_form_success' : 'contact_form_success';
       window.mmTrack('conversion_' + which, { path: location.pathname });
