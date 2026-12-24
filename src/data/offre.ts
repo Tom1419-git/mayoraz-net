@@ -1,5 +1,5 @@
 // Offre de sites web : une seule source pour les prix, la page et les données structurées.
-// Prix décidés par Thomas le 26/10/2026 ; contenu du suivi à 69 CHF décidé le 24/12/2026.
+// Entrée à 600 CHF décidée par Thomas le 25/12/2026, 1300 CHF le 26/10/2026 ; contenu du suivi à 69 CHF décidé le 24/12/2026.
 
 export interface Formule {
   nom: string;
@@ -11,7 +11,7 @@ export interface Formule {
 export const formules: Formule[] = [
   {
     nom: 'Site vitrine',
-    prix: 800,
+    prix: 600,
     pour: 'Pour être trouvé et contacté.',
     points: ['Quelques pages', 'Formulaire de contact', 'Lisible sur téléphone', 'Première année comprise'],
   },
@@ -28,7 +28,7 @@ export const suivi = 69;
 export const faq = [
   {
     q: 'Combien coûte un site internet pour un commerce à Lausanne ?',
-    a: `Chez moi, un site vitrine de quelques pages avec un formulaire de contact commence à 800 CHF, première année comprise. Un site que vous modifiez vous-même commence à 1300 CHF. Ensuite, le suivi coûte ${suivi} CHF par an.`,
+    a: `Chez moi, un site vitrine de quelques pages avec un formulaire de contact commence à 600 CHF, première année comprise. Un site que vous modifiez vous-même commence à 1300 CHF. Le prix évolue selon votre projet. Ensuite, le suivi coûte ${suivi} CHF par an.`,
   },
   {
     q: 'Que comprend le suivi à 69 CHF par an ?',

@@ -1396,7 +1396,7 @@ const frToEn = {
     "Projets C# — Thomas Mayoraz": "C# Projects — Thomas Mayoraz",
     "Création de site internet": "Website creation",
     "Un site comme ceux-là pour votre activité ?": "A site like these for your business?",
-    "Je crée des sites pour les commerces, artisans et associations de la région, dès 800 CHF.": "I build websites for local shops, tradespeople and associations, from CHF 800.",
+    "Je crée des sites pour les commerces, artisans et associations de la région, dès 600 CHF.": "I build websites for local shops, tradespeople and associations, from CHF 600.",
     "Je veux le même": "I want one too",
     "(création de site internet)": "(website creation)",
     "Création de site : prix et maquette gratuite": "Website creation: prices and free mockup",
