@@ -18,7 +18,7 @@ const ld = [
     serviceType: 'Création de site internet',
     description: 'Création de sites internet pour commerces, artisans et associations à Lausanne et en Suisse romande.',
     url,
-    provider: { '@id': 'https://mayoraz-net.ch/#person' },
+    provider: { '@type': 'Person', '@id': 'https://mayoraz-net.ch/#person', name: 'Thomas Mayoraz' },
     areaServed: ['Lausanne', 'Vaud', 'Valais', 'Suisse romande'].map((name) => ({ '@type': 'Place', name })),
     offers: formules.map((f) => ({
       '@type': 'Offer',
@@ -26,6 +26,11 @@ const ld = [
       description: f.points.join(', '),
       priceSpecification: { '@type': 'PriceSpecification', minPrice: f.prix, priceCurrency: 'CHF' },
     })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
   },
   {
     '@context': 'https://schema.org',
@@ -46,10 +51,10 @@ const ld = [
     <p class="sw-eyebrow">// Lausanne et Suisse romande</p>
     <h1 class="sw-title page-title">Création de site internet<br><span class="hero-dim">à Lausanne.</span></h1>
     <p class="sw-lead">
-      Je crée des sites pour des commerces, des artisans et des associations. Un site vitrine commence à 800 CHF, première année comprise. Vous voyez une maquette gratuite avant de décider.
+      Je crée des sites web pour des commerces, des artisans et des associations de Lausanne et de Suisse romande. Un site vitrine commence à 800 CHF, première année comprise. Vous voyez une maquette gratuite avant de décider.
     </p>
     <div class="hero-ctas">
-      <a href="/contact/" class="sw-btn sw-btn--accent">Demander une maquette gratuite <span aria-hidden="true">→</span></a>
+      <a href="/contact/?service=maquette-gratuite" class="sw-btn sw-btn--accent">Demander une maquette gratuite <span aria-hidden="true">→</span></a>
       <a href="#prix" class="sw-btn">Voir les prix</a>
     </div>
   </section>
@@ -103,7 +108,7 @@ const ld = [
       <h2>Voir votre futur site avant de décider</h2>
       <p>Écrivez-moi quelques lignes, je réponds sous 24 heures ouvrées.</p>
     </div>
-    <a href="/contact/" class="sw-btn sw-btn--accent">Demander une maquette gratuite <span aria-hidden="true">→</span></a>
+    <a href="/contact/?service=maquette-gratuite" class="sw-btn sw-btn--accent">Demander une maquette gratuite <span aria-hidden="true">→</span></a>
   </aside>
 
   <Fragment slot="scripts">
