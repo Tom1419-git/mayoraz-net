@@ -18,6 +18,8 @@ export interface WebProject {
   result: string;
   tags: string[];
   href: string;
+  /** Page de ce site qui raconte le projet (src/data/etudes.ts). */
+  page?: string;
   linkLabel: string;
   external?: boolean;
 }
@@ -34,14 +36,14 @@ export const webProjects: WebProject[] = [
     subtitle: 'Garage multimarques à Martigny',
     status: 'client',
     date: 'Octobre 2026',
-    image: '/media/img/case-studies/garage-darbellay-og.jpg',
-    imageAlt: "Façade du Garage Darbellay à Martigny, atelier multimarques et véhicules d'occasion",
-    imagePosition: 'center 60%',
+    image: '/media/img/projets/site-garage-darbellay-martigny.jpg',
+    imageAlt: 'Site du Garage Darbellay à Martigny, sur ordinateur et sur téléphone',
     need: 'Atelier, location de véhicules et occasions étaient dispersés, sans site pour les réunir.',
     work: 'Un site responsive qui réunit les trois activités, avec horaires, services et prise de contact directe.',
     result: 'Une seule adresse pour le garage, alignée avec la fiche Google, et des informations à jour partout.',
     tags: ['Astro', 'Cloudflare', 'Référencement local'],
     href: 'https://garage-darbellay.ch',
+    page: '/sites-web/garage-darbellay/',
     linkLabel: 'Voir le site',
     external: true,
   },
@@ -51,13 +53,14 @@ export const webProjects: WebProject[] = [
     subtitle: 'Boutique d’aquariophilie à Lausanne',
     status: 'client',
     date: 'Novembre 2026',
-    image: '/media/img/case-studies/bionimaux-og.jpg',
-    imageAlt: 'Grand aquarium aménagé de la boutique Bionimaux à Lausanne',
+    image: '/media/img/projets/site-bionimaux-lausanne.jpg',
+    imageAlt: 'Site de la boutique Bionimaux à Lausanne, sur ordinateur et sur téléphone',
     need: 'Présenter l’entretien et la création d’aquariums sur mesure, tout en gérant le catalogue d’espèces en autonomie.',
     work: 'Un site sur mesure avec catalogue d’espèces, fiches détaillées et espace gérant sécurisé pour tout mettre à jour sans coder.',
     result: 'Une vitrine complète hébergée sur un VPS dédié, que la boutique administre elle-même.',
     tags: ['Next.js', 'PostgreSQL', 'Espace gérant'],
     href: 'https://bionimaux.ch',
+    page: '/sites-web/bionimaux/',
     linkLabel: 'Voir le site',
     external: true,
   },

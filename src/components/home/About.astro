@@ -1,14 +1,10 @@
 ---
-// Bloc « À propos » de l'accueil. Pas de photo pour l'instant : un monogramme
-// dessiné en CSS (suit le thème). Pour mettre une vraie photo, remplacer
-// .about-mark par une <img class="about-photo">.
+// Bloc « À propos » de l'accueil. L'image est aussi celle proposée à Google pour la vignette
+// des résultats (pages/index.astro) : elle doit rester visible dans la page.
 ---
 <section class="sw-section sw-band" id="a-propos">
   <div class="home-about">
-    <div class="about-mark" aria-hidden="true">
-      <span class="am-letters">TM<em>.</em></span>
-      <span class="am-meta">Lausanne<br>46.52° N · 6.63° E</span>
-    </div>
+    <img class="about-image" src="/media/img/projets/sites-web-thomas-mayoraz.jpg" alt="Deux sites réalisés par Thomas Mayoraz : un garage sur un ordinateur, une boutique d’aquariophilie sur un téléphone" data-i18n="Deux sites réalisés par Thomas Mayoraz : un garage sur un ordinateur, une boutique d’aquariophilie sur un téléphone" width="1200" height="1200" loading="lazy" decoding="async">
     <div>
       <p class="sw-eyebrow">05 — <span data-i18n="À propos">À propos</span></p>
       <h2 class="sw-title" data-i18n="Salut, moi c'est Thomas.">Salut, moi c'est Thomas.</h2>

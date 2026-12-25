@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<!-- Sites montrés sur un ordinateur et un téléphone, sans texte ajouté (Google évite les images
+     avec du texte ou un simple logo). Rendue par generate.mjs :
+     maquette.html?ecran=<capture>&mobile=<capture>[&carre]  -->
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100vw; height: 100vh; overflow: hidden; }
+  body {
+    position: relative;
+    background:
+      repeating-linear-gradient(90deg, transparent 0 59px, rgba(14,14,14,.06) 59px 60px),
+      repeating-linear-gradient(0deg, transparent 0 59px, rgba(14,14,14,.06) 59px 60px),
+      #F4F3EF;
+  }
+  .disque { position: absolute; width: 560px; height: 560px; right: -90px; top: -190px; border-radius: 50%; background: #E8461A; }
+  .portable { position: absolute; left: 110px; top: 66px; width: 830px; }
+  .ecran { padding: 14px 14px 16px; background: #0E0E0E; border-radius: 20px 20px 0 0; }
+  .ecran img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: left top; border-radius: 6px; }
+  .socle { height: 18px; margin: 0 -56px; background: #B8B4AA; border-radius: 0 0 16px 16px; }
+  .tel { position: absolute; right: 96px; bottom: 34px; width: 214px; padding: 8px; background: #0E0E0E; border: 3px solid #F4F3EF; border-radius: 32px; }
+  .tel img { display: block; width: 100%; aspect-ratio: 390 / 800; object-fit: cover; object-position: top; border-radius: 22px; }
+  .carre .disque { width: 900px; height: 900px; right: -150px; top: 40px; }
+  .carre .portable { left: 70px; top: 205px; width: 1060px; }
+  .carre .ecran { padding: 20px; border-radius: 26px 26px 0 0; }
+  .carre .ecran img { aspect-ratio: 1.55; }
+  .carre .tel { right: 60px; bottom: 90px; width: 350px; border-width: 5px; border-radius: 50px; padding: 12px; }
+  .carre .tel img { aspect-ratio: 390 / 760; border-radius: 34px; }
+</style>
+</head>
+<body>
+  <div class="disque"></div>
+  <div class="portable"><div class="ecran"><img id="ecran" alt=""></div><div class="socle"></div></div>
+  <div class="tel"><img id="mobile" alt=""></div>
+  <script>
+    const q = new URLSearchParams(location.search);
+    for (const id of ['ecran', 'mobile']) document.getElementById(id).src = `../../public/media/img/projets/${q.get(id)}.webp`;
+    if (q.has('carre')) document.body.classList.add('carre');
+  </script>
+</body>
+</html>

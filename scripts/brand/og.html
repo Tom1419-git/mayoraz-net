@@ -23,30 +23,32 @@
     -webkit-font-smoothing: antialiased;
   }
   .disc { position: absolute; width: 380px; height: 380px; right: -110px; top: -150px; border-radius: 50%; background: #E8461A; }
-  .top { position: relative; display: flex; justify-content: space-between; align-items: center; }
-  .eyebrow { font-family: 'Mono', monospace; font-size: 24px; color: #B5340B; }
-  .badge { display: flex; align-items: center; gap: 12px; font-size: 22px; font-weight: 500; color: #0E0E0E; background: #F4F3EF; padding: 10px 18px; border: 1.5px solid #0E0E0E; border-radius: 6px; }
-  .badge i { width: 12px; height: 12px; border-radius: 50%; background: #20B25B; }
-  h1 { margin-top: auto; font-size: 112px; line-height: .92; font-weight: 650; letter-spacing: -0.05em; }
+  .eyebrow { position: relative; font-family: 'Mono', monospace; font-size: 24px; color: #B5340B; }
+  h1 { margin-top: 26px; font-size: 112px; line-height: .92; font-weight: 650; letter-spacing: -0.05em; }
   h1 em { font-style: normal; color: #E8461A; }
-  h1 span { display: block; color: #8F8B82; font-size: 64px; letter-spacing: -0.04em; margin-top: 14px; line-height: 1; }
-  .facts { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 44px; border-top: 2px solid #0E0E0E; }
-  .facts div { padding-top: 16px; }
-  .facts dt { font-family: 'Mono', monospace; font-size: 17px; color: #57554F; }
-  .facts dd { font-size: 24px; font-weight: 550; margin-top: 4px; }
+  h1 span { display: block; color: #77736A; font-size: 50px; letter-spacing: -0.04em; margin-top: 18px; line-height: 1; }
+  svg { position: absolute; left: 0; bottom: 0; }
+  path { fill: none; stroke-width: 13; stroke-linejoin: round; }
+  circle { fill: #F4F3EF; stroke: #0E0E0E; stroke-width: 6; }
+  text { font-family: 'Inter', sans-serif; font-size: 25px; font-weight: 620; letter-spacing: -0.02em; fill: #0E0E0E; }
 </style>
 </head>
 <body>
   <div class="disc"></div>
-  <div class="top">
-    <p class="eyebrow">// mayoraz-net.ch</p>
-  </div>
+  <p class="eyebrow">// mayoraz-net.ch</p>
   <h1>Thomas Mayoraz<em>.</em><span>Je construis des sites et des serveurs.</span></h1>
-  <dl class="facts">
-    <div><dt>Basé à</dt><dd>Lausanne, VD</dd></div>
-    <div><dt>Web</dt><dd>Sites sur mesure</dd></div>
-    <div><dt>Infra</dt><dd>Homelab Proxmox</dd></div>
-    <div><dt>Hardware</dt><dd>PC montés main</dd></div>
-  </dl>
+  <!-- Extrait du plan de l'accueil (src/data/parcours.ts), en version courte et lisible en petit. -->
+  <svg width="1200" height="290" viewBox="0 0 1200 290">
+    <path stroke="#8F8B82" d="M190 155L255 220H1200"/>
+    <path stroke="#E8461A" d="M420 155L485 90H1200"/>
+    <path stroke="#0E0E0E" d="M72 155H1200"/>
+    <circle cx="78" cy="155" r="13"/><text x="66" y="124">ETML</text>
+    <circle cx="300" cy="220" r="13"/><text x="288" y="264">Homelab</text>
+    <circle cx="560" cy="90" r="13"/><text x="548" y="59">Garage Darbellay</text>
+    <circle cx="640" cy="220" r="13"/><text x="628" y="264">Vektor</text>
+    <circle cx="880" cy="90" r="13"/><text x="868" y="59">Bionimaux</text>
+    <circle cx="930" cy="220" r="13"/><text x="918" y="264">Sonora</text>
+    <circle cx="1060" cy="155" r="13"/>
+  </svg>
 </body>
 </html>

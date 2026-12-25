@@ -2953,12 +2953,15 @@ p, li, blockquote, .sw-lead { text-wrap: pretty; }
 .pcard-title { margin: 4px 0 0; font-size: 1.4rem; line-height: 1.2; letter-spacing: -0.03em; }
 .pcard-sub { margin: 0; font-size: 0.92rem; color: var(--muted); }
 .pcard-desc { margin: 4px 0 0; font-size: 0.95rem; color: var(--text); line-height: 1.6; flex: 1; }
-.pcard-story { margin: 8px 0 0; flex: 1; display: grid; gap: 4px; }
+.pcard-story { margin: 8px 0 0; flex: 1; display: grid; align-content: start; gap: 4px; }
 .pcard-story dt { font-family: var(--font-mono); font-size: 0.74rem; color: var(--accent-ink); margin-top: 8px; }
 .pcard-story dd { margin: 0; font-size: 0.93rem; color: var(--text); line-height: 1.6; }
 .pcard-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 .pcard-tags span { font-family: var(--font-mono); font-size: 0.72rem; padding: 4px 9px; border: 1px solid var(--line); border-radius: var(--radius-sm); color: var(--muted); }
-.pcard-link { align-self: flex-start; margin-top: 6px; font-size: 0.92rem; font-weight: 500; color: var(--accent-ink); text-decoration: none; }
+.pcard-links { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 6px; }
+.pcard-title a { color: inherit; text-decoration: none; }
+.pcard-title a:hover { color: var(--accent-ink); }
+.pcard-link { font-size: 0.92rem; font-weight: 500; color: var(--accent-ink); text-decoration: none; }
 .pcard-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 .nav-dropbtn { display: inline-flex; flex-direction: row-reverse; align-items: center; gap: 5px; background: none; border: none; cursor: pointer; font-family: var(--font-body); }
 .nav-dropbtn::before { font-size: 0.7em; opacity: .7; margin: 0; }

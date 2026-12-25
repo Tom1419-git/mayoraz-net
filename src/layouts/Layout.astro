@@ -12,7 +12,11 @@ export interface Props {
 	description?: string;
 	cssFile?: string;
 	robots?: string;
-	ogImage?: string;
+	/** Image principale de la page, visible dedans et sans texte : proposée à Google pour ses résultats. */
+	image?: string;
+	imageAlt?: string;
+	/** L'image principale sert aussi d'image de partage (WhatsApp, LinkedIn), en 1200 × 630. */
+	partage?: boolean;
 	/** Langue écrite dans la page. */
 	lang?: Langue;
 }
@@ -21,11 +25,16 @@ const {
 	title, 
 	description = "Services informatiques professionnels à Lausanne : développement web, montage PC et dépannage.", 
 	cssFile,
-	robots = "index, follow",
-	ogImage = "https://mayoraz-net.ch/media/img/og-suisse.jpg?v=20261217",
+	robots = "index, follow, max-image-preview:large",
+	image,
+	imageAlt = "",
+	partage = false,
 	lang = 'fr'
 } = Astro.props;
 const tr = traduire(lang);
+const imageAbsolue = image && new URL(image, Astro.site).href;
+const ogImage = partage && imageAbsolue ? imageAbsolue : "https://mayoraz-net.ch/media/img/og-suisse.jpg?v=20261225";
+const ogAlt = partage && imageAlt ? imageAlt : "Thomas Mayoraz. Je construis des sites et des serveurs.";
 // Les liens sont écrits vers les pages françaises ; scripts/langues.mjs les envoie vers la bonne langue.
 const versions = versionsDe(Astro.url.pathname);
 const indexable = versions && !versions.cachee;
@@ -45,9 +54,10 @@ const locales = { fr: 'fr_CH', en: 'en_GB', de: 'de_CH', it: 'it_CH' };
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     {indexable && LANGUES.map((l) => <link rel="alternate" hreflang={l} href={new URL(versions[l as Langue], Astro.site)} />)}
     {indexable && <link rel="alternate" hreflang="x-default" href={new URL(versions.fr, Astro.site)} />}
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261108" />
+    <!-- PNG en premier : Google ne cite pas le SVG parmi ses formats. Ne pas changer ces adresses. -->
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png?v=20261217" />
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png?v=20261217" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261108" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico?v=20261108" sizes="any" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261108" />
     <link rel="manifest" href="/manifest.webmanifest?v=20261108" />
@@ -80,13 +90,13 @@ const locales = { fr: 'fr_CH', en: 'en_GB', de: 'de_CH', it: 'it_CH' };
     <meta property="og:image" content={ogImage}/>
     <meta property="og:image:width" content="1200"/>
     <meta property="og:image:height" content="630"/>
-    <meta property="og:image:alt" content="Thomas Mayoraz. Je construis des sites et des serveurs."/>
+    <meta property="og:image:alt" content={tr(ogAlt)}/>
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content={new URL(Astro.url.pathname, Astro.site)} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-    <meta name="twitter:image:alt" content="Thomas Mayoraz. Je construis des sites et des serveurs." />
+    <meta name="twitter:image:alt" content={tr(ogAlt)} />
 
     <!-- JSON-LD (Schema.org) -->
     <script type="application/ld+json" set:html={JSON.stringify([{
@@ -114,7 +124,15 @@ const locales = { fr: 'fr_CH', en: 'en_GB', de: 'de_CH', it: 'it_CH' };
       "image": "https://mayoraz-net.ch/media/img/og-suisse.jpg",
       "inLanguage": ["fr", "en", "de", "it"],
       "publisher": { "@id": "https://mayoraz-net.ch/#person" }
-    }])}></script>
+    }, ...(imageAbsolue ? [{
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "url": new URL(Astro.url.pathname, Astro.site).href,
+      "name": title,
+      "inLanguage": lang,
+      "isPartOf": { "@id": "https://mayoraz-net.ch/#website" },
+      "primaryImageOfPage": { "@type": "ImageObject", "url": imageAbsolue, "contentUrl": imageAbsolue }
+    }] : [])])}></script>
 
     <!-- Le badge de statut du footer interroge ce domaine : sans preconnect, la
          connexion TLS se paie au premier rendu (mesuré 330 ms par Lighthouse). -->

@@ -9,6 +9,8 @@ export const PAGES = [
   p('/', '/', '/', '/'),
   p('/a-propos/', '/about/', '/ueber-mich/', '/chi-sono/'),
   p('/sites-web/', '/websites/', '/websites/', '/siti-web/'),
+  p('/sites-web/garage-darbellay/', '/websites/garage-darbellay/', '/websites/garage-darbellay/', '/siti-web/garage-darbellay/'),
+  p('/sites-web/bionimaux/', '/websites/bionimaux/', '/websites/bionimaux/', '/siti-web/bionimaux/'),
   // Écrite à part dans chaque langue (src/data/offre.ts), donc pas fabriquée par scripts/langues.mjs.
   p('/creation-site-internet/', '/web-design-lausanne/', '/website-erstellen-lassen/', '/creazione-siti-web/', { aPart: true }),
   p('/builds-pc/', '/pc-builds/', '/pc-eigenbau/', '/pc-assemblati/'),

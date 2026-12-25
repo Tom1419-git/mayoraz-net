@@ -20,7 +20,7 @@ const label = statusLabel[p.status];
 const target = p.external ? { target: '_blank', rel: 'noopener' } : {};
 ---
 <article class={`pcard pcard--${variant}`} id={variant === 'full' ? p.slug : undefined}>
-  <a class="pcard-shot" href={p.href} {...target} tabindex="-1" aria-hidden="true">
+  <a class="pcard-shot" href={p.page ?? p.href} {...(p.page ? {} : target)} tabindex="-1" aria-hidden="true">
     {p.image
       ? <img src={p.image} alt="" width="1200" height="630" loading={eager ? 'eager' : 'lazy'} decoding="async" style={p.imagePosition ? `object-position:${p.imagePosition}` : undefined} />
       : <SiteCover />}
@@ -30,7 +30,7 @@ const target = p.external ? { target: '_blank', rel: 'noopener' } : {};
       <span class={`pcard-status pcard-status--${p.status}`} data-i18n={label}>{tr(label)}</span>
       <span class="pcard-date" data-i18n={p.date}>{tr(p.date)}</span>
     </div>
-    <h3 class="pcard-title">{p.title}</h3>
+    <h3 class="pcard-title">{p.page ? <a href={p.page}>{p.title}</a> : p.title}</h3>
     <p class="pcard-sub" data-i18n={p.subtitle}>{tr(p.subtitle)}</p>
 
     {variant === 'full' ? (
@@ -49,9 +49,12 @@ const target = p.external ? { target: '_blank', rel: 'noopener' } : {};
     <div class="pcard-tags">
       {p.tags.map((t) => <span data-i18n={t}>{tr(t)}</span>)}
     </div>
+    <div class="pcard-links">
+    {p.page && <a class="pcard-link" href={p.page}><span data-i18n="Voir le projet">{tr('Voir le projet')}</span> <span aria-hidden="true">→</span><span class="sr-only"> {p.title}</span></a>}
     <a class="pcard-link" href={p.href} {...target}>
       <span data-i18n={p.linkLabel}>{tr(p.linkLabel)}</span> <span aria-hidden="true">↗</span>
       {p.external && <span class="sr-only" data-i18n="(nouvel onglet)">{tr('(nouvel onglet)')}</span>}
     </a>
+    </div>
   </div>
 </article>

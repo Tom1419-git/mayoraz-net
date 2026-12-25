@@ -3,6 +3,8 @@
     { "url": "/", "title": "Accueil", "kind": "page" },
     { "url": "/a-propos/", "title": "À propos", "kind": "page" },
     { "url": "/sites-web/", "title": "Sites Web", "kind": "projects" },
+    { "url": "/sites-web/garage-darbellay/", "title": "Garage Darbellay", "kind": "projects" },
+    { "url": "/sites-web/bionimaux/", "title": "Bionimaux", "kind": "projects" },
     { "url": "/creation-site-internet/", "title": "Création de site internet", "kind": "page" },
     { "url": "/projets-csharp/", "title": "Projets C#", "kind": "projects" },
     { "url": "/autres-projets/", "title": "Autres Projets", "kind": "projects" },
