@@ -1121,10 +1121,8 @@
   "Date de dernière mise à jour : ": "Letzte Aktualisierung: ",
   "Mes projets au fil du temps": "Meine Projekte im Lauf der Zeit",
   "École": "Ausbildung",
-  "Projets perso": "Eigene Projekte",
   "Début à l'ETML": "Start an der ETML",
   "Apprentissage, voie Infra": "Lehre, Richtung Infrastruktur",
-  "Un jeu en C#": "Ein Spiel in C#",
   "Script PowerShell": "PowerShell-Skript",
   "Collecte sur plusieurs PC": "Daten von mehreren PCs",
   "Conception et simulation": "Entwurf und Simulation",
@@ -1139,5 +1137,11 @@
   "Prochain terminus": "Nächste Endstation",
   "Août 2024": "August 2024",
   "Juin 2026": "Juni 2026",
-  "Septembre 2026": "September 2026"
+  "Septembre 2026": "September 2026",
+  "Homelab et perso": "Homelab und Eigenes",
+  "Mon serveur à la maison": "Mein Server zu Hause",
+  "Connexion unique": "Single Sign-on",
+  "Authentik et passkeys": "Authentik und Passkeys",
+  "Juillet 2025": "Juli 2025",
+  "Homelab": "Homelab"
 }
