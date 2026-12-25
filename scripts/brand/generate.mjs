@@ -1,10 +1,11 @@
-// Génère la favicon, les icônes d'application et l'image d'aperçu de partage
-// à partir de scripts/brand/icon.svg et scripts/brand/og.html.
+// Génère la favicon, les icônes d'application, l'image d'aperçu de partage (og.html)
+// et les maquettes des sites réalisés (maquette.html), à partir de scripts/brand/.
 //
-//   node scripts/brand/generate.mjs
+//   node scripts/brand/generate.mjs            tout
+//   node scripts/brand/generate.mjs images     sans les icônes
 //
 // À relancer seulement quand l'identité visuelle change : les fichiers produits
-// sont commités dans public/. L'image de partage est rendue par Chrome (ou Edge)
+// sont commités dans public/. Les images sont rendues par Chrome (ou Edge)
 // en mode headless ; CHROME_PATH permet d'indiquer un autre navigateur.
 import fs from 'node:fs';
 import os from 'node:os';
@@ -80,25 +81,30 @@ function findBrowser() {
   return candidates.find((p) => fs.existsSync(p));
 }
 
-async function shareImage() {
+/** Capture une page de ce dossier avec Chrome et l'écrit en JPEG dans public/. */
+async function rendre(page, sortie, largeur, hauteur) {
   const browser = findBrowser();
   if (!browser) throw new Error('Chrome ou Edge introuvable : définir CHROME_PATH');
-  const shot = path.join(os.tmpdir(), `og-${Date.now()}.png`);
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'og-profile-'));
+  const shot = path.join(profile, 'capture.png');
   const res = spawnSync(browser, [
-    '--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1',
-    `--user-data-dir=${profile}`, '--window-size=1200,630', '--virtual-time-budget=3000',
-    `--screenshot=${shot}`, pathToFileURL(path.join(here, 'og.html')).href,
+    '--headless=new', '--no-sandbox', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1', '--allow-file-access-from-files',
+    `--user-data-dir=${profile}`, `--window-size=${largeur},${hauteur}`, '--virtual-time-budget=3000',
+    `--screenshot=${shot}`, new URL(page, pathToFileURL(here + path.sep)).href,
   ], { stdio: 'pipe', timeout: 60000 });
-  fs.rmSync(profile, { recursive: true, force: true });
   if (!fs.existsSync(shot)) throw new Error(`capture échouée : ${res.stderr?.toString().slice(0, 400)}`);
-  const out = pub('media/img/og-suisse.jpg');
-  await sharp(shot).resize(1200, 630).jpeg({ quality: 88, mozjpeg: true }).toFile(out);
-  fs.rmSync(shot, { force: true });
-  console.log('  media/img/og-suisse.jpg (1200 × 630)');
+  await sharp(shot).resize(largeur, hauteur).jpeg({ quality: 86, mozjpeg: true }).toFile(pub(sortie));
+  fs.rmSync(profile, { recursive: true, force: true });
+  console.log(`  ${sortie} (${largeur} × ${hauteur})`);
 }
 
-console.log('Icônes :');
-await icons();
-console.log('Image de partage :');
-await shareImage();
+if (process.argv[2] !== 'images') {
+  console.log('Icônes :');
+  await icons();
+}
+console.log('Images :');
+await rendre('og.html', 'media/img/og-suisse.jpg', 1200, 630);
+await rendre('maquette.html?ecran=garage-darbellay-accueil&mobile=garage-darbellay-telephone', 'media/img/projets/site-garage-darbellay-martigny.jpg', 1200, 630);
+await rendre('maquette.html?ecran=bionimaux-accueil&mobile=bionimaux-telephone', 'media/img/projets/site-bionimaux-lausanne.jpg', 1200, 630);
+// Image proposée à Google pour l'accueil : carrée, car la vignette des résultats l'est presque.
+await rendre('maquette.html?ecran=garage-darbellay-accueil&mobile=bionimaux-telephone&carre', 'media/img/projets/sites-web-thomas-mayoraz.jpg', 1200, 1200);

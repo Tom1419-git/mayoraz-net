@@ -31,6 +31,13 @@ jobs:
       - name: Build Astro site
         run: npm run build
 
+      # Bloque les deux mises en ligne : elles dépendent toutes les deux de ce job.
+      - name: Install Chromium
+        run: npx playwright install --with-deps --only-shell chromium
+
+      - name: Check texts and links in a real browser
+        run: npm run verifier
+
   deploy-cloudflare:
     needs: build-check
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'

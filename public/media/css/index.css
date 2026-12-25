@@ -111,7 +111,8 @@ main { padding: 0; }
 .setup-specs dd { margin: 0; font-weight: 500; color: var(--head); }
 
 /* ── À propos ── */
-.home-about { display: grid; grid-template-columns: 260px 1fr; gap: 60px; align-items: center; }
+.home-about { display: grid; grid-template-columns: 340px 1fr; gap: 60px; align-items: center; }
+.about-image { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); }
 .about-link { display: inline-block; margin-top: 24px; }
 
 /* ── Contact ── */
@@ -124,6 +125,7 @@ main { padding: 0; }
     .hero-facts { grid-template-columns: 1fr 1fr; row-gap: 8px; margin-top: 56px; }
     .home-lab, .home-setup, .home-contact { grid-template-columns: 1fr; gap: 40px; }
     .home-about { grid-template-columns: 1fr; gap: 28px; }
+    .about-image { max-width: 420px; }
     .setup-photo { aspect-ratio: 4 / 3; }
 }
 /* Téléphone : le titre, l'action, puis tout de suite les projets, à faire glisser. */

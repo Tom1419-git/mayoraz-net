@@ -1,0 +1,100 @@
+---
+// Page d'un projet client : besoin, travail, captures, résultat. Textes dans src/data/etudes.ts.
+import Layout from '../layouts/Layout.astro';
+import { webProjects } from '../data/projects';
+import { etudes } from '../data/etudes';
+
+interface Props { slug: string }
+const { slug } = Astro.props;
+const e = etudes.find((x) => x.slug === slug)!;
+const p = webProjects.find((x) => x.slug === slug)!;
+const autre = webProjects.find((x) => x.page && x.slug !== slug)!;
+const site = 'https://mayoraz-net.ch';
+const url = `${site}${p.page}`;
+const domaine = new URL(p.href).hostname;
+const ld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CreativeWork',
+    name: e.titre,
+    description: e.description,
+    url,
+    image: `${site}${p.image}`,
+    inLanguage: 'fr',
+    creator: { '@type': 'Person', '@id': `${site}/#person`, name: 'Thomas Mayoraz' },
+    about: { '@type': 'WebSite', name: p.title, url: p.href },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${site}/` },
+      { '@type': 'ListItem', position: 2, name: 'Sites Web', item: `${site}/sites-web/` },
+      { '@type': 'ListItem', position: 3, name: p.title, item: url },
+    ],
+  },
+];
+---
+<Layout title={e.titre} description={e.description} cssFile="/media/css/etude.css" image={p.image} imageAlt={p.imageAlt} partage>
+  <section class="sw-section page-intro">
+    <p class="sw-eyebrow">// <a href="/sites-web/" data-i18n="Sites web">Sites web</a> — <span data-i18n={p.subtitle}>{p.subtitle}</span></p>
+    <h1 class="sw-title page-title">{p.title}<br><span class="hero-dim" data-i18n={e.accroche}>{e.accroche}</span></h1>
+    <p class="sw-lead" data-i18n={e.intro}>{e.intro}</p>
+    <div class="et-actions">
+      <a href={p.href} class="sw-btn sw-btn--primary" target="_blank" rel="noopener"><span data-i18n="Voir le site">Voir le site</span> <span aria-hidden="true">↗</span><span class="sr-only" data-i18n="(nouvel onglet)">(nouvel onglet)</span></a>
+    </div>
+  </section>
+
+  <img class="et-image" src={p.image} alt={p.imageAlt} data-i18n={p.imageAlt} width="1200" height="630" fetchpriority="high" />
+
+  <dl class="et-faits">
+    <div><dt data-i18n="Lieu">Lieu</dt><dd data-i18n={e.lieu}>{e.lieu}</dd></div>
+    <div><dt data-i18n="Mise en ligne">Mise en ligne</dt><dd data-i18n={e.miseEnLigne}>{e.miseEnLigne}</dd></div>
+    <div><dt data-i18n="Technique">Technique</dt><dd>{p.tags.slice(0, 2).join(' · ')}</dd></div>
+    <div><dt data-i18n="Adresse du site">Adresse du site</dt><dd>{domaine}</dd></div>
+  </dl>
+
+  <section class="et-bloc et-deux">
+    <h2 class="sw-title" data-i18n="Le besoin">Le besoin</h2>
+    <div>{e.besoin.map((t) => <p data-i18n={t}>{t}</p>)}</div>
+  </section>
+
+  <section class="et-bloc et-deux">
+    <h2 class="sw-title" data-i18n="La réalisation">La réalisation</h2>
+    <ul class="et-points">
+      {e.points.map(([titre, texte]) => <li><h3 data-i18n={titre}>{titre}</h3><p data-i18n={texte}>{texte}</p></li>)}
+    </ul>
+  </section>
+
+  <section class="et-bloc">
+    <h2 class="sw-title" data-i18n="Quelques pages du site">Quelques pages du site</h2>
+    <div class="et-captures">
+      {e.captures.map((c) => (
+        <figure>
+          <img src={`/media/img/projets/${c.image}.webp`} alt="" width="1600" height="1000" loading="lazy" decoding="async" />
+          <figcaption data-i18n={c.legende}>{c.legende}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <section class="et-bloc et-deux">
+    <h2 class="sw-title" data-i18n="Le résultat">Le résultat</h2>
+    <div>
+      {e.resultat.map((t) => <p data-i18n={t}>{t}</p>)}
+      <p><a class="sw-link" href={autre.page}><span data-i18n="Projet suivant :">Projet suivant :</span> {autre.title} →</a></p>
+    </div>
+  </section>
+
+  <aside class="site-ask">
+    <div>
+      <h2 data-i18n="Vous avez besoin d'un site ?">Vous avez besoin d'un site ?</h2>
+      <p data-i18n="Un commerce, un club, une association : écrivez-moi, on en parle simplement.">Un commerce, un club, une association : écrivez-moi, on en parle simplement.</p>
+    </div>
+    <a href="/creation-site-internet/" class="sw-btn sw-btn--accent"><span data-i18n="Création de site : prix et maquette gratuite">Création de site : prix et maquette gratuite</span> <span aria-hidden="true">→</span></a>
+  </aside>
+
+  <Fragment slot="scripts">
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(ld)} />
+  </Fragment>
+</Layout>

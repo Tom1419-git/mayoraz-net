@@ -27,8 +27,8 @@ const lierCode = (h) => h.replace(/(\(?)(<code>([^<]{1,28})<\/code>)([),.;:!?]*)
     (contenu.length <= 16 || avant || apres ? `<span class="nb">${avant}${code}${apres}</span>` : tout))
     // Option de commande dans un code plus long : « -a » ne se coupe pas après son tiret.
     .replace(/<code>[^<]{17,}<\/code>/g, (code) => code.replace(/(?<=\s)--?[a-zA-Z]{1,12}\b/g, '<span class="nb">$&</span>'))
-    // Adresse e-mail et la virgule ou le point qui suit.
-    .replace(/<a href="mailto:[^"]*"[^>]*>[^<]*<\/a>(?:<!--\/email_off-->)?[.,]/g, '<span class="nb">$&</span>');
+    // Adresse e-mail entière, avec la virgule ou le point qui suit.
+    .replace(/<a href="mailto:[^"]*"[^>]*>[^<]*<\/a>(?:<!--\/email_off-->)?[.,]?/g, '<span class="nb">$&</span>');
 
 export function typographie(html) {
     const debut = html.indexOf('<body');
@@ -60,7 +60,7 @@ export function typographie(html) {
         // Point final juste après un lien : ce sont les derniers mots du lien qu'il faut garder ensemble.
         if (/^[.,;:!?)]+\s*$/.test(t) && i >= 2 && morceaux[i - 2].trim().split(/\s+/).length >= 2) morceaux[i - 2] = morceaux[i - 2].replace(/[ \n]+(?=\S+\s*$)/, NB).replace(/[ \n]+(?=\S{1,10}\s*$)/, NB);
         // Le nom du site et les sigles (AES-256-GCM) ne se coupent pas à leur tiret.
-        morceaux[i] = t.replace(/(?<![@.\w])mayoraz-net\.ch(?![\w/])|(?<=^|[\s\u00a0])--?[a-z]{1,12}\b|\(?\b[A-Z]{2,5}-(?:[A-Z0-9]{1,4}-?)+\b\)?/g, '<span class="nb">$&</span>');
+        morceaux[i] = t.replace(/(?<![@.\w])mayoraz-net\.ch(?![\w/])|(?<=^|[\s\u00a0])--?[a-z]{1,12}\b|\bup-to-date\b|\(?\b[A-Z]{2,5}-(?:[A-Z0-9]{1,4}-?)+\b\)?/g, '<span class="nb">$&</span>');
     }
     return html.slice(0, debut) + morceaux.join('');
 }
