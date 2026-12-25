@@ -1,0 +1,107 @@
+---
+// Les projets au fil du temps, dessinés comme un plan de réseau : l'école est la ligne
+// principale, les clients et les projets perso s'en détachent.
+// Une seule liste ; deux dessins : horizontal (grand écran) et vertical (téléphone, tablette).
+import { arrets, lignes, type Ligne } from '../../data/parcours';
+
+// Grand écran : écart avant chaque arrêt et largeur de son étiquette, sur 1160 px. Téléphone : une rangée de 88 px par arrêt.
+const X0 = 14, H = 440;
+const ECART = [0, 80, 80, 80, 80, 150, 70, 138, 58, 132, 60, 114];
+const LARGEUR = [150, 150, 150, 125, 130, 170, 134, 150, 126, 140, 112, 114];
+const Y: Record<Ligne, number> = { clients: 155, etml: 235, perso: 315 };
+const RANG = 88, V0 = 26;
+const VX: Record<Ligne, number> = { etml: 14, perso: 42, clients: 70 };
+
+const x = (i: number) => ECART.slice(0, i + 1).reduce((s, e) => s + e, X0);
+const v = (i: number) => V0 + i * RANG;
+const dernier = arrets.length - 1;
+const bout = x(dernier - 1) + 56;
+const vbout = v(dernier - 1) + 44;
+const premier = (l: Ligne) => arrets.findIndex((a) => a.ligne === l);
+
+const branche = (l: Ligne) => {
+  const i = premier(l), dy = Math.abs(Y[l] - Y.etml), dx = VX[l] - VX.etml;
+  return {
+    h: `M${x(i) - 22 - dy - 14} ${Y.etml}H${x(i) - 22 - dy}L${x(i) - 22} ${Y[l]}H${bout}`,
+    v: `M${VX.etml} ${v(i) - 18 - dx - 10}V${v(i) - 18 - dx}L${VX[l]} ${v(i) - 18}V${vbout}`,
+  };
+};
+const traces = {
+  etml: { h: `M${X0} ${Y.etml}H${bout}`, v: `M${VX.etml} ${V0}V${vbout}` },
+  perso: branche('perso'),
+  clients: branche('clients'),
+};
+const futur = { h: `M${bout + 14} ${Y.etml}H${x(dernier)}`, v: `M${VX.etml} ${vbout + 14}V${v(dernier)}` };
+
+// Étiquette au-dessus ou au-dessous de la ligne. L'école alterne, pour laisser de la place.
+const cote = (l: Ligne, i: number) => (l === 'clients' || (l === 'etml' && i % 2 === 1 && i !== dernier) ? 'haut' : 'bas');
+const externe = (h: string) => (h.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {});
+---
+<section class="sw-section home-parcours" id="parcours">
+  <div class="sw-head">
+    <div>
+      <p class="sw-eyebrow">02 — <span data-i18n="Parcours">Parcours</span></p>
+      <h2 class="sw-title" data-i18n="Mes projets au fil du temps">Mes projets au fil du temps</h2>
+    </div>
+    <ul class="pl-legende">
+      {lignes.map((l) => <li class={`pl-${l.id}`}><i aria-hidden="true"></i><span data-i18n={l.nom}>{l.nom}</span></li>)}
+    </ul>
+  </div>
+
+  <div class="plan" style={`--h:${H}px;--rang:${RANG}px`}>
+    <svg class="plan-h" viewBox={`0 0 1160 ${H}`} width="1160" height={H} aria-hidden="true">
+      {(['perso', 'clients', 'etml'] as Ligne[]).map((l) => <path class={`pl-${l}`} d={traces[l].h} pathLength="1" />)}
+      <path class="pl-futur" d={futur.h} />
+    </svg>
+    <svg class="plan-v" viewBox={`0 0 84 ${RANG * arrets.length}`} width="84" height={RANG * arrets.length} aria-hidden="true">
+      {(['perso', 'clients', 'etml'] as Ligne[]).map((l) => <path class={`pl-${l}`} d={traces[l].v} />)}
+      <path class="pl-futur" d={futur.v} />
+    </svg>
+
+    <ol>
+      {arrets.map((a, i) => (
+        <li class={`arret pl-${a.ligne} arret--${cote(a.ligne, i)}${a.futur ? ' arret--futur' : ''}`}
+            style={`--x:${x(i)}px;--y:${Y[a.ligne]}px;--vx:${VX[a.ligne]}px;--i:${i};--w:${LARGEUR[i]}px`}>
+          <span class="arret-point" aria-hidden="true"></span>
+          <a href={a.href} {...externe(a.href)}>
+            <span class="arret-date" data-i18n={a.date}>{a.date}</span>
+            <span class="arret-titre" data-i18n={a.titre}>{a.titre}</span>
+            <span class="arret-note" data-i18n={a.note}>{a.note}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<script>
+  // Le plan se dessine à l'arrivée à l'écran ; sur téléphone, il suit le défilement.
+  // Sans JavaScript ou avec « réduire les animations », il est affiché en entier.
+  let arreter: (() => void) | undefined;
+  document.addEventListener('astro:page-load', () => {
+    arreter?.();
+    arreter = undefined;
+    const plan = document.querySelector<HTMLElement>('.plan');
+    if (!plan || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const points = [...plan.querySelectorAll<HTMLElement>('.arret')];
+    const large = matchMedia('(min-width: 1220px)');
+    let max = 0, attente = 0;
+    const suivre = () => {
+      attente = 0;
+      const r = plan.getBoundingClientRect();
+      if (large.matches) {
+        if (r.top < innerHeight * 0.75) plan.classList.add('vu');
+        return;
+      }
+      max = Math.max(max, Math.min(r.height, innerHeight * 0.8 - r.top));
+      plan.style.setProperty('--trace', `${max}px`);
+      points.forEach((p) => p.classList.toggle('passe', p.offsetTop + 26 <= max));
+    };
+    const demander = () => { attente ||= requestAnimationFrame(suivre); };
+    plan.classList.add('anime');
+    suivre();
+    addEventListener('scroll', demander, { passive: true });
+    addEventListener('resize', demander);
+    arreter = () => { removeEventListener('scroll', demander); removeEventListener('resize', demander); cancelAnimationFrame(attente); };
+  });
+</script>

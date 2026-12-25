@@ -2909,6 +2909,13 @@ code, kbd, pre { font-family: var(--font-mono); }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 /* ── Sections « Suisse » : en-tête à gauche, étiquette mono ── */
+/* Coupures de ligne : titres et textes courts équilibrés, paragraphes sans mot seul à la fin. */
+h1, h2, h3, h4, h5, h6, dt, dd, th, td, figcaption, summary, button, label, .sw-btn, .sw-eyebrow { text-wrap: balance; }
+p, li, blockquote, .sw-lead { text-wrap: pretty; }
+.nb { white-space: nowrap; }
+@media (max-width: 480px) { .footer-sep { display: none; } .footer-bottom .nb { display: block; margin-top: 4px; } }
+.pcard { position: relative; }
+.sw-section > *, .sw-head > *, .detail > *, .site-ask > *, .page-intro > * { min-width: 0; }
 .sw-section { padding: 100px 0; }
 .sw-band { background: var(--bg-alt); box-shadow: 0 0 0 100vmax var(--bg-alt); clip-path: inset(0 -100vmax); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .sw-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: 44px; }
@@ -2973,6 +2980,12 @@ pre code { color: var(--term-text) !important; background: none !important; }
 /* Intro de page commune (sites-web, homelab…) */
 .page-intro { padding: 90px 0 56px; }
 .page-title { font-size: clamp(2.6rem, 6vw, 4.8rem); line-height: .98; letter-spacing: -0.045em; }
+@media (max-width: 640px) {
+    /* Le plus long mot (« Nutzungsbedingungen. ») tient sur une ligne dès 320 px. */
+    .page-title { font-size: clamp(1.6rem, 8.6vw, 3.4rem); line-height: 1.04; }
+    .sw-title:not(.page-title) { font-size: clamp(1.6rem, 8vw, 2.4rem); }
+    .sw-btn { white-space: normal; max-width: 100%; }
+}
 .page-title .hero-dim { color: var(--dim); }
 .site-ask { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; margin-top: 56px; padding: 30px 0; border-top: 1px solid var(--head); border-bottom: 1px solid var(--line); }
 .site-ask h2 { display: block; text-align: left; margin: 0; font-size: 1.4rem; letter-spacing: -0.03em; }
@@ -3004,6 +3017,7 @@ pre code { color: var(--term-text) !important; background: none !important; }
 .am-meta { position: relative; order: -1; font-family: var(--font-mono); font-size: 0.7rem; line-height: 1.5; color: var(--muted); }
 .contact-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--head); }
 .contact-list a, .contact-list .cl-row { display: grid; grid-template-columns: 96px 1fr 24px; align-items: center; padding: 19px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+@media (max-width: 380px) { .contact-list a, .contact-list .cl-row { grid-template-columns: 70px 1fr 18px; } .cl-v { font-size: 0.88rem; } }
 .cl-k { font-family: var(--font-mono); font-size: 0.76rem; color: var(--muted); }
 .cl-v { color: var(--head); font-weight: 500; transition: color .2s, padding .2s; overflow-wrap: anywhere; }
 .cl-a { color: var(--accent-fill); text-align: right; transition: transform .2s; }
