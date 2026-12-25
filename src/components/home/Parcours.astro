@@ -1,21 +1,21 @@
 ---
 // Les projets au fil du temps, dessinés comme un plan de réseau : l'école est la ligne
-// principale, les clients et les projets perso s'en détachent.
+// principale, le homelab (avec les projets perso) et les clients s'en détachent.
 // Une seule liste ; deux dessins : horizontal (grand écran) et vertical (téléphone, tablette).
 import { arrets, lignes, type Ligne } from '../../data/parcours';
 
 // Grand écran : écart avant chaque arrêt et largeur de son étiquette, sur 1160 px. Téléphone : une rangée de 88 px par arrêt.
-const X0 = 14, H = 440;
-const ECART = [0, 80, 80, 80, 80, 150, 70, 138, 58, 132, 60, 114];
-const LARGEUR = [150, 150, 150, 125, 130, 170, 134, 150, 126, 140, 112, 114];
-const Y: Record<Ligne, number> = { clients: 155, etml: 235, perso: 315 };
+const X0 = 14, H = 505;
+const ECART = [0, 150, 106, 60, 80, 154, 22, 134, 24, 132, 10, 105, 68];
+const LARGEUR = [130, 150, 170, 125, 160, 150, 132, 150, 126, 140, 100, 130, 112];
+const Y: Record<Ligne, number> = { clients: 155, etml: 235, perso: 375 };
 const RANG = 88, V0 = 26;
-const VX: Record<Ligne, number> = { etml: 14, perso: 42, clients: 70 };
+const VX: Record<Ligne, number> = { etml: 14, clients: 42, perso: 70 };
 
 const x = (i: number) => ECART.slice(0, i + 1).reduce((s, e) => s + e, X0);
 const v = (i: number) => V0 + i * RANG;
 const dernier = arrets.length - 1;
-const bout = x(dernier - 1) + 56;
+const bout = x(dernier - 1) + 24;
 const vbout = v(dernier - 1) + 44;
 const premier = (l: Ligne) => arrets.findIndex((a) => a.ligne === l);
 
@@ -34,7 +34,7 @@ const traces = {
 const futur = { h: `M${bout + 14} ${Y.etml}H${x(dernier)}`, v: `M${VX.etml} ${vbout + 14}V${v(dernier)}` };
 
 // Étiquette au-dessus ou au-dessous de la ligne. L'école alterne, pour laisser de la place.
-const cote = (l: Ligne, i: number) => (l === 'clients' || (l === 'etml' && i % 2 === 1 && i !== dernier) ? 'haut' : 'bas');
+const cote = (l: Ligne, i: number) => (l === 'clients' || (l === 'etml' && [1, 3].includes(i)) ? 'haut' : 'bas');
 const externe = (h: string) => (h.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {});
 ---
 <section class="sw-section home-parcours" id="parcours">
