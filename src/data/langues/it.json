@@ -1146,5 +1146,11 @@
   "Connexion unique": "Accesso unico",
   "Authentik et passkeys": "Authentik e passkey",
   "Juillet 2025": "Luglio 2025",
-  "Homelab": "Homelab"
+  "Homelab": "Homelab",
+  "Certificats et proxy": "Certificati e proxy",
+  "HTTPS pour IIS et Jenkins": "HTTPS per IIS e Jenkins",
+  "Mini cloud K3s": "Mini cloud K3s",
+  "Kubernetes pour une PME": "Kubernetes per una PMI",
+  "Annuaire et SSO": "Directory e SSO",
+  "Comptes centralisés": "Account centralizzati"
 }
