@@ -3039,4 +3039,4 @@ a.work-act.sw-link { display: inline-block; }
 @media (max-width: 760px) {
     .detail { grid-template-columns: 1fr; gap: 12px; }
 }
-.detail[id] { scroll-margin-top: 90px; }
+.detail[id], .pcard[id], h2[id] { scroll-margin-top: 90px; }

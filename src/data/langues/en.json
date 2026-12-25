@@ -1345,5 +1345,11 @@
   "Mon serveur à la maison": "My server at home",
   "Connexion unique": "Single sign-on",
   "Authentik et passkeys": "Authentik and passkeys",
-  "Juillet 2025": "July 2025"
+  "Juillet 2025": "July 2025",
+  "Certificats et proxy": "Certificates and proxy",
+  "HTTPS pour IIS et Jenkins": "HTTPS for IIS and Jenkins",
+  "Mini cloud K3s": "K3s mini cloud",
+  "Kubernetes pour une PME": "Kubernetes for an SME",
+  "Annuaire et SSO": "Directory and SSO",
+  "Comptes centralisés": "Centralised accounts"
 }

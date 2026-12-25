@@ -19,7 +19,7 @@ const tr = traduire(lang);
 const label = statusLabel[p.status];
 const target = p.external ? { target: '_blank', rel: 'noopener' } : {};
 ---
-<article class={`pcard pcard--${variant}`}>
+<article class={`pcard pcard--${variant}`} id={variant === 'full' ? p.slug : undefined}>
   <a class="pcard-shot" href={p.href} {...target} tabindex="-1" aria-hidden="true">
     {p.image
       ? <img src={p.image} alt="" width="1200" height="630" loading={eager ? 'eager' : 'lazy'} decoding="async" style={p.imagePosition ? `object-position:${p.imagePosition}` : undefined} />
