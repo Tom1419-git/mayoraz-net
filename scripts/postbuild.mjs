@@ -1,5 +1,5 @@
 // scripts/postbuild.mjs
-// Pages traduites (langues.mjs), puis deux finitions appliquées à dist/ après `astro build`, invisibles dans le code
+// Pages traduites (langues.mjs), coupures de ligne (typographie.mjs), puis deux finitions appliquées à dist/ après `astro build`, invisibles dans le code
 // source (les fichiers de public/ restent lisibles) :
 //   1. minification du CSS statique, qu'Astro copie tel quel ;
 //   2. préchargement de la police latine, seule graisse utilisée au premier écran.
@@ -9,6 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import * as esbuild from 'esbuild';
 import { fabriquerLangues } from './langues.mjs';
+import { typographie } from './typographie.mjs';
 
 const DIST = 'dist';
 
@@ -24,6 +25,9 @@ const walk = (dir, filter) => {
 
 // Avant tout le reste : les finitions s'appliquent aussi aux pages traduites.
 fabriquerLangues();
+
+// Espaces insécables : aucun signe ni petit mot seul sur une ligne.
+for (const file of walk(DIST, (n) => n.endsWith('.html'))) fs.writeFileSync(file, typographie(fs.readFileSync(file, 'utf8')));
 
 // 1. CSS
 let savedBytes = 0;
