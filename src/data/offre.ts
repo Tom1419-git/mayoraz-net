@@ -127,7 +127,7 @@ export const offre: Record<Langue, Texte> = {
       },
       {
         q: 'Travaillez-vous en dehors de Lausanne ?',
-        a: 'Oui, dans toute la Suisse romande. Le Garage Darbellay, par exemple, est à Martigny. Tout peut se faire à distance.',
+        a: 'Oui, dans toute la Suisse romande. Le Garage Darbellay, par exemple, est à Martigny. Je me déplace chez vous à Lausanne et en Suisse romande. Si vous préférez, nous pouvons aussi avancer à distance.',
       },
     ],
     fin: ['Voir votre futur site avant de décider', 'Écrivez-moi quelques lignes, je réponds sous 24 heures ouvrées.'],
@@ -210,7 +210,7 @@ export const offre: Record<Langue, Texte> = {
       },
       {
         q: 'Do you work outside Lausanne?',
-        a: 'Yes, throughout French-speaking Switzerland. Garage Darbellay, for example, is in Martigny. Everything can be done remotely.',
+        a: 'Yes, throughout French-speaking Switzerland. Garage Darbellay, for example, is in Martigny. I come to you in Lausanne and across French-speaking Switzerland. If you prefer, we can also work remotely.',
       },
       {
         q: 'Which language do we work in?',
@@ -297,7 +297,7 @@ export const offre: Record<Langue, Texte> = {
       },
       {
         q: 'Arbeiten Sie auch ausserhalb von Lausanne?',
-        a: 'Ja, in der ganzen Westschweiz. Die Garage Darbellay zum Beispiel ist in Martigny. Alles lässt sich auch aus der Ferne erledigen.',
+        a: 'Ja, in der ganzen Westschweiz. Die Garage Darbellay zum Beispiel ist in Martigny. Ich komme zu Ihnen, in Lausanne und in der ganzen Westschweiz. Wenn Sie möchten, können wir auch aus der Ferne zusammenarbeiten.',
       },
       {
         q: 'In welcher Sprache arbeiten wir zusammen?',
@@ -384,7 +384,7 @@ export const offre: Record<Langue, Texte> = {
       },
       {
         q: 'Lavora anche fuori Losanna?',
-        a: 'Sì, in tutta la Svizzera romanda. Il Garage Darbellay, per esempio, è a Martigny. Si può fare tutto a distanza.',
+        a: 'Sì, in tutta la Svizzera romanda. Il Garage Darbellay, per esempio, è a Martigny. Vengo da Lei, a Losanna e nella Svizzera romanda. Se preferisce, possiamo lavorare anche a distanza.',
       },
       {
         q: 'In quale lingua lavoriamo?',

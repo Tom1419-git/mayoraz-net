@@ -1224,7 +1224,7 @@
   "Fichier refusé. Formats acceptés : PDF, JPG, PNG ou WebP, sans contenu actif.": "File rejected. Accepted formats: PDF, JPG, PNG or WebP, without active content.",
   "Ce PDF contient un script ou un fichier intégré. Réenregistrez-le avec « Imprimer en PDF », puis réessayez.": "This PDF contains a script or an embedded file. Save it again using “Print to PDF”, then try again.",
   "Vérifiez votre adresse e-mail et la longueur de vos réponses, ou écrivez-moi à": "Check your email address and the length of your answers, or write to me at",
-  "Lausanne & environs": "Lausanne & surroundings",
+  "Lausanne et Suisse romande": "Lausanne and French-speaking Switzerland",
   "Portail": "Portal",
   "Tests de restauration": "Restore tests",
   "Journal d'exploitation": "Operations log",
@@ -1321,6 +1321,5 @@
   "Refonte de site web": "Website redesign",
   "Contact Thomas Mayoraz": "Contact Thomas Mayoraz",
   "Page de contact pour les services informatiques à Lausanne": "Contact page for IT services in Lausanne",
-  "Lausanne et région": "Lausanne area",
   "Date de dernière mise à jour : ": "Last updated: "
 }
