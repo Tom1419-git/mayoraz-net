@@ -15,13 +15,20 @@ import { webProjects } from '../../data/projects';
     {webProjects.map((p, i) => <ProjectCard project={p} eager={i === 0} />)}
   </div>
 
-  <!-- Seule mention commerciale de l'accueil : mène à la page d'offre. -->
+  <!-- Mentions commerciales de l'accueil, volontairement sobres : l'offre, puis l'analyse gratuite. -->
   <aside class="site-ask home-ask">
     <div>
       <h3 data-i18n="Un site comme ceux-là pour votre activité ?">Un site comme ceux-là pour votre activité ?</h3>
       <p data-i18n="Je crée des sites pour les commerces, artisans et associations de la région, dès 600 CHF.">Je crée des sites pour les commerces, artisans et associations de la région, dès 600 CHF.</p>
     </div>
     <a href="/creation-site-internet/" class="sw-btn sw-btn--accent"><span data-i18n="Je veux le même">Je veux le même</span> <span class="sr-only" data-i18n="(création de site internet)">(création de site internet)</span><span aria-hidden="true">→</span></a>
+  </aside>
+  <aside class="site-ask site-ask--suite">
+    <div>
+      <h3 data-i18n="Vous avez déjà un site ?">Vous avez déjà un site ?</h3>
+      <p data-i18n="Vérifiez-le gratuitement : vitesse, téléphone, Google et sécurité. Un bilan en mots simples, sans inscription.">Vérifiez-le gratuitement : vitesse, téléphone, Google et sécurité. Un bilan en mots simples, sans inscription.</p>
+    </div>
+    <a href="/analyse-site-internet/" class="sw-btn"><span data-i18n="Analyser mon site">Analyser mon site</span> <span aria-hidden="true">→</span></a>
   </aside>
 
   <nav class="home-other" aria-label="Autres projets">
