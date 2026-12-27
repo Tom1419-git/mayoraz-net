@@ -301,6 +301,13 @@ const serviceLd = {
                 const voulu = new URLSearchParams(location.search).get('service');
                 const choix = [...form.querySelectorAll('option')].find((o) => o.value && o.value === voulu);
                 if (choix) choix.selected = true;
+                // Depuis l'analyse gratuite (?site=garage.ch), le message nomme déjà le site.
+                const analyse = new URLSearchParams(location.search).get('site');
+                const zone = form.querySelector('#message');
+                if (analyse && /^[a-z0-9.-]{3,253}$/i.test(analyse) && zone && !zone.value) {
+                    const debut = 'Au sujet du bilan de mon site';
+                    zone.value = `${window.t ? window.t(debut) : debut} ${analyse}\n\n`;
+                }
                 form.addEventListener('focusin', window.loadTurnstile);
                 form.addEventListener('pointerdown', window.loadTurnstile);
                 renderTurnstile();

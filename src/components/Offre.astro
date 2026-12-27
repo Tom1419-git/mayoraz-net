@@ -5,6 +5,7 @@ import Layout from '../layouts/Layout.astro';
 import ProjectCard from './ProjectCard.astro';
 import { webProjects } from '../data/projects';
 import { offre, adresses, type Langue } from '../data/offre';
+import { analyse } from '../data/analyse';
 
 interface Props { lang: Langue }
 const { lang } = Astro.props;
@@ -56,6 +57,7 @@ const ld = [
       <a href={contact} class="sw-btn sw-btn--accent">{t.demander} <span aria-hidden="true">→</span></a>
       <a href="#prix" class="sw-btn">{t.voirPrix}</a>
     </div>
+    <p class="cs-suite">{t.dejaSite} <a class="sw-link" href="/analyse-site-internet/">{analyse[lang].nom} →</a></p>
   </section>
 
   <section class="cs-bloc" id="prix">

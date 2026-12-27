@@ -1,0 +1,102 @@
+---
+// Analyse de site gratuite, commune aux quatre langues. Textes : src/data/analyse.ts.
+// La mesure est faite par le Worker « analyse-site » (POST /api/analyse), séparé de ce site statique.
+import Layout from '../layouts/Layout.astro';
+import { analyse, adresses } from '../data/analyse';
+import type { Langue } from '../data/offre';
+import { buildHash } from '../lib/build';
+
+interface Props { lang: Langue }
+const { lang } = Astro.props;
+const t = analyse[lang];
+const site = 'https://mayoraz-net.ch';
+const url = site + adresses[lang];
+const contact = '/contact/?service=site-web-entreprise';
+const ld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    '@id': `${url}#outil`,
+    name: t.nom,
+    description: t.description,
+    url,
+    inLanguage: lang,
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web',
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: 0, priceCurrency: 'CHF' },
+    featureList: t.controles.map(([nom]) => nom),
+    provider: { '@type': 'Person', '@id': `${site}/#person`, name: 'Thomas Mayoraz' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    inLanguage: lang,
+    mainEntity: t.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: t.accueil, item: `${site}${lang === 'fr' ? '/' : `/${lang}/`}` },
+      { '@type': 'ListItem', position: 2, name: t.nom, item: url },
+    ],
+  },
+];
+---
+<Layout title={t.titre} description={t.description} cssFile="/media/css/analyse.css" lang={lang}>
+  <section class="sw-section page-intro an-intro">
+    <p class="sw-eyebrow">// {t.surtitre}</p>
+    <h1 class="sw-title page-title">{t.h1[0]}<br><span class="hero-dim">{t.h1[1]}</span></h1>
+    <p class="sw-lead">{t.intro}</p>
+    <form class="an-form" id="an-form" novalidate>
+      <label for="an-url">{t.champ}</label>
+      <div class="an-ligne">
+        <input id="an-url" name="url" type="text" inputmode="url" autocomplete="url" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="300" placeholder={t.exemple} aria-describedby="an-erreur an-note" required />
+        <button type="submit" class="sw-btn sw-btn--accent">{t.bouton}</button>
+      </div>
+      <p class="an-erreur" id="an-erreur" role="alert" hidden></p>
+      <div id="an-turnstile"></div>
+      <p class="an-note" id="an-note">{t.note}</p>
+    </form>
+    <div class="an-attente" id="an-attente" role="status" hidden></div>
+  </section>
+
+  <section class="an-bilan" id="an-bilan" tabindex="-1" hidden></section>
+
+  <section class="cs-bloc">
+    <h2 class="sw-title">{t.verifie}</h2>
+    <div class="an-controles">
+      {t.controles.map(([nom, texte]) => <div><h3>{nom}</h3><p>{texte}</p></div>)}
+    </div>
+  </section>
+
+  <section class="cs-bloc">
+    <h2 class="sw-title">{t.comment}</h2>
+    <ol class="cs-etapes">
+      {t.etapes.map(([titre, texte]) => <li><h3>{titre}</h3><p>{texte}</p></li>)}
+    </ol>
+  </section>
+
+  <section class="cs-bloc">
+    <h2 class="sw-title">{t.questions}</h2>
+    <div class="cs-faq">
+      {t.faq.map((f) => <div><h3>{f.q}</h3><p>{f.a}</p></div>)}
+    </div>
+  </section>
+
+  <aside class="site-ask">
+    <div>
+      <h2>{t.fin[0]}</h2>
+      <p>{t.fin[1]}</p>
+      <p><a class="sw-link" href="/creation-site-internet/">{t.offre} →</a></p>
+    </div>
+    <a href={contact} class="sw-btn" id="an-contact">{t.bilan.ecrire} <span aria-hidden="true">→</span></a>
+  </aside>
+
+  <Fragment slot="scripts">
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(ld)} />
+    <script type="application/json" id="an-textes" is:inline set:html={JSON.stringify(t.bilan).replace(/</g, '\\u003c')} />
+    <script is:inline src={`/media/js/analyse.js?v=${buildHash}`} defer></script>
+  </Fragment>
+</Layout>

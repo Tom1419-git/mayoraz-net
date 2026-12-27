@@ -13,6 +13,8 @@ export const PAGES = [
   p('/sites-web/bionimaux/', '/websites/bionimaux/', '/websites/bionimaux/', '/siti-web/bionimaux/'),
   // Écrite à part dans chaque langue (src/data/offre.ts), donc pas fabriquée par scripts/langues.mjs.
   p('/creation-site-internet/', '/web-design-lausanne/', '/website-erstellen-lassen/', '/creazione-siti-web/', { aPart: true }),
+  // Écrite à part elle aussi (src/data/analyse.ts).
+  p('/analyse-site-internet/', '/free-website-check/', '/website-check/', '/analisi-sito-web/', { aPart: true }),
   p('/builds-pc/', '/pc-builds/', '/pc-eigenbau/', '/pc-assemblati/'),
   p('/projets-csharp/', '/csharp-projects/', '/csharp-projekte/', '/progetti-csharp/'),
   p('/autres-projets/', '/other-projects/', '/weitere-projekte/', '/altri-progetti/'),

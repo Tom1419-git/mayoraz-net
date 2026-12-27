@@ -28,6 +28,8 @@ interface Texte {
   intro: string;
   demander: string;
   voirPrix: string;
+  /** Phrase avant le lien vers l'analyse gratuite. */
+  dejaSite: string;
   prix: string;
   /** Montant d'entrée, par exemple « dès 600 CHF ». */
   des: (n: number) => string;
@@ -61,6 +63,7 @@ export const offre: Record<Langue, Texte> = {
     intro: 'Je crée des sites web pour des commerces, des artisans et des associations de Lausanne et de Suisse romande. Un site vitrine commence à 600 CHF, première année comprise. Vous voyez une maquette gratuite avant de décider.',
     demander: 'Demander une maquette gratuite',
     voirPrix: 'Voir les prix',
+    dejaSite: 'Vous avez déjà un site ?',
     prix: 'Prix',
     des: (n) => `dès ${n.toLocaleString('fr-CH').replace(/[’'\u202f]/g, ' ')} CHF`,
     formules: [
@@ -144,6 +147,7 @@ export const offre: Record<Langue, Texte> = {
     intro: 'I build websites for shops, tradespeople and associations in Lausanne and French-speaking Switzerland. A simple website starts at CHF 600, first year included. You see a free mockup before you decide.',
     demander: 'Request a free mockup',
     voirPrix: 'See the prices',
+    dejaSite: 'Already have a website?',
     prix: 'Prices',
     des: (n) => `from CHF ${n}`,
     formules: [
@@ -231,6 +235,7 @@ export const offre: Record<Langue, Texte> = {
     intro: 'Ich erstelle Websites für Geschäfte, Handwerksbetriebe und Vereine in Lausanne und der Westschweiz. Eine einfache Website gibt es ab CHF 600, das erste Jahr ist inbegriffen. Bevor Sie sich entscheiden, sehen Sie einen kostenlosen Entwurf.',
     demander: 'Kostenlosen Entwurf anfragen',
     voirPrix: 'Preise ansehen',
+    dejaSite: 'Sie haben schon eine Website?',
     prix: 'Preise',
     des: (n) => `ab CHF ${n}`,
     formules: [
@@ -318,6 +323,7 @@ export const offre: Record<Langue, Texte> = {
     intro: 'Creo siti web per negozi, artigiani e associazioni di Losanna e della Svizzera romanda. Un sito semplice parte da CHF 600, primo anno incluso. Prima di decidere, può vedere una bozza gratuita.',
     demander: 'Richiedi una bozza gratuita',
     voirPrix: 'Vedi i prezzi',
+    dejaSite: 'Ha già un sito?',
     prix: 'Prezzi',
     des: (n) => `da CHF ${n}`,
     formules: [
