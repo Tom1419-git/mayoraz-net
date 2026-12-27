@@ -1,7 +1,7 @@
 // Analyse de site : envoie l'adresse au Worker et affiche le bilan.
 // Tout texte venu du site analysé passe par textContent, jamais par du HTML.
 (function () {
-    const SITEKEY = '0x4AAAAAADhc2UTooOzxGXSX';
+    const SITEKEY = '0x4AAAAAAHEk_Qu7SR1ALyX6';
     let widget = null;
     let chargement = null;
 
