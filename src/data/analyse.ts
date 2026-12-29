@@ -21,6 +21,11 @@ interface Texte {
   comment: string; etapes: [string, string][];
   questions: string; faq: { q: string; a: string }[];
   fin: [string, string]; offre: string;
+  /** Encart facultatif après un bilan qui a des défauts : le visiteur laisse lui-même son e-mail. */
+  demande: {
+    titre: string; intro: string; email: string; nom: string; message: string; facultatif: string; bouton: string; envoi: string;
+    usage: string; lien: string; ok: string; okTexte: string; essai: string; erreurs: Record<'email' | 'robot' | 'quota' | 'expire' | 'envoi', string>;
+  };
   /** Tout ce que le script de la page affiche. */
   bilan: {
     enCours: string; patience: string; titre: string; vue: string; ordre: string; rien: string;
@@ -38,7 +43,7 @@ export const analyse: Record<Langue, Texte> = {
     h1: ['Analyse gratuite', 'de votre site.'],
     intro: 'Entrez l’adresse de votre site. Vous recevez un bilan en mots simples, avec les points à corriger par ordre d’importance.',
     champ: 'Adresse de votre site', exemple: 'www.votre-commerce.ch', bouton: 'Analyser mon site',
-    note: 'Gratuit, sans inscription et sans e-mail à donner. Le bilan est effacé après trois heures.',
+    note: 'Gratuit, sans inscription et sans e-mail à donner. Le bilan est effacé après trois heures, la liste des points relevés après 90 jours.',
     verifie: 'Ce qui est vérifié',
     controles: [
       ['Vitesse', 'Le temps d’affichage de la page d’accueil et son poids, avec une connexion 4G simulée.'],
@@ -54,13 +59,14 @@ export const analyse: Record<Langue, Texte> = {
     ],
     questions: 'Questions fréquentes',
     faq: [
-      { q: 'L’analyse est-elle vraiment gratuite ?', a: 'Oui. Vous ne donnez ni nom ni e-mail, et je ne vous contacte pas. Le nombre d’analyses par jour est limité, d’où un maximum de trois par visiteur. Quand la limite commune est atteinte, vous recevez un bilan partiel, annoncé comme tel.' },
+      { q: 'L’analyse est-elle vraiment gratuite ?', a: 'Oui. Le bilan s’affiche sans nom ni e-mail à donner, et je vous contacte seulement si vous le demandez. Le nombre d’analyses par jour est limité, d’où un maximum de trois par visiteur. Quand la limite commune est atteinte, vous recevez un bilan partiel, annoncé comme tel.' },
       { q: 'L’analyse peut-elle abîmer mon site ?', a: 'Non. L’outil ouvre votre page d’accueil et quelques liens, comme un visiteur. Il ne remplit aucun formulaire, n’essaie aucun mot de passe et ne modifie rien.' },
       { q: 'Pourquoi n’y a-t-il pas de note sur 100 ?', a: 'Une note ne dit pas quoi faire. Le bilan donne des faits que vous pouvez vérifier vous-même et l’ordre dans lequel les corriger.' },
       { q: 'Le bilan dit-il si je suis bien placé dans Google ?', a: 'Non. Il vérifie que Google peut lire et présenter votre site. La place dans les résultats dépend aussi de votre ville, de vos concurrents et de votre fiche Google.' },
       { q: 'Tout le site est-il analysé ?', a: 'Non, seulement la page d’accueil et jusqu’à huit liens de cette page. C’est souvent la première page que voient vos clients.' },
     ],
     fin: ['Une question sur votre bilan ?', 'Écrivez-moi quelques lignes, je réponds sous 24 heures ouvrées.'], offre: 'Voir comment je crée des sites',
+    demande: { titre: 'Vous voulez que je corrige ces points ?', intro: 'Laissez votre e-mail, je vous réponds sous 24 heures ouvrées. La personne qui gère votre site peut aussi s’en charger avec ce bilan.', email: 'Votre e-mail', nom: 'Votre nom', message: 'Votre message', facultatif: 'facultatif', bouton: 'Envoyer ma demande', envoi: 'Envoi en cours', usage: 'Votre e-mail sert seulement à répondre à cette demande. La liste des points est jointe.', lien: 'Confidentialité', ok: 'Merci, votre demande est envoyée.', okTexte: 'Je vous réponds à {email} sous 24 heures ouvrées.', essai: 'Site de test : la demande a été contrôlée, mais rien n’a été envoyé.', erreurs: { email: 'Vérifiez votre adresse e-mail. Exemple : nom@exemple.ch', robot: 'Le contrôle anti-robot n’a pas abouti. Réessayez, ou écrivez-moi à', quota: 'Trop de demandes pour le moment. Réessayez plus tard, ou écrivez-moi à', expire: 'Ce bilan a expiré. Refaites l’analyse, ou écrivez-moi à', envoi: 'L’envoi n’a pas abouti. Réessayez, ou écrivez-moi à' } },
     bilan: {
       enCours: 'Analyse en cours', patience: 'Votre page est ouverte comme sur un téléphone. Cela prend en général moins d’une minute.',
       titre: 'Bilan de', vue: 'Votre page d’accueil sur un téléphone', ordre: 'À corriger, dans cet ordre', rien: 'Aucun défaut trouvé parmi les points vérifiés.',
@@ -124,7 +130,7 @@ export const analyse: Record<Langue, Texte> = {
     h1: ['Free check', 'of your website.'],
     intro: 'Enter your website address. You get a report in plain words, with the points to fix in order of importance.',
     champ: 'Your website address', exemple: 'www.your-shop.ch', bouton: 'Check my website',
-    note: 'Free, no sign-up and no email to give. The report is deleted after three hours.',
+    note: 'Free, no sign-up and no email to give. The report is deleted after three hours, the list of points found after 90 days.',
     verifie: 'What is checked',
     controles: [
       ['Speed', 'How long the home page takes to appear and how heavy it is, on a simulated 4G connection.'],
@@ -140,13 +146,14 @@ export const analyse: Record<Langue, Texte> = {
     ],
     questions: 'Frequently asked questions',
     faq: [
-      { q: 'Is the check really free?', a: 'Yes. You give no name and no email, and I do not contact you. The number of checks per day is limited, so each visitor can run up to three. When the shared limit is reached, you get a partial report, marked as such.' },
+      { q: 'Is the check really free?', a: 'Yes. The report appears without giving a name or email, and I contact you only if you ask me to. The number of checks per day is limited, so each visitor can run up to three. When the shared limit is reached, you get a partial report, marked as such.' },
       { q: 'Can the check harm my website?', a: 'No. The tool opens your home page and a few links, like a visitor. It fills in no forms, tries no passwords and changes nothing.' },
       { q: 'Why is there no score out of 100?', a: 'A score does not tell you what to do. The report gives facts you can check yourself and the order in which to fix them.' },
       { q: 'Does the report tell me how I rank in Google?', a: 'No. It checks that Google can read and present your website. Your position also depends on your town, your competitors and your Google Business Profile.' },
       { q: 'Is the whole website checked?', a: 'No, only the home page and up to eight links on it. It is often the first page your customers see.' },
     ],
     fin: ['A question about your report?', 'Send me a few lines and I will reply within one working day.'], offre: 'See how I build websites',
+    demande: { titre: 'Would you like me to fix these points?', intro: 'Leave your email and I will reply within one working day. The person who runs your website can also do it with this report.', email: 'Your email', nom: 'Your name', message: 'Your message', facultatif: 'optional', bouton: 'Send my request', envoi: 'Sending', usage: 'Your email is used only to answer this request. The list of points is included.', lien: 'Privacy', ok: 'Thank you, your request has been sent.', okTexte: 'I will reply to {email} within one working day.', essai: 'Test website: the request was checked, but nothing was sent.', erreurs: { email: 'Please check your email address. Example: name@example.ch', robot: 'The anti-robot check did not go through. Try again, or write to me at', quota: 'Too many requests for now. Try again later, or write to me at', expire: 'This report has expired. Run the check again, or write to me at', envoi: 'Your request could not be sent. Try again, or write to me at' } },
     bilan: {
       enCours: 'Check in progress', patience: 'Your page is being opened as on a phone. This usually takes less than a minute.',
       titre: 'Report for', vue: 'Your home page on a phone', ordre: 'To fix, in this order', rien: 'No problem found among the points checked.',
@@ -210,7 +217,7 @@ export const analyse: Record<Langue, Texte> = {
     h1: ['Kostenloser Check', 'Ihrer Website.'],
     intro: 'Geben Sie die Adresse Ihrer Website ein. Sie erhalten einen Bericht in einfachen Worten, mit den wichtigsten Punkten zuerst.',
     champ: 'Adresse Ihrer Website', exemple: 'www.ihr-geschaeft.ch', bouton: 'Website prüfen',
-    note: 'Kostenlos, ohne Anmeldung und ohne E-Mail-Adresse. Der Bericht wird nach drei Stunden gelöscht.',
+    note: 'Kostenlos, ohne Anmeldung und ohne E-Mail-Adresse. Der Bericht wird nach drei Stunden gelöscht, die Liste der gefundenen Punkte nach 90 Tagen.',
     verifie: 'Was geprüft wird',
     controles: [
       ['Tempo', 'Wie schnell die Startseite erscheint und wie gross sie ist, mit einer simulierten 4G-Verbindung.'],
@@ -226,13 +233,14 @@ export const analyse: Record<Langue, Texte> = {
     ],
     questions: 'Häufige Fragen',
     faq: [
-      { q: 'Ist der Check wirklich kostenlos?', a: 'Ja. Sie geben weder Namen noch E-Mail-Adresse an, und ich kontaktiere Sie nicht. Die Zahl der Checks pro Tag ist begrenzt, deshalb sind höchstens drei pro Person möglich. Ist die gemeinsame Grenze erreicht, erhalten Sie einen Teilbericht, der klar so bezeichnet ist.' },
+      { q: 'Ist der Check wirklich kostenlos?', a: 'Ja. Der Bericht erscheint ohne Angabe von Namen oder E-Mail-Adresse, und ich kontaktiere Sie nur, wenn Sie es wünschen. Die Zahl der Checks pro Tag ist begrenzt, deshalb sind höchstens drei pro Person möglich. Ist die gemeinsame Grenze erreicht, erhalten Sie einen Teilbericht, der klar so bezeichnet ist.' },
       { q: 'Kann der Check meiner Website schaden?', a: 'Nein. Das Werkzeug öffnet Ihre Startseite und einige Links, wie ein normaler Besuch. Es füllt keine Formulare aus, probiert keine Passwörter und ändert nichts.' },
       { q: 'Warum gibt es keine Punktzahl von 100?', a: 'Eine Punktzahl sagt nicht, was zu tun ist. Der Bericht nennt Fakten, die Sie selbst nachprüfen können, und die Reihenfolge, in der Sie sie beheben sollten.' },
       { q: 'Sagt der Bericht, wie gut ich bei Google platziert bin?', a: 'Nein. Er prüft, ob Google Ihre Website lesen und darstellen kann. Die Platzierung hängt auch von Ihrem Ort, der Konkurrenz und Ihrem Google-Unternehmensprofil ab.' },
       { q: 'Wird die ganze Website geprüft?', a: 'Nein, nur die Startseite und bis zu acht Links auf dieser Seite. Sie ist oft die erste Seite, die Ihre Kundschaft sieht.' },
     ],
     fin: ['Eine Frage zu Ihrem Bericht?', 'Schreiben Sie mir ein paar Zeilen, ich antworte innerhalb eines Arbeitstages auf Französisch oder Englisch.'], offre: 'So erstelle ich Websites',
+    demande: { titre: 'Soll ich diese Punkte beheben?', intro: 'Hinterlassen Sie Ihre E-Mail-Adresse, ich antworte innerhalb eines Arbeitstages auf Französisch oder Englisch. Wer Ihre Website betreut, kann es mit diesem Bericht auch selbst tun.', email: 'Ihre E-Mail-Adresse', nom: 'Ihr Name', message: 'Ihre Nachricht', facultatif: 'freiwillig', bouton: 'Anfrage senden', envoi: 'Wird gesendet', usage: 'Ihre E-Mail-Adresse dient nur der Antwort auf diese Anfrage. Die Liste der Punkte wird mitgeschickt.', lien: 'Datenschutz', ok: 'Danke, Ihre Anfrage ist gesendet.', okTexte: 'Ich antworte Ihnen innerhalb eines Arbeitstages an {email}.', essai: 'Testwebsite: Die Anfrage wurde geprüft, aber nichts wurde gesendet.', erreurs: { email: 'Bitte prüfen Sie Ihre E-Mail-Adresse. Beispiel: name@beispiel.ch', robot: 'Die Roboterprüfung ist fehlgeschlagen. Versuchen Sie es erneut oder schreiben Sie mir an', quota: 'Im Moment zu viele Anfragen. Versuchen Sie es später erneut oder schreiben Sie mir an', expire: 'Dieser Bericht ist abgelaufen. Starten Sie den Check erneut oder schreiben Sie mir an', envoi: 'Der Versand ist fehlgeschlagen. Versuchen Sie es erneut oder schreiben Sie mir an' } },
     bilan: {
       enCours: 'Check läuft', patience: 'Ihre Seite wird wie auf einem Handy geöffnet. Das dauert meist weniger als eine Minute.',
       titre: 'Bericht für', vue: 'Ihre Startseite auf einem Handy', ordre: 'Zu beheben, in dieser Reihenfolge', rien: 'Bei den geprüften Punkten wurde kein Mangel gefunden.',
@@ -296,7 +304,7 @@ export const analyse: Record<Langue, Texte> = {
     h1: ['Analisi gratuita', 'del Suo sito.'],
     intro: 'Inserisca l’indirizzo del Suo sito. Riceve un’analisi in parole semplici, con i punti da correggere in ordine di importanza.',
     champ: 'Indirizzo del Suo sito', exemple: 'www.il-suo-negozio.ch', bouton: 'Analizzare il sito',
-    note: 'Gratuita, senza iscrizione e senza e-mail. L’analisi viene cancellata dopo tre ore.',
+    note: 'Gratuita, senza iscrizione e senza e-mail. L’analisi viene cancellata dopo tre ore, l’elenco dei punti rilevati dopo 90 giorni.',
     verifie: 'Che cosa viene verificato',
     controles: [
       ['Velocità', 'Il tempo di visualizzazione della pagina iniziale e il suo peso, con una connessione 4G simulata.'],
@@ -312,13 +320,14 @@ export const analyse: Record<Langue, Texte> = {
     ],
     questions: 'Domande frequenti',
     faq: [
-      { q: 'L’analisi è davvero gratuita?', a: 'Sì. Non dà né nome né e-mail, e io non La contatto. Il numero di analisi al giorno è limitato, per questo ogni visitatore può farne al massimo tre. Quando il limite comune è raggiunto, riceve un’analisi parziale, indicata come tale.' },
+      { q: 'L’analisi è davvero gratuita?', a: 'Sì. L’analisi appare senza dare né nome né e-mail, e La contatto solo se lo chiede. Il numero di analisi al giorno è limitato, per questo ogni visitatore può farne al massimo tre. Quando il limite comune è raggiunto, riceve un’analisi parziale, indicata come tale.' },
       { q: 'L’analisi può danneggiare il mio sito?', a: 'No. Lo strumento apre la pagina iniziale e alcuni link, come un visitatore. Non compila moduli, non prova password e non modifica nulla.' },
       { q: 'Perché non c’è un voto su 100?', a: 'Un voto non dice che cosa fare. L’analisi indica fatti che può verificare personalmente e l’ordine in cui correggerli.' },
       { q: 'L’analisi dice se sono ben posizionato su Google?', a: 'No. Verifica che Google possa leggere e presentare il Suo sito. La posizione dipende anche dalla Sua città, dai concorrenti e dal Suo profilo Google.' },
       { q: 'Viene analizzato tutto il sito?', a: 'No, solo la pagina iniziale e fino a otto link di questa pagina. Spesso è la prima pagina che vedono i Suoi clienti.' },
     ],
     fin: ['Una domanda sulla Sua analisi?', 'Mi scriva qualche riga: rispondo entro un giorno lavorativo, in francese o in inglese.'], offre: 'Come creo i siti web',
+    demande: { titre: 'Vuole che corregga questi punti?', intro: 'Lasci la Sua e-mail: rispondo entro un giorno lavorativo, in francese o in inglese. Anche chi gestisce il Suo sito può farlo con questa analisi.', email: 'La Sua e-mail', nom: 'Il Suo nome', message: 'Il Suo messaggio', facultatif: 'facoltativo', bouton: 'Inviare la richiesta', envoi: 'Invio in corso', usage: 'La Sua e-mail serve solo a rispondere a questa richiesta. L’elenco dei punti è allegato.', lien: 'Privacy', ok: 'Grazie, la Sua richiesta è stata inviata.', okTexte: 'Rispondo a {email} entro un giorno lavorativo.', essai: 'Sito di prova: la richiesta è stata controllata, ma non è stato inviato nulla.', erreurs: { email: 'Controlli il Suo indirizzo e-mail. Esempio: nome@esempio.ch', robot: 'Il controllo anti-robot non è riuscito. Riprovi, oppure mi scriva a', quota: 'Troppe richieste per il momento. Riprovi più tardi, oppure mi scriva a', expire: 'Questa analisi è scaduta. La rifaccia, oppure mi scriva a', envoi: 'L’invio non è riuscito. Riprovi, oppure mi scriva a' } },
     bilan: {
       enCours: 'Analisi in corso', patience: 'La Sua pagina viene aperta come su un telefono. Di solito ci vuole meno di un minuto.',
       titre: 'Analisi di', vue: 'La Sua pagina iniziale su un telefono', ordre: 'Da correggere, in quest’ordine', rien: 'Nessun difetto trovato tra i punti verificati.',

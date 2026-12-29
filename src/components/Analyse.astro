@@ -9,6 +9,7 @@ import { buildHash } from '../lib/build';
 interface Props { lang: Langue }
 const { lang } = Astro.props;
 const t = analyse[lang];
+const d = t.demande;
 const site = 'https://mayoraz-net.ch';
 const url = site + adresses[lang];
 const contact = '/contact/?service=site-web-entreprise';
@@ -64,6 +65,32 @@ const ld = [
 
   <section class="an-bilan" id="an-bilan" tabindex="-1" hidden></section>
 
+  <template id="an-demande">
+    <form class="an-demande" novalidate>
+      <h3 tabindex="-1">{d.titre}</h3>
+      <p>{d.intro}</p>
+      <div class="an-champs">
+        <div>
+          <label for="an-email">{d.email}</label>
+          <input id="an-email" name="email" type="email" autocomplete="email" maxlength="254" aria-describedby="an-demande-erreur an-usage" required />
+        </div>
+        <div>
+          <label for="an-nom">{d.nom} <span>({d.facultatif})</span></label>
+          <input id="an-nom" name="nom" type="text" autocomplete="name" maxlength="120" />
+        </div>
+        <div class="an-large">
+          <label for="an-message">{d.message} <span>({d.facultatif})</span></label>
+          <textarea id="an-message" name="message" rows="3" maxlength="1000"></textarea>
+        </div>
+      </div>
+      <div class="an-piege" aria-hidden="true"><input name="website" type="text" tabindex="-1" autocomplete="off" /></div>
+      <p class="an-erreur" id="an-demande-erreur" role="alert" hidden></p>
+      <div id="an-demande-turnstile"></div>
+      <button type="submit" class="sw-btn sw-btn--accent">{d.bouton}</button>
+      <p class="an-note" id="an-usage">{d.usage} <a class="sw-link" href="/confidentialite/">{d.lien}</a></p>
+    </form>
+  </template>
+
   <section class="cs-bloc">
     <h2 class="sw-title">{t.verifie}</h2>
     <div class="an-controles">
@@ -96,7 +123,7 @@ const ld = [
 
   <Fragment slot="scripts">
     <script type="application/ld+json" is:inline set:html={JSON.stringify(ld)} />
-    <script type="application/json" id="an-textes" is:inline set:html={JSON.stringify(t.bilan).replace(/</g, '\\u003c')} />
+    <script type="application/json" id="an-textes" is:inline set:html={JSON.stringify({ ...t.bilan, demande: { envoi: d.envoi, ok: d.ok, okTexte: d.okTexte, essai: d.essai, erreurs: d.erreurs } }).replace(/</g, '\\u003c')} />
     <script is:inline src={`/media/js/analyse.js?v=${buildHash}`} defer></script>
   </Fragment>
 </Layout>

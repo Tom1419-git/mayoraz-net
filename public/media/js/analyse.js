@@ -2,7 +2,9 @@
 // Tout texte venu du site analysé passe par textContent, jamais par du HTML.
 (function () {
     const SITEKEY = '0x4AAAAAAHEk_Qu7SR1ALyX6';
-    let widget = null;
+    // La demande suit le chemin du formulaire de contact, donc sa clé.
+    const SITEKEY_CONTACT = '0x4AAAAAADhc2UTooOzxGXSX';
+    const widgets = {};
     let chargement = null;
 
     // Turnstile : chargé seulement quand le visiteur touche au formulaire.
@@ -20,16 +22,16 @@
     }
 
     /** Un jeton neuf à chaque analyse : il ne sert qu'une fois. */
-    async function jeton() {
+    async function jeton(idCadre, sitekey, options) {
         await turnstilePret();
         return new Promise((ok, non) => {
-            const cadre = document.getElementById('an-turnstile');
+            const cadre = document.getElementById(idCadre);
             if (!cadre) return non(new Error('robot'));
-            if (widget !== null) { try { window.turnstile.remove(widget); } catch (e) { /* déjà parti */ } }
+            if (widgets[idCadre] !== undefined) { try { window.turnstile.remove(widgets[idCadre]); } catch (e) { /* déjà parti */ } }
             const fin = setTimeout(() => non(new Error('robot')), 60000);
-            widget = window.turnstile.render(cadre, {
-                sitekey: SITEKEY,
-                action: 'analyse',
+            widgets[idCadre] = window.turnstile.render(cadre, {
+                sitekey,
+                ...options,
                 appearance: 'interaction-only',
                 size: 'flexible',
                 theme: document.documentElement.dataset.theme || 'auto',
@@ -50,7 +52,7 @@
     document.addEventListener('astro:page-load', () => {
         const form = document.getElementById('an-form');
         if (!form) return;
-        widget = null;
+        for (const k of Object.keys(widgets)) delete widgets[k];
         const T = JSON.parse(document.getElementById('an-textes').textContent);
         const lang = document.documentElement.lang;
         const champ = document.getElementById('an-url');
@@ -73,6 +75,55 @@
             erreur.hidden = false;
             if (['adresse', 'introuvable', 'interne'].includes(code)) champ.setAttribute('aria-invalid', 'true');
         };
+
+        /** Encart après un bilan qui a des défauts. Le serveur connaît déjà les points : seule la référence du bilan part avec l'e-mail. */
+        function encart(r) {
+            const D = T.demande;
+            const f = document.getElementById('an-demande').content.cloneNode(true).querySelector('form');
+            const email = f.elements.email;
+            const envoyer = f.querySelector('button');
+            const libelle = envoyer.textContent;
+            const alerte = f.querySelector('.an-erreur');
+            const refuser = (code) => {
+                alerte.textContent = ecrire(D.erreurs[code] ?? D.erreurs.envoi);
+                if (code === 'email') {
+                    email.setAttribute('aria-invalid', 'true');
+                    email.focus();
+                } else {
+                    const a = el('a', '', 'contact@mayoraz-net.ch');
+                    a.href = 'mailto:contact@mayoraz-net.ch';
+                    alerte.append(' ', a);
+                }
+                alerte.hidden = false;
+            };
+            f.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                if (envoyer.disabled) return;
+                alerte.hidden = true;
+                email.removeAttribute('aria-invalid');
+                const adresse = email.value.trim();
+                if (!email.checkValidity() || !/^\S+@\S+\.\S{2,}$/.test(adresse)) return refuser('email');
+                envoyer.disabled = true;
+                envoyer.textContent = D.envoi;
+                try {
+                    const corps = { ref: r.demande, email: adresse, nom: f.elements.nom.value, message: f.elements.message.value, website: f.elements.website.value, langue: lang };
+                    if (!r.essai) corps.jeton = await jeton('an-demande-turnstile', SITEKEY_CONTACT);
+                    const rep = await fetch('/api/analyse/demande', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(corps), signal: AbortSignal.timeout(40000) });
+                    const j = await rep.json();
+                    if (!j.ok) return refuser(j.erreur === 'occupe' ? 'quota' : j.erreur);
+                    const titre = el('h3', '', D.ok);
+                    titre.tabIndex = -1;
+                    f.replaceChildren(titre, el('p', '', j.essai ? D.essai : D.okTexte.replace('{email}', () => adresse)));
+                    titre.focus();
+                } catch (x) {
+                    refuser(x.message === 'robot' ? 'robot' : 'envoi');
+                } finally {
+                    envoyer.disabled = false;
+                    envoyer.textContent = libelle;
+                }
+            });
+            return f;
+        }
 
         function afficher(r) {
             const hote = new URL(r.adresse).hostname.replace(/^www\./, '');
@@ -113,7 +164,7 @@
             const autre = el('button', 'sw-btn an-autre', T.autre);
             autre.type = 'button';
             autre.addEventListener('click', () => { champ.value = ''; champ.focus({ preventScroll: true }); champ.scrollIntoView({ block: 'center' }); });
-            gauche.append(contact, autre);
+            gauche.append(r.demande && liste.length ? encart(r) : contact, autre);
 
             const corps = el('div', 'an-corps');
             corps.append(gauche);
@@ -152,7 +203,7 @@
             attente.replaceChildren(el('strong', '', T.enCours), el('p', '', ecrire(T.patience)), el('div', 'an-barre'));
             attente.hidden = false;
             try {
-                const j = await jeton();
+                const j = await jeton('an-turnstile', SITEKEY, { action: 'analyse' });
                 const rep = await fetch('/api/analyse', {
                     method: 'POST',
                     headers: { 'content-type': 'application/json' },
