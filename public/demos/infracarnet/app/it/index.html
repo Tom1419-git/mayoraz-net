@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Infracarnet</title>
+<link rel="icon" href="../icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icone-180.png">
+<meta name="theme-color" content="#2456c7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d439c" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-vue="attente">
+<div class="carnet">
+  <aside class="couverture">
+    <a class="marque" href="#/accueil" aria-label="Accueil du carnet"><img src="../icone.svg" alt=""><span id="titre">Infracarnet</span></a>
+    <div id="recherche" class="recherche" role="search"></div>
+    <nav id="baie" class="baie" aria-label="Machines et services"></nav>
+    <button id="sortir" class="sortir" title="Fermer le carnet"></button>
+  </aside>
+  <div class="spirale" aria-hidden="true"></div>
+  <main id="page" tabindex="-1"><p>…</p></main>
+  <nav id="onglets" class="onglets" aria-label="Sections"></nav>
+</div>
+<noscript>Cette page a besoin de JavaScript. <span lang="en">This page needs JavaScript.</span></noscript>
+<div id="avis" role="status" aria-live="polite"></div>
+<script src="../../../commun/socle.js" data-projet="infracarnet"></script>
+<script src="textes.js"></script>
+<script src="../serveur.js"></script>
+<script src="../app.js"></script>
+</body>
+</html>

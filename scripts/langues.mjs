@@ -81,6 +81,7 @@ const parAdresse = new Map(PAGES.map((page) => [page.fr, page]));
 function lien(href, langue) {
     const m = href.match(/^(https:\/\/mayoraz-net\.ch)?(\/[^?#]*)?([?#].*)?$/);
     if (!m || (!m[1] && !m[2])) return href;
+    if (m[2]?.startsWith('/demos/')) return `${m[1] ?? ''}${m[2]}?lang=${langue}`; // même page, langue choisie par l'adresse
     const page = parAdresse.get(m[2] ?? '/');
     return page ? (m[1] ?? '') + page[langue] + (m[3] ?? '') : href;
 }

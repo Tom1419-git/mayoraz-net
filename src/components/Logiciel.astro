@@ -41,7 +41,8 @@ const ld = [
     <h1 class="sw-title page-title">{l.title}<br><span class="hero-dim" data-i18n={l.accroche}>{l.accroche}</span></h1>
     <p class="sw-lead" data-i18n={l.intro}>{l.intro}</p>
     <div class="et-actions">
-      <a href={l.href} class="sw-btn sw-btn--primary" target="_blank" rel="noopener"><span data-i18n="Voir sur GitHub">Voir sur GitHub</span> <span aria-hidden="true">↗</span><span class="sr-only" data-i18n="(nouvel onglet)">(nouvel onglet)</span></a>
+      {l.demo && <a href={`${l.demo}?lang=fr`} class="sw-btn sw-btn--primary"><span data-i18n="Essayer la démo">Essayer la démo</span> <span aria-hidden="true">→</span></a>}
+      <a href={l.href} class={`sw-btn${l.demo ? '' : ' sw-btn--primary'}`} target="_blank" rel="noopener"><span data-i18n="Voir sur GitHub">Voir sur GitHub</span> <span aria-hidden="true">↗</span><span class="sr-only" data-i18n="(nouvel onglet)">(nouvel onglet)</span></a>
       <a href="#installer" class="sw-btn"><span data-i18n="Installer">Installer</span> <span aria-hidden="true">↓</span></a>
     </div>
   </section>

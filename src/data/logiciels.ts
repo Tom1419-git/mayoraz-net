@@ -8,6 +8,7 @@ export interface Logiciel extends WebProject {
   image: string;
   imageAlt: string;
   page: string;
+  demo?: string;
   logo: string;
   titre: string;
   description: string;
@@ -81,6 +82,7 @@ export const logiciels: Logiciel[] = [
     tags: ['Python', 'Minecraft Java', 'Docker'],
     href: depot('tikube'),
     page: '/autres-projets/tikube/',
+    demo: '/demos/tikube/',
     titre: 'Tikube, gérer ses mondes Minecraft Java | Thomas Mayoraz',
     description: 'Tikube crée, lance et sauvegarde des mondes Minecraft Java depuis une page web, sur sa propre machine. Open source, non officiel, à installer avec Docker.',
     accroche: 'Vos mondes, sur votre machine.',
@@ -123,6 +125,7 @@ export const logiciels: Logiciel[] = [
     tags: ['Python', 'Fichiers texte', 'Docker'],
     href: depot('infracarnet'),
     page: '/autres-projets/infracarnet/',
+    demo: '/demos/infracarnet/',
     titre: 'Infracarnet, la mémoire d’une infra | Thomas Mayoraz',
     description: 'Infracarnet garde la mémoire d’une infra, pour soi et pour son IA : fiches, journal, tâches et carte dans des fichiers texte. Open source, avec Docker.',
     accroche: 'La mémoire de votre infra.',

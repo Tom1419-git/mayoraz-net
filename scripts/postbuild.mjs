@@ -12,11 +12,14 @@ import { fabriquerLangues } from './langues.mjs';
 import { typographie } from './typographie.mjs';
 
 const DIST = 'dist';
+// Les démos (public/demos) arrivent déjà construites, dans leurs quatre langues : elles sont livrées telles quelles.
+const DEMOS = path.join(DIST, 'demos');
 
 const walk = (dir, filter) => {
     const out = [];
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
         const full = path.join(dir, entry.name);
+        if (full === DEMOS) continue;
         if (entry.isDirectory()) out.push(...walk(full, filter));
         else if (filter(entry.name)) out.push(full);
     }
