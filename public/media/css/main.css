@@ -2948,7 +2948,7 @@ p, li, blockquote, .sw-lead { text-wrap: pretty; }
 .pcard-meta { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .pcard-status { font-size: 0.7rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 4px 9px; border-radius: var(--radius-sm); }
 .pcard-status--client { background: var(--head); color: var(--bg); }
-.pcard-status--perso { background: var(--accent-fill); color: var(--on-accent); }
+.pcard-status--perso, .pcard-status--libre { background: var(--accent-fill); color: var(--on-accent); }
 .pcard-date { font-family: var(--font-mono); font-size: 0.76rem; color: var(--muted); }
 .pcard-title { margin: 4px 0 0; font-size: 1.4rem; line-height: 1.2; letter-spacing: -0.03em; }
 .pcard-sub { margin: 0; font-size: 0.92rem; color: var(--muted); }

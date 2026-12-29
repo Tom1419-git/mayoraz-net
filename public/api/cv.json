@@ -74,6 +74,38 @@
   ],
   "projects": [
     {
+      "name": "Zikasso",
+      "url": "https://github.com/Tom1419-git/zikasso",
+      "license": "MIT",
+      "tech": [
+        "Rust",
+        "Navidrome",
+        "Docker"
+      ],
+      "description": "Service de musique personnel posé sur Navidrome : écoute, playlists, comptes, partage, installable sur téléphone. Interface en français et en anglais. Écrit en Rust."
+    },
+    {
+      "name": "Tikube",
+      "url": "https://github.com/Tom1419-git/tikube",
+      "license": "MIT",
+      "tech": [
+        "Python",
+        "Docker",
+        "rclone"
+      ],
+      "description": "Création, lancement et sauvegarde de mondes Minecraft Java depuis une page web, avec mods et mise en veille d'un monde vide. Interface en français. Projet non officiel, sans lien avec Mojang ou Microsoft. Écrit en Python."
+    },
+    {
+      "name": "Infracarnet",
+      "url": "https://github.com/Tom1419-git/infracarnet",
+      "license": "MIT",
+      "tech": [
+        "Python",
+        "Docker"
+      ],
+      "description": "Mémoire d'une infra, pour soi et pour son IA : fiches, journal, tâches et carte dans de simples fichiers texte. Interface en français et en anglais. Écrit en Python."
+    },
+    {
       "name": "Vektor",
       "url": "https://github.com/Tom1419-git/vektor",
       "tech": [

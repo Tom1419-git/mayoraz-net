@@ -108,3 +108,9 @@ await rendre('maquette.html?ecran=garage-darbellay-accueil&mobile=garage-darbell
 await rendre('maquette.html?ecran=bionimaux-accueil&mobile=bionimaux-telephone', 'media/img/projets/site-bionimaux-lausanne.jpg', 1200, 630);
 // Image proposée à Google pour l'accueil : carrée, car la vignette des résultats l'est presque.
 await rendre('maquette.html?ecran=garage-darbellay-accueil&mobile=bionimaux-telephone&carre', 'media/img/projets/sites-web-thomas-mayoraz.jpg', 1200, 1200);
+// Logiciels open source : capture et logo, en français et en anglais quand l'interface existe dans les deux.
+await rendre('logiciel.html?nom=zikasso&capture=zikasso-accueil-fr', 'media/img/projets/zikasso-fr.jpg', 1200, 630);
+await rendre('logiciel.html?nom=zikasso&capture=zikasso-accueil-en', 'media/img/projets/zikasso-en.jpg', 1200, 630);
+await rendre('logiciel.html?nom=tikube&capture=tikube-tableau', 'media/img/projets/tikube.jpg', 1200, 630);
+await rendre('logiciel.html?nom=infracarnet&capture=infracarnet-accueil-fr', 'media/img/projets/infracarnet-fr.jpg', 1200, 630);
+await rendre('logiciel.html?nom=infracarnet&capture=infracarnet-accueil-en', 'media/img/projets/infracarnet-en.jpg', 1200, 630);

@@ -148,6 +148,8 @@ function versLangue(html, page, langue, dico) {
             .replace(/(<option value="FR"[^>]*?) selected/, '$1')
             .replace(`<option value="${langue.toUpperCase()}"`, `<option value="${langue.toUpperCase()}" selected`);
     }
+    // Captures d'une interface traduite : la version anglaise remplace la française.
+    html = html.replace(/(\/media\/img\/projets\/[a-z-]+)-fr\.(webp|jpg)/g, '$1-en.$2');
     // Liens internes vers la même langue. Les <link hreflang> et le menu de langue gardent les leurs.
     html = html.replace(/(<a\b[^>]*?\shref=")([^"]*)"/g, (t, avant, href) => `${avant}${lien(href, langue)}"`);
     html = html.replace(/data-merci="([^"]*)"/, (t, href) => `data-merci="${lien(href, langue)}"`);

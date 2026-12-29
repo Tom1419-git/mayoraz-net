@@ -35,12 +35,12 @@ const target = p.external ? { target: '_blank', rel: 'noopener' } : {};
 
     {variant === 'full' ? (
       <dl class="pcard-story">
-        <dt data-i18n="Le besoin">{tr('Le besoin')}</dt>
-        <dd data-i18n={p.need}>{tr(p.need)}</dd>
+        {p.need && <><dt data-i18n="Le besoin">{tr('Le besoin')}</dt>
+        <dd data-i18n={p.need}>{tr(p.need)}</dd></>}
         <dt data-i18n="La réalisation">{tr('La réalisation')}</dt>
         <dd data-i18n={p.work}>{tr(p.work)}</dd>
-        <dt data-i18n="Le résultat">{tr('Le résultat')}</dt>
-        <dd data-i18n={p.result}>{tr(p.result)}</dd>
+        {p.result && <><dt data-i18n="Le résultat">{tr('Le résultat')}</dt>
+        <dd data-i18n={p.result}>{tr(p.result)}</dd></>}
       </dl>
     ) : (
       <p class="pcard-desc" data-i18n={p.work}>{tr(p.work)}</p>

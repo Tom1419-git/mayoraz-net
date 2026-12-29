@@ -44,10 +44,10 @@ const services = [
   { k: 'Photos', title: 'Immich',
     text: "Les photos de la famille, hors des clouds des géants, avec leur propre sauvegarde chiffrée.",
     tags: ['Immich', 'restic'] },
-  { k: 'Musique', title: 'Sonora, mon lecteur en Rust',
+  { k: 'Musique', title: 'Mon lecteur en Rust', public: ['zikasso', '→ Zikasso, la version à installer chez vous'],
     text: "Navidrome et Audiobookshelf, plus une app web que j'ai écrite en Rust : playlists privées par utilisateur, file d'attente, minuteur, téléchargements automatiques et lecture sur plusieurs appareils.",
     tags: ['Navidrome', 'Audiobookshelf', 'Rust'], mine: true },
-  { k: 'Outils', title: 'Le quotidien',
+  { k: 'Outils', title: 'Le quotidien', public: ['tikube', '→ Tikube, le panneau de jeu à installer chez vous'],
     text: "Un portail d'accueil unique avec l'état des services, une facturation maison, des automatisations n8n, l'assistant Vektor et une interface de gestion de serveur de jeu.",
     tags: ['Portail', 'n8n', 'Vektor'] },
 ];
@@ -89,7 +89,7 @@ const details = [
   { k: 'Supervision', tuto: 'alertes', title: 'Des alertes qui servent',
     text: "Uptime Kuma pour les sondes, Prometheus et Grafana pour les métriques, Loki et Promtail pour les journaux. Surveillance des disques (SMART), de l'espace, des mises à jour d'images Docker et des certificats. Alertes Telegram dédupliquées et un résumé chaque dimanche.",
     tags: ['Uptime Kuma', 'Prometheus', 'Grafana', 'Loki'] },
-  { k: 'Méthode', tuto: 'avant-modif', title: 'Sauvegarder avant, tester après',
+  { k: 'Méthode', tuto: 'avant-modif', title: 'Sauvegarder avant, tester après', public: ['infracarnet', '→ Infracarnet, le carnet à installer chez vous'],
     text: "Chaque modification passe par une sauvegarde préalable et un test après coup, et finit dans un journal d'exploitation unique, en ajout seulement, avec ses pièges. Ce que j'écris a ses tests unitaires et d'intégration, et toute restauration est d'abord essayée sur une copie isolée.",
     tags: ['Journal d\'exploitation', 'Tests'] },
 ];
@@ -183,6 +183,7 @@ const tech = ['Proxmox', 'LXC', 'Docker', 'Caddy', 'Cloudflare', 'NetBird', 'Wir
           <h3 data-i18n={s.title}>{s.title}</h3>
           <p data-i18n={s.text}>{s.text}</p>
           <ul class="tags">{s.tags.map((t) => <li data-i18n={t}>{t}</li>)}</ul>
+          {s.public && <a class="sw-link lab-tuto" href={`/autres-projets/${s.public[0]}/`}><span data-i18n={s.public[1]}>{s.public[1]}</span></a>}
           {s.tuto && <a class="sw-link lab-tuto" href={`/tutoriels/#${s.tuto}`}><span data-i18n="→ Le guide pas à pas">→ Le guide pas à pas</span></a>}
         </li>
       ))}
@@ -285,6 +286,7 @@ const tech = ['Proxmox', 'LXC', 'Docker', 'Caddy', 'Cloudflare', 'NetBird', 'Wir
             <p data-i18n={d.text}>{d.text}</p>
             <ul class="tags">{d.tags.map((t) => <li data-i18n={t}>{t}</li>)}</ul>
             {d.tuto && <a class="sw-link lab-tuto" href={`/tutoriels/#${d.tuto}`}><span data-i18n="→ Le guide pas à pas">→ Le guide pas à pas</span></a>}
+            {d.public && <p><a class="sw-link lab-tuto" href={`/autres-projets/${d.public[0]}/`}><span data-i18n={d.public[1]}>{d.public[1]}</span></a></p>}
           </dd>
         </div>
       ))}

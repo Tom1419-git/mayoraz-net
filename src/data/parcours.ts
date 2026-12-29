@@ -33,7 +33,7 @@ export const arrets: Arret[] = [
   { ligne: 'etml', date: 'Octobre 2026', titre: 'Certificats et proxy', note: 'HTTPS pour IIS et Jenkins', href: '/autres-projets/#serveur-de-certificats-et-reverse-proxy' },
   { ligne: 'perso', date: 'Novembre 2026', titre: 'Connexion unique', note: 'Authentik et passkeys', href: '/homelab/#ha-title' },
   { ligne: 'clients', date: 'Novembre 2026', titre: 'Bionimaux', note: 'Site web, Lausanne', href: '/sites-web/bionimaux/' },
-  { ligne: 'perso', date: 'Décembre 2026', titre: 'Sonora', note: 'Lecteur de musique en Rust', href: '/autres-projets/#sonora-mon-lecteur-de-musique' },
+  { ligne: 'perso', date: 'Décembre 2026', titre: 'Trois projets open source', note: 'Zikasso, Tikube et Infracarnet', href: '/autres-projets/#open-source' },
   { ligne: 'etml', date: 'Décembre 2026', titre: 'Mini cloud K3s', note: 'Kubernetes pour une PME', href: '/autres-projets/#mini-cloud-prive-avec-k3s' },
   { ligne: 'etml', date: 'Décembre 2026', titre: 'Annuaire et SSO', note: 'Comptes centralisés', href: '/autres-projets/#annuaire-centralise-et-sso' },
   { ligne: 'etml', date: '2028', titre: 'CFC et maturité', note: 'Prochain terminus', href: '/a-propos/#path-title', futur: true },

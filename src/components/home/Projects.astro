@@ -1,6 +1,7 @@
 ---
 import ProjectCard from '../ProjectCard.astro';
 import { webProjects } from '../../data/projects';
+import { logiciels } from '../../data/logiciels';
 ---
 <section class="sw-section" id="projets">
   <div class="sw-head">
@@ -15,13 +16,24 @@ import { webProjects } from '../../data/projects';
     {webProjects.map((p, i) => <ProjectCard project={p} eager={i === 0} />)}
   </div>
 
+  <div class="home-libre">
+    <div>
+      <h3 data-i18n="Open source, à installer chez vous">Open source, à installer chez vous</h3>
+      <p data-i18n="Trois projets libres, sous licence MIT, à lancer avec Docker.">Trois projets libres, sous licence MIT, à lancer avec Docker.</p>
+    </div>
+    <a href="/autres-projets/" class="sw-more"><span data-i18n="Tous les autres projets">Tous les autres projets</span> →</a>
+  </div>
+  <div class="project-grid">
+    {logiciels.map((l) => <ProjectCard project={l} />)}
+  </div>
+
   <!-- Mentions commerciales de l'accueil, volontairement sobres : l'offre, puis l'analyse gratuite. -->
   <aside class="site-ask home-ask">
     <div>
-      <h3 data-i18n="Un site comme ceux-là pour votre activité ?">Un site comme ceux-là pour votre activité ?</h3>
+      <h3 data-i18n="Un site pour votre activité ?">Un site pour votre activité ?</h3>
       <p data-i18n="Je crée des sites pour les commerces, artisans et associations de la région, dès 600 CHF.">Je crée des sites pour les commerces, artisans et associations de la région, dès 600 CHF.</p>
     </div>
-    <a href="/creation-site-internet/" class="sw-btn sw-btn--accent"><span data-i18n="Je veux le même">Je veux le même</span> <span class="sr-only" data-i18n="(création de site internet)">(création de site internet)</span><span aria-hidden="true">→</span></a>
+    <a href="/creation-site-internet/" class="sw-btn sw-btn--accent"><span data-i18n="Je veux un site">Je veux un site</span> <span class="sr-only" data-i18n="(création de site internet)">(création de site internet)</span><span aria-hidden="true">→</span></a>
   </aside>
   <aside class="site-ask site-ask--suite">
     <div>

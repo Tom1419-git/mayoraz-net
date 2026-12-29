@@ -33,7 +33,7 @@ const {
 } = Astro.props;
 const tr = traduire(lang);
 const imageAbsolue = image && new URL(image, Astro.site).href;
-const ogImage = partage && imageAbsolue ? imageAbsolue : "https://mayoraz-net.ch/media/img/og-suisse.jpg?v=20261225";
+const ogImage = partage && imageAbsolue ? imageAbsolue : "https://mayoraz-net.ch/media/img/og-suisse.jpg?v=20261229";
 const ogAlt = partage && imageAlt ? imageAlt : "Thomas Mayoraz. Je construis des sites et des serveurs.";
 // Les liens sont écrits vers les pages françaises ; scripts/langues.mjs les envoie vers la bonne langue.
 const versions = versionsDe(Astro.url.pathname);

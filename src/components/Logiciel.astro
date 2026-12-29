@@ -1,0 +1,110 @@
+---
+// Page d'un logiciel open source : besoin, fonctions, captures, installation. Textes dans src/data/logiciels.ts.
+import Layout from '../layouts/Layout.astro';
+import { logiciels } from '../data/logiciels';
+
+interface Props { slug: string }
+const { slug } = Astro.props;
+const n = logiciels.findIndex((x) => x.slug === slug);
+const l = logiciels[n];
+const suivant = logiciels[(n + 1) % logiciels.length];
+const site = 'https://mayoraz-net.ch';
+const url = `${site}${l.page}`;
+const ld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareSourceCode',
+    name: l.title,
+    description: l.description,
+    url,
+    image: `${site}${l.image}`,
+    codeRepository: l.href,
+    programmingLanguage: l.langages,
+    license: 'https://opensource.org/license/mit',
+    author: { '@type': 'Person', '@id': `${site}/#person`, name: 'Thomas Mayoraz' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${site}/` },
+      { '@type': 'ListItem', position: 2, name: 'Autres projets', item: `${site}/autres-projets/` },
+      { '@type': 'ListItem', position: 3, name: l.title, item: url },
+    ],
+  },
+];
+---
+<Layout title={l.titre} description={l.description} cssFile="/media/css/etude.css" image={l.image} imageAlt={l.imageAlt} partage>
+  <section class="sw-section page-intro">
+    <img class={`lo-logo lo-logo--${slug}`} src={l.logo} alt="" width="76" height="76" />
+    <p class="sw-eyebrow">// <a href="/autres-projets/" data-i18n="Autres projets">Autres projets</a> · <span>Open source</span></p>
+    <h1 class="sw-title page-title">{l.title}<br><span class="hero-dim" data-i18n={l.accroche}>{l.accroche}</span></h1>
+    <p class="sw-lead" data-i18n={l.intro}>{l.intro}</p>
+    <div class="et-actions">
+      <a href={l.href} class="sw-btn sw-btn--primary" target="_blank" rel="noopener"><span data-i18n="Voir sur GitHub">Voir sur GitHub</span> <span aria-hidden="true">↗</span><span class="sr-only" data-i18n="(nouvel onglet)">(nouvel onglet)</span></a>
+      <a href="#installer" class="sw-btn"><span data-i18n="Installer">Installer</span> <span aria-hidden="true">↓</span></a>
+    </div>
+  </section>
+
+  <img class="et-image" src={l.image} alt={l.imageAlt} data-i18n={l.imageAlt} width="1200" height="630" fetchpriority="high" />
+
+  <dl class="et-faits">
+    <div><dt data-i18n="Licence">Licence</dt><dd>MIT</dd></div>
+    <div><dt data-i18n="Installation">Installation</dt><dd>Docker Compose</dd></div>
+    <div><dt data-i18n="Technique">Technique</dt><dd data-i18n={l.technique}>{l.technique}</dd></div>
+    <div><dt data-i18n="Interface">Interface</dt><dd data-i18n={l.interface}>{l.interface}</dd></div>
+  </dl>
+
+  <section class="et-bloc et-deux">
+    <h2 class="sw-title" data-i18n="Le besoin">Le besoin</h2>
+    <div>{l.besoin.map((t) => <p data-i18n={t}>{t}</p>)}</div>
+  </section>
+
+  <section class="et-bloc et-deux">
+    <h2 class="sw-title" data-i18n="Ce que ça fait">Ce que ça fait</h2>
+    <ul class="et-points">
+      {l.points.map(([titre, texte]) => <li><h3 data-i18n={titre}>{titre}</h3><p data-i18n={texte}>{texte}</p></li>)}
+    </ul>
+  </section>
+
+  <section class="et-bloc">
+    <h2 class="sw-title" data-i18n="En images">En images</h2>
+    <div class="et-captures">
+      {l.captures.map((c) => (
+        <figure>
+          <img src={`/media/img/projets/${c.image}.webp`} alt="" width={c.largeur} height={c.hauteur} loading="lazy" decoding="async" />
+          <figcaption data-i18n={c.legende}>{c.legende}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <section class="et-bloc et-deux">
+    <h2 class="sw-title" id="installer" data-i18n="Installer">Installer</h2>
+    <div>
+      <p data-i18n={l.installer}>{l.installer}</p>
+      <pre class="lo-code" tabindex="0"><code>{l.commandes}</code></pre>
+      <p><a class="sw-link" href={`${l.href}#readme`} target="_blank" rel="noopener"><span data-i18n="Lire le guide complet">Lire le guide complet</span> ↗<span class="sr-only" data-i18n="(nouvel onglet)">(nouvel onglet)</span></a></p>
+    </div>
+  </section>
+
+  <section class="et-bloc et-deux">
+    <h2 class="sw-title" data-i18n="Bon à savoir">Bon à savoir</h2>
+    <div>
+      {l.aSavoir.map((t) => <p data-i18n={t}>{t}</p>)}
+      <p><a class="sw-link" href={suivant.page}><span data-i18n="Projet suivant :">Projet suivant :</span> {suivant.title} →</a></p>
+    </div>
+  </section>
+
+  <aside class="site-ask">
+    <div>
+      <h2 data-i18n="Un bug ou une idée ?">Un bug ou une idée ?</h2>
+      <p data-i18n="Le plus simple est d’ouvrir un ticket dans le dépôt du projet. Pour le reste, écrivez-moi.">Le plus simple est d’ouvrir un ticket dans le dépôt du projet. Pour le reste, écrivez-moi.</p>
+    </div>
+    <a href="/contact/" class="sw-btn sw-btn--accent"><span data-i18n="M'écrire">M'écrire</span> <span aria-hidden="true">→</span></a>
+  </aside>
+
+  <Fragment slot="scripts">
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(ld)} />
+  </Fragment>
+</Layout>

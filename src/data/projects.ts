@@ -1,7 +1,7 @@
 // Projets web présentés sur l'accueil et sur /sites-web/.
 // Une seule source : ajouter un projet ici le fait apparaître aux deux endroits.
 
-export type ProjectStatus = 'client' | 'perso';
+export type ProjectStatus = 'client' | 'perso' | 'libre';
 
 export interface WebProject {
   slug: string;
@@ -13,9 +13,10 @@ export interface WebProject {
   image?: string;
   imageAlt?: string;
   imagePosition?: string;
-  need: string;
+  /** Carte complète seulement (/sites-web/). */
+  need?: string;
   work: string;
-  result: string;
+  result?: string;
   tags: string[];
   href: string;
   /** Page de ce site qui raconte le projet (src/data/etudes.ts). */
@@ -27,6 +28,7 @@ export interface WebProject {
 export const statusLabel: Record<ProjectStatus, string> = {
   client: 'Projet client',
   perso: 'Projet perso',
+  libre: 'Open source',
 };
 
 export const webProjects: WebProject[] = [

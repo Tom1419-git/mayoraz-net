@@ -16,7 +16,10 @@
 - [Website erstellen lassen (Deutsch)](https://mayoraz-net.ch/de/website-erstellen-lassen/): Websites für Geschäfte, Handwerksbetriebe und Vereine in Lausanne und der Westschweiz. Ab CHF 600, erstes Jahr inbegriffen. Betreuung ab dem zweiten Jahr auf Wunsch: CHF 69 pro Jahr. Kostenloser Entwurf. Hosting in der Regel bei Cloudflare, Domainname bei Infomaniak (Schweiz); bestehende Websites und CMS sind möglich. Antwort auf Französisch oder Englisch.
 - [Creazione di siti web (italiano)](https://mayoraz-net.ch/it/creazione-siti-web/): siti web per negozi, artigiani e associazioni a Losanna e nella Svizzera romanda. Da CHF 600, primo anno incluso. Assistenza facoltativa dal secondo anno: CHF 69 all’anno. Bozza gratuita. Hosting di norma da Cloudflare, nome di dominio presso Infomaniak (Svizzera); possibile partire da un sito o da un CMS esistente. Risposta in francese o in inglese.
 - [Projets C#](https://mayoraz-net.ch/projets-csharp/): applications desktop et outils en C#.
-- [Autres projets](https://mayoraz-net.ch/autres-projets/): scripts, outils et expérimentations.
+- [Autres projets](https://mayoraz-net.ch/autres-projets/): logiciels open source, applications pour des clients, outils et projets de l'ETML.
+- [Zikasso](https://mayoraz-net.ch/autres-projets/zikasso/): service de musique personnel posé sur Navidrome : écoute, playlists, comptes, partage, installable sur téléphone. Interface en français et en anglais. Écrit en Rust.
+- [Tikube](https://mayoraz-net.ch/autres-projets/tikube/): création, lancement et sauvegarde de mondes Minecraft Java depuis une page web, avec mods et mise en veille d'un monde vide. Interface en français. Projet non officiel, sans lien avec Mojang ou Microsoft. Écrit en Python.
+- [Infracarnet](https://mayoraz-net.ch/autres-projets/infracarnet/): mémoire d'une infra, pour soi et pour son IA : fiches, journal, tâches et carte dans de simples fichiers texte. Interface en français et en anglais. Écrit en Python.
 - [Builds PC](https://mayoraz-net.ch/builds-pc/): mon PC, choisi pièce par pièce et monté moi-même.
 
 ## Autres langues
@@ -33,6 +36,11 @@ Toutes les pages existent en français, anglais, allemand et italien, chacune à
 
 ## Projets open source
 
+Zikasso, Tikube et Infracarnet sont publics depuis décembre 2026, sous licence MIT, et s'installent avec Docker.
+
+- [Zikasso](https://github.com/Tom1419-git/zikasso): service de musique personnel posé sur Navidrome : écoute, playlists, comptes, partage, installable sur téléphone. Interface en français et en anglais. Écrit en Rust.
+- [Tikube](https://github.com/Tom1419-git/tikube): création, lancement et sauvegarde de mondes Minecraft Java depuis une page web, avec mods et mise en veille d'un monde vide. Interface en français. Projet non officiel, sans lien avec Mojang ou Microsoft. Écrit en Python.
+- [Infracarnet](https://github.com/Tom1419-git/infracarnet): mémoire d'une infra, pour soi et pour son IA : fiches, journal, tâches et carte dans de simples fichiers texte. Interface en français et en anglais. Écrit en Python.
 - [Vektor](https://github.com/Tom1419-git/vektor): assistant d'exploitation IA pour homelab (bot Telegram), actions système en langage naturel avec double confirmation obligatoire (whitelist SSH forced-command), mémoire vectorielle PostgreSQL + pgvector, gestionnaire d'updates Docker, LLM local (Qwen 2.5 14B via Ollama), tests en CI et déploiement continu.
 
 ## Contact

@@ -1,10 +1,12 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import WorkList from '../../components/WorkList.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { logiciels } from '../../data/logiciels';
 
-const description = "Mes autres projets : gestion des tâches et signatures e-mail pour un bureau d'architectes, plateforme pour un cabinet dentaire, outils maison et projets de l'ETML.";
+const description = "Mes autres projets : Zikasso, Tikube et Infracarnet en open source, applications pour des clients, outils maison et projets de l'ETML.";
 
-// 01 — Pour des clients
+// 02 — Pour des clients
 const clients = [
   {
     title: 'Charles Jenny Architecte : gestion des tâches', kind: 'Application web', date: 'Novembre 2026', status: 'EN COURS',
@@ -23,14 +25,8 @@ const clients = [
   },
 ];
 
-// 02 — Mes outils, écrits pour mes propres besoins
+// 03 — Mes outils, écrits pour mes propres besoins
 const tools = [
-  {
-    title: 'Sonora, mon lecteur de musique', kind: 'Application web', date: 'Décembre 2026',
-    text: "Le lecteur de musique de la famille, écrit en Rust par-dessus Navidrome : playlists privées par personne, file d'attente, minuteur, import de fichiers par les membres et lecture sur plusieurs appareils. Connexion par le SSO du homelab, et une version de secours sur le VPS qui prend le relais quand la maison ne répond plus.",
-    tags: [{ label: 'Rust' }, { label: 'Navidrome' }, { label: 'Authentik' }],
-    link: { href: '/homelab/', label: 'Voir le homelab' },
-  },
   {
     title: 'Factures', kind: 'Application web', date: 'Octobre 2026',
     text: "Mon application de facturation : devis, factures et QR-factures suisses en PDF, abonnements annuels facturés automatiquement, rappels de paiement à 15 et 30 jours et sauvegarde quotidienne de la base. Connexion par passkey ou double authentification, hébergée dans un conteneur du homelab.",
@@ -43,7 +39,7 @@ const tools = [
   },
 ];
 
-// 03 — Formation ETML : projets tirés de mes contrats pm2etml (mandats), du plus récent au plus ancien
+// 04 — Formation ETML : projets tirés de mes contrats pm2etml (mandats), du plus récent au plus ancien
 const etml = [
   {
     title: 'Mini cloud privé avec K3s', kind: 'Cloud', date: 'Décembre 2026',
@@ -133,13 +129,26 @@ const etml = [
   <section class="sw-section page-intro">
     <p class="sw-eyebrow">// <span data-i18n="Autres projets">Autres projets</span></p>
     <h1 class="sw-title page-title" data-i18n-html="Ce que je fais<br><span class='hero-dim'>à côté des sites.</span>">Ce que je fais<br><span class="hero-dim">à côté des sites.</span></h1>
-    <p class="sw-lead" data-i18n="Des applications pour des clients, des outils que j'ai écrits pour mes propres besoins, et les projets de ma formation à l'ETML.">Des applications pour des clients, des outils que j'ai écrits pour mes propres besoins, et les projets de ma formation à l'ETML.</p>
+    <p class="sw-lead" data-i18n="Des logiciels open source, des applications pour des clients, des outils que j'ai écrits pour mes propres besoins, et les projets de ma formation à l'ETML.">Des logiciels open source, des applications pour des clients, des outils que j'ai écrits pour mes propres besoins, et les projets de ma formation à l'ETML.</p>
+  </section>
+
+  <section class="sw-section" aria-labelledby="open-source">
+    <div class="sw-head">
+      <div>
+        <p class="sw-eyebrow">01 — Open source</p>
+        <h2 class="sw-title" id="open-source" data-i18n="À installer chez vous">À installer chez vous</h2>
+        <p class="sw-lead" data-i18n="Trois projets libres, sous licence MIT, à lancer avec Docker.">Trois projets libres, sous licence MIT, à lancer avec Docker.</p>
+      </div>
+    </div>
+    <div class="project-grid">
+      {logiciels.map((l) => <ProjectCard project={l} />)}
+    </div>
   </section>
 
   <section class="sw-section sw-band" aria-labelledby="clients-title">
     <div class="sw-head">
       <div>
-        <p class="sw-eyebrow">01 — <span data-i18n="Clients">Clients</span></p>
+        <p class="sw-eyebrow">02 — <span data-i18n="Clients">Clients</span></p>
         <h2 class="sw-title" id="clients-title" data-i18n="Pour des clients">Pour des clients</h2>
       </div>
     </div>
@@ -149,7 +158,7 @@ const etml = [
   <section class="sw-section" aria-labelledby="tools-title">
     <div class="sw-head">
       <div>
-        <p class="sw-eyebrow">02 — <span data-i18n="Outils maison">Outils maison</span></p>
+        <p class="sw-eyebrow">03 — <span data-i18n="Outils maison">Outils maison</span></p>
         <h2 class="sw-title" id="tools-title" data-i18n="Écrits pour mes besoins">Écrits pour mes besoins</h2>
       </div>
     </div>
@@ -159,7 +168,7 @@ const etml = [
   <section class="sw-section sw-band" aria-labelledby="etml-title">
     <div class="sw-head">
       <div>
-        <p class="sw-eyebrow">03 — <span data-i18n="Formation">Formation</span></p>
+        <p class="sw-eyebrow">04 — <span data-i18n="Formation">Formation</span></p>
         <h2 class="sw-title" id="etml-title" data-i18n="Projets de l'ETML">Projets de l'ETML</h2>
       </div>
     </div>

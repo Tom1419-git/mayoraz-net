@@ -21,6 +21,7 @@ Portfolio d'un apprenti informaticien à Lausanne : sites web, homelab et PC mon
 | Section | Contenu |
 |---|---|
 | **Projets** | Les sites réalisés pour des commerces de la région (Garage Darbellay, Bionimaux), chacun avec sa page, et ce portfolio |
+| **Open source** | [Zikasso](https://github.com/Tom1419-git/zikasso), [Tikube](https://github.com/Tom1419-git/tikube) et [Infracarnet](https://github.com/Tom1419-git/infracarnet), chacun avec sa page |
 | **Parcours** | Mes projets au fil du temps, dessinés comme un plan de réseau |
 | **Homelab** | Mon infrastructure perso : Proxmox, Docker, connexion unique Authentik, Grafana, alertes Telegram |
 | **Builds PC** | Ma machine, montée et testée pièce par pièce |
@@ -91,12 +92,14 @@ src/
 ├── components/
 │   ├── home/              # Sections de l'accueil, dont le plan du parcours
 │   ├── Etude.astro        # Page d'un projet client
+│   ├── Logiciel.astro     # Page d'un logiciel open source
 │   ├── Offre.astro        # Page d'offre, commune aux quatre langues
 │   ├── ProjectCard.astro  # Carte projet (accueil, /sites-web/ et page d'offre)
 │   └── SiteCover.astro    # Couverture « mini-site » de la carte du portfolio
 ├── data/
 │   ├── projects.ts        # Projets web : une seule source pour tout le site
 │   ├── etudes.ts          # Textes des pages de projet client
+│   ├── logiciels.ts       # Logiciels open source : cartes et pages
 │   ├── parcours.ts        # Arrêts du plan
 │   ├── adresses.mjs       # Adresse de chaque page dans chaque langue
 │   └── langues/           # Traductions
@@ -114,6 +117,8 @@ scripts/
 ```
 
 Pour ajouter un site client : une entrée dans `projects.ts`, ses textes dans `etudes.ts`, une page dans `src/pages/sites-web/`, ses adresses dans `adresses.mjs` et `_redirects`, ses traductions et ses images.
+
+Pour ajouter un logiciel open source : une entrée dans `logiciels.ts`, une page dans `src/pages/autres-projets/`, puis les mêmes étapes. Une capture en `-fr` a sa jumelle en `-en`, servie aux autres langues.
 
 ## Ce qui ne vit pas ici
 

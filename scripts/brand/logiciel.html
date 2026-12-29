@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<!-- Capture et logo d'un logiciel open source, sans texte ajouté. Rendue par generate.mjs :
+     logiciel.html?nom=zikasso&capture=<capture>  -->
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body { position: relative; }
+  img { position: absolute; display: block; }
+  .zikasso { background: #1d1426; }
+  .zikasso .capture { width: 1008px; left: 192px; top: 0; }
+  .zikasso .logo { width: 128px; left: 64px; top: 251px; }
+  .tikube { background: linear-gradient(#ffc09a, #ffe9d3); }
+  .tikube::before { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 62px; background: #7a3b28; border-top: 12px solid #2f8f6b; }
+  .tikube .capture { width: 860px; left: 262px; top: 56px; border-radius: 16px; box-shadow: 0 24px 60px #0006; }
+  .tikube .logo { width: 140px; left: 72px; bottom: 56px; }
+  .infracarnet { background: #2456c7; }
+  .infracarnet .capture { width: 860px; left: 262px; top: 44px; }
+  .infracarnet .logo { width: 132px; left: 68px; top: 249px; padding: 18px; border-radius: 30px; background: #f5f7fc; }
+</style>
+</head>
+<body>
+  <script>
+    const q = new URLSearchParams(location.search);
+    const images = '../../public/media/img/projets/';
+    document.body.className = q.get('nom');
+    document.body.insertAdjacentHTML('beforeend', `<img class="capture" src="${images}${q.get('capture')}.webp"><img class="logo" src="${images}${q.get('nom')}-logo.svg">`);
+  </script>
+</body>
+</html>
