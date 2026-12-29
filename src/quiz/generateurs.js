@@ -122,7 +122,7 @@ export const GENERATEURS = {
     },
     cron(h) {
         const hh = h.entier(1, 11);
-        const mm = h.parmi([5, 15, 20, 30, 45]);
+        const mm = h.parmi([15, 20, 30, 45, 50]);
         const v = { t: `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`, l: `${mm} ${hh} * * *` };
         return { v, b: v.l, m: h.melanger([`${hh} ${mm} * * *`, `* * ${hh} ${mm} *`, `*/${mm} ${hh} * * *`]) };
     },

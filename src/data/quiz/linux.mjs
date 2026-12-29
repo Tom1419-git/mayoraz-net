@@ -34,7 +34,7 @@ export default [
     { id: 'l-img-raid1', n: 1, f: 'image', img: 'raid1', g: 'raid',
         alt: ['Deux disques contenant chacun les blocs A1, A2 et A3.', 'Two disks, each holding blocks A1, A2 and A3.', 'Zwei Festplatten, beide mit den Blöcken A1, A2 und A3.', 'Due dischi, ciascuno con i blocchi A1, A2 e A3.'],
         q: ['Un de ces deux disques tombe en panne. Que perd-on ?', 'One of these two disks fails. What do you lose?', 'Eine dieser beiden Festplatten fällt aus. Was geht verloren?', 'Uno di questi due dischi si guasta. Che cosa si perde?'],
-        b: ['Aucune donnée', 'No data', 'Keine Daten', 'Nessun dato'],
+        b: ['Aucune donnée', 'No data at all', 'Keine Daten', 'Nessun dato'],
         m: [['La moitié des données', 'Half of the data', 'Die Hälfte der Daten', 'Metà dei dati'], ['Toutes les données', 'All of the data', 'Alle Daten', 'Tutti i dati'], ['Le dernier bloc', 'The last block', 'Den letzten Block', 'L\'ultimo blocco']],
         e: ['C\'est un miroir, le RAID 1. Attention, il ne remplace pas une sauvegarde : un fichier effacé l\'est sur les deux.', 'This is a mirror, RAID 1. It does not replace a backup: a deleted file is gone from both.', 'Das ist eine Spiegelung, RAID 1. Sie ersetzt kein Backup: Eine gelöschte Datei fehlt auf beiden.', 'È un mirror, il RAID 1. Non sostituisce un backup: un file cancellato sparisce da entrambi.'] },
     { id: 'l-chemin', n: 1, f: 'ordre',

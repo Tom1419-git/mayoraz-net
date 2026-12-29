@@ -26,7 +26,7 @@ Portfolio d'un apprenti informaticien à Lausanne : sites web, homelab et PC mon
 | **Homelab** | Mon infrastructure perso : Proxmox, Docker, connexion unique Authentik, Grafana, alertes Telegram |
 | **Builds PC** | Ma machine, montée et testée pièce par pièce |
 | **Tutoriels** | Notes et snippets tirés du homelab (Docker, n8n, stack *arr) |
-| **Bonus** | Quiz IT, jeu T-Rex, terminal caché (`Shift + F10`), API CV (`/api/cv.json`) |
+| **Bonus** | Quiz Tech (`src/quiz`, `src/data/quiz`), jeu T-Rex, terminal caché (`Shift + F10`), API CV (`/api/cv.json`) |
 
 Tout le site existe en **français, anglais, allemand et italien**, chaque langue à ses propres adresses.
 

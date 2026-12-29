@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/postbuild.mjs",
+    "build": "node scripts/verifier-quiz.mjs && astro build && node scripts/postbuild.mjs",
     "verifier": "node scripts/verifier-textes.mjs",
     "preview": "astro preview",
     "astro": "astro"
