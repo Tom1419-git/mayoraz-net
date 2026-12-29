@@ -1,100 +1,92 @@
 ---
 import { buildHash } from '../../lib/build';
-import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
+
+const modes = [
+  { id: 'rapide', nom: 'Rapide', texte: '10 questions, la difficulté suit vos réponses.' },
+  { id: 'complet', nom: 'Complet', texte: '20 questions, pour faire le tour des huit thèmes.' },
+  { id: 'defi', nom: 'Défi du jour', texte: '10 questions, les mêmes pour tout le monde. Un essai compté par jour.' },
+];
+const regles = [
+  'Une question difficile rapporte deux fois plus qu\'une facile. La justesse compte pour 850 points sur 1000.',
+  'La prime de vitesse compte pour 100 points. Elle reste entière tant que vous prenez un temps normal pour lire et réfléchir, puis elle baisse doucement.',
+  'Les bonnes réponses qui s\'enchaînent rapportent jusqu\'à 50 points.',
+  'Une réponse en partie juste rapporte sa part. Avec un indice, la question rapporte la moitié.',
+  'Deux bonnes réponses de suite, les questions se corsent. Une erreur, elles redeviennent plus simples. Le défi du jour, lui, ne s\'adapte pas.',
+  'Une partie sans faute vaut 1000 points dans tous les modes.',
+];
 ---
 
-<Layout title="Quiz Tech — Thomas Mayoraz" description="Quiz informatique de Thomas Mayoraz : 15 questions sur la programmation, la sécurité, le matériel et les technologies web. Testez vos connaissances." cssFile="/media/css/jeu.css">
+<Layout title="Quiz Tech — Thomas Mayoraz" description="Quiz informatique gratuit : plus de 250 questions sur le matériel, le réseau, la sécurité, le web, le code, Linux et l'IA. Trois niveaux et un défi chaque jour." cssFile="/media/css/jeu.css">
   <section class="sw-section page-intro game-intro">
     <p class="sw-eyebrow">// <span data-i18n="Jeu">Jeu</span></p>
     <h1 class="sw-title page-title"><span data-i18n="Quiz Tech">Quiz Tech</span><br><span class="hero-dim" data-i18n="Testez vos connaissances informatiques">Testez vos connaissances informatiques</span></h1>
     <p class="game-links"><a class="sw-link" href="/jeu-trex/"><span data-i18n="Vous préférez jouer ? Essayez T-Rex">Vous préférez jouer ? Essayez T-Rex</span> →</a></p>
   </section>
 
-        <div id="intro-container" class="intro-box">
-    <h2 data-i18n="Prêt pour le défi ?">Prêt pour le défi ?</h2>
-    <p data-i18n="15 questions techniques tirées au hasard, et un classement face à des joueurs 100 % inventés.">15 questions techniques tirées au hasard, et un classement face à des joueurs 100 % inventés.</p>
-    <input type="text" id="pseudo-input" class="pseudo-input" placeholder="Entrez votre pseudo..." data-i18n-placeholder="Entrez votre pseudo..." maxlength="15" aria-label="Votre pseudo" data-i18n-aria="Votre pseudo">
-    <br>
-    <button id="start-quiz-btn" class="btn-primary start-quiz-btn" data-i18n="Commencer le Quiz">Commencer le Quiz</button>
-</div>
-
-<div id="quiz-container" style="display: none;">
-    <h2 data-i18n="Quiz Tech : Testez Vos Connaissances Informatiques">Quiz Tech : Testez Vos Connaissances Informatiques</h2>
-    <div id="progress">Question 1/15</div>
-    <div class="question" id="question-text" data-i18n="Chargement des questions...">Chargement des questions...</div>
-    <div class="options-container" id="options-container"></div>
-    <div id="feedback"></div>
-    <button id="next-btn" data-i18n="Suivant">Suivant</button>
-    
-    <div id="results">
-        <div id="score"></div>
-        <div id="rank"></div>
-        <div id="comment"></div>
-        <button id="show-answers-btn" data-i18n="Afficher les réponses">Afficher les réponses</button>
-        <button id="restart-btn" data-i18n="Recommencer le quiz">Recommencer le quiz</button>
-    </div>
-
-    
-    <div id="leaderboard-container" class="leaderboard-box" style="display: none;">
-        <h2 data-i18n="🏆 Classement">🏆 Classement</h2>
-        <table class="leaderboard-table">
-            <thead>
-                <tr>
-                    <th data-i18n="Rang">Rang</th>
-                    <th data-i18n="Pseudo">Pseudo</th>
-                    <th data-i18n="Score">Score</th>
-                </tr>
-            </thead>
-            <tbody id="leaderboard-body">
-            </tbody>
-        </table>
-        <p class="leaderboard-footer" data-i18n="Les autres joueurs sont inventés. Votre score, lui, est bien réel.">Les autres joueurs sont inventés. Votre score, lui, est bien réel.</p>
-    </div>
-
-    <div id="all-answers"></div>
-</div>
-
-    <aside class="site-ask">
-      <div>
-        <h2 data-i18n="Un projet ou un défi tech ?">Un projet ou un défi tech ?</h2>
-        <p data-i18n="Une question vous a fait tiquer, ou vous voulez en proposer une : écrivez-moi.">Une question vous a fait tiquer, ou vous voulez en proposer une : écrivez-moi.</p>
+  <div id="quiz" class="qz" data-banque={`/media/quiz/LANGUE.json?v=${buildHash}`}>
+    <section id="quiz-accueil">
+      <h2 data-i18n="Choisissez votre partie">Choisissez votre partie</h2>
+      <p class="qz-intro" data-i18n="Plus de 250 questions, huit thèmes, trois niveaux et des formes variées : images, code à corriger, paires, éléments à remettre dans l'ordre.">Plus de 250 questions, huit thèmes, trois niveaux et des formes variées : images, code à corriger, paires, éléments à remettre dans l'ordre.</p>
+      <div class="qz-modes">
+        {modes.map((m) => (
+          <button type="button" class="qz-mode" data-mode={m.id}>
+            <strong data-i18n={m.nom}>{m.nom}</strong>
+            <span data-i18n={m.texte}>{m.texte}</span>
+            <span class="qz-mode-info"></span>
+          </button>
+        ))}
       </div>
-      <a class="sw-btn sw-btn--accent" href="/contact/"><span data-i18n="M'écrire">M'écrire</span> →</a>
-    </aside>
-    
-    <Fragment slot="scripts">
-        <script type="application/ld+json" is:inline>
-    {
-        "@context": "https://schema.org",
-        "@type": "Quiz",
-        "name": "Quiz Tech - Connaissances Informatiques",
-        "description": "Questionnaire interactif testant les connaissances en informatique, programmation et technologies web",
-        "url": "https://mayoraz-net.ch/jeu/",
-        "author": {
-            "@type": "Person",
-            "name": "Thomas Mayoraz",
-            "jobTitle": "Apprenti Informatique",
-            "worksFor": {
-                "@type": "Organization",
-                "name": "ETML Lausanne"
-            }
-        },
-        "educationalLevel": "Intermediate",
-        "hasPart": {
-            "@type": "Question",
-            "name": "Question sur les technologies informatiques",
-            "question": "Qu'est-ce qu'une variable en programmation ?",
-            "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Un conteneur pour stocker des données"
-            }
-        },
-        "datePublished": "2025-01-01",
-        "timeRequired": "PT10M"
-    }
-    </script>
+      <p id="quiz-etat" class="qz-etat" role="status"></p>
+      <div class="qz-reglages">
+        <p class="qz-champ">
+          <label for="quiz-pseudo" data-i18n="Pseudo (facultatif)">Pseudo (facultatif)</label>
+          <input type="text" id="quiz-pseudo" maxlength="15" autocomplete="nickname" autocapitalize="none" spellcheck="false">
+        </p>
+        <p class="qz-coche">
+          <input type="checkbox" id="quiz-sans-chrono">
+          <label for="quiz-sans-chrono" data-i18n="Jouer sans chrono : la vitesse ne compte plus, le score reste sur 1000.">Jouer sans chrono : la vitesse ne compte plus, le score reste sur 1000.</label>
+        </p>
+      </div>
+      <details class="qz-regles">
+        <summary data-i18n="Comment sont comptés les points">Comment sont comptés les points</summary>
+        <ul>{regles.map((r) => <li data-i18n={r}>{r}</li>)}</ul>
+      </details>
+      <p class="qz-note"><span data-i18n="Pseudo, records et questions déjà vues restent sur cet appareil. Rien n'est envoyé.">Pseudo, records et questions déjà vues restent sur cet appareil. Rien n'est envoyé.</span> <button type="button" class="qz-lien" id="quiz-effacer" hidden data-i18n="Tout effacer">Tout effacer</button></p>
+      <noscript><p data-i18n="Le quiz a besoin de JavaScript pour fonctionner.">Le quiz a besoin de JavaScript pour fonctionner.</p></noscript>
+    </section>
+    <div id="quiz-jeu" hidden></div>
+  </div>
 
-<script is:inline src={`/media/js/quiz.js?v=${buildHash}`} defer></script>
-    </Fragment>
+  <aside class="site-ask">
+    <div>
+      <h2 data-i18n="Un projet ou un défi tech ?">Un projet ou un défi tech ?</h2>
+      <p data-i18n="Une question vous a fait tiquer, ou vous voulez en proposer une : écrivez-moi.">Une question vous a fait tiquer, ou vous voulez en proposer une : écrivez-moi.</p>
+    </div>
+    <a class="sw-btn sw-btn--accent" href="/contact/"><span data-i18n="M'écrire">M'écrire</span> →</a>
+  </aside>
+
+  <script>
+    import '../../quiz/page.js';
+  </script>
+
+  <Fragment slot="scripts">
+    <script type="application/ld+json" is:inline set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Quiz',
+      name: 'Quiz Tech - Connaissances Informatiques',
+      description: "Quiz informatique gratuit : plus de 250 questions sur le matériel, le réseau, la sécurité, le web, le code, Linux et l'IA. Trois niveaux et un défi chaque jour.",
+      url: 'https://mayoraz-net.ch/jeu/',
+      inLanguage: 'fr',
+      isAccessibleForFree: true,
+      author: { '@id': 'https://mayoraz-net.ch/#person' },
+      about: ['Matériel', 'Réseau', 'Sécurité', 'Web', 'Code', 'Linux et homelab', 'Intelligence artificielle', 'Culture geek'].map((name) => ({ '@type': 'Thing', name })),
+      hasPart: {
+        '@type': 'Question',
+        name: 'À quoi sert le DNS ?',
+        acceptedAnswer: { '@type': 'Answer', text: "Trouver l'adresse IP qui correspond à un nom" },
+      },
+      timeRequired: 'PT5M',
+    })} />
+  </Fragment>
 </Layout>
