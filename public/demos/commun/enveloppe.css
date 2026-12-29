@@ -9,3 +9,6 @@ body { display: flex; flex-direction: column; height: 100dvh; background: #14161
 #barre option { color: #111; background: #fff; }
 #cadre { flex: 1; width: 100%; min-height: 0; border: 0; background: #fff; }
 @media (max-width: 600px) { #barre { gap: 8px; padding-inline: 8px; font-size: 12.5px; } #t-retour { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+
+/* Même passage d'une page à l'autre que le reste du site. */
+@view-transition { navigation: auto; }
