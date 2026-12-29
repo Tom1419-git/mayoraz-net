@@ -136,7 +136,7 @@ const deux = (n: number) => String(n).padStart(2, '0');
 
     /** Le bouton « retour en haut » du site s'efface tant que le trajet est à l'écran. */
     private degager() {
-      if (choisi === this) document.documentElement.classList.toggle('trajet-ouvert', this.visible && this.temps >= 0 && !calme.matches);
+      if (choisi === this) document.documentElement.classList.toggle('trajet-ouvert', this.visible && !calme.matches);
     }
 
     private montrer() {
@@ -193,7 +193,6 @@ const deux = (n: number) => String(n).padStart(2, '0');
       this.cadre.classList.toggle('roule', reste > 0);
       if (i === this.etape) return;
       this.etape = i;
-      this.degager();
       this.cadre.style.setProperty('--vu', String(parti ? i / (this.etapes.length - 1) : 0));
       this.etapes.forEach((e, j) => {
         e.classList.toggle('est-faite', j <= i);
