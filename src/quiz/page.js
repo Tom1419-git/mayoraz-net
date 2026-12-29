@@ -63,7 +63,7 @@ function demarrer() {
             const best = m.records[mode]?.[0]?.s;
             const defi = mode === 'defi' && m.defi?.jour === jourSuisse() ? m.defi : null;
             if (defi?.score !== undefined) info.textContent = t('Fait aujourd\'hui : {s} sur 1000', { s: defi.score });
-            else if (defi?.reponses.length) info.textContent = t('En cours : question {n} sur {total}', { n: defi.reponses.length + 1, total: MODES.defi.n });
+            else if (defi?.reponses.length) info.textContent = t('En cours : question {n} sur {total}', { n: Math.min(defi.reponses.length + 1, MODES.defi.n), total: MODES.defi.n });
             else info.textContent = best === undefined ? '' : t('Votre record : {s} sur 1000', { s: best });
         }
         oublier.hidden = !m.pseudo && !Object.keys(m.records).length && !m.vues.length && !m.defi;
@@ -170,8 +170,11 @@ function demarrer() {
                 el('p', {}, riche(p.e)));
             valider.textContent = partie.finie() ? t('Voir le bilan') : t('Question suivante');
             valider.focus({ preventScroll: true });
-            const bas = form.getBoundingClientRect().bottom;
-            if (bas > innerHeight) scrollBy({ top: Math.min(bas - innerHeight + 16, retour.getBoundingClientRect().top - 90), behavior: doux() });
+            // Montrer le bouton sans couper le titre ; si tout ne tient pas, la correction passe avant.
+            const haut = (e) => e.getBoundingClientRect().top - 72 - jeu.firstElementChild.offsetHeight;
+            const manque = form.getBoundingClientRect().bottom + 16 - innerHeight;
+            const tient = valider.getBoundingClientRect().bottom + 8 - innerHeight <= haut(titre);
+            if (manque > 0) scrollBy({ top: Math.min(manque, Math.max(0, haut(tient ? titre : retour))), behavior: doux() });
         }
 
         const form = el('form', { class: 'qz-carte', 'aria-labelledby': 'qz-titre', onsubmit(e) {
@@ -199,7 +202,7 @@ function demarrer() {
             el('div', { class: 'qz-avance', 'aria-hidden': 'true' }, avance),
             form);
         titre.focus({ preventScroll: true });
-        if (zone.getBoundingClientRect().top < 0) enHaut();
+        if (zone.getBoundingClientRect().top < 84) enHaut();
     }
 
     function bilan(partie, compte) {
