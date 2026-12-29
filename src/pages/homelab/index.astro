@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import Trajets from '../../components/Trajets.astro';
 
 const description = "Mon homelab, exploité comme une petite infra de production : Proxmox et une vingtaine de conteneurs, VPS, NetBird, SSO Authentik, sauvegardes chiffrées et testées.";
 
@@ -50,15 +51,6 @@ const services = [
   { k: 'Outils', title: 'Le quotidien', public: ['tikube', '→ Tikube, le panneau de jeu à installer chez vous'],
     text: "Un portail d'accueil unique avec l'état des services, une facturation maison, des automatisations n8n, l'assistant Vektor et une interface de gestion de serveur de jeu.",
     tags: ['Portail', 'n8n', 'Vektor'] },
-];
-
-// Chaîne média : chaque étape du schéma. `side` = étape parallèle sur la même ligne.
-const pipeline = [
-  { n: '01', role: 'Demande', name: 'Jellyseerr', note: "On choisit un film ou une série, depuis le canapé." },
-  { n: '02', role: 'Recherche', name: 'Sonarr · Radarr', note: "Ils trouvent la bonne version selon des profils de qualité.",
-    side: { role: 'Indexeurs', name: 'Prowlarr', note: "Un seul endroit pour gérer toutes les sources." } },
-  { n: '03', role: 'Préparation', name: 'ffmpeg · Bazarr', note: "Pistes audio inutiles retirées, sous-titres récupérés et nettoyés, tout seuls." },
-  { n: '04', role: 'Lecture', name: 'Jellyfin', note: "Sur la télé, le téléphone ou le navigateur, derrière le SSO.", end: true },
 ];
 
 const failover = [
@@ -125,42 +117,18 @@ const tech = ['Proxmox', 'LXC', 'Docker', 'Caddy', 'Cloudflare', 'NetBird', 'Wir
     </div>
   </section>
 
-  <!-- 01 — Chemin d'un visiteur -->
+  <!-- 01 — Trajets animés : un film, un service, la nuit -->
   <section class="sw-section sw-band" aria-labelledby="arch-title">
     <div class="sw-head">
       <div>
         <p class="sw-eyebrow">01 — <span data-i18n="Architecture">Architecture</span></p>
-        <h2 class="sw-title" id="arch-title" data-i18n="Le chemin d'un visiteur">Le chemin d'un visiteur</h2>
+        <h2 class="sw-title" id="arch-title" data-i18n="Par où ça passe">Par où ça passe</h2>
+        <p class="tj-intro" data-i18n="On demande un film, on ouvre un service, la nuit tombe : voici ce qui se passe derrière. C'est une démonstration, rien n'est lancé pour de vrai.">On demande un film, on ouvre un service, la nuit tombe : voici ce qui se passe derrière. C'est une démonstration, rien n'est lancé pour de vrai.</p>
       </div>
     </div>
 
-    <ol class="arch">
-      <li class="arch-node">
-        <span class="arch-k">Internet</span>
-        <strong data-i18n="Visiteur">Visiteur</strong>
-        <span class="arch-d">https://…mayoraz-net.ch</span>
-      </li>
-      <li class="arch-node">
-        <span class="arch-k">DNS · proxy</span>
-        <strong>Cloudflare</strong>
-        <span class="arch-d" data-i18n="Certificats, limitation de débit">Certificats, limitation de débit</span>
-      </li>
-      <li class="arch-node">
-        <span class="arch-k" data-i18n="VPS en Suisse">VPS en Suisse</span>
-        <strong>Caddy</strong>
-        <span class="arch-d">SSO Authentik · CrowdSec</span>
-      </li>
-      <li class="arch-node arch-node--tunnel">
-        <span class="arch-k">WireGuard</span>
-        <strong data-i18n="Tunnel NetBird">Tunnel NetBird</strong>
-        <span class="arch-d" data-i18n="Réseau privé maillé">Réseau privé maillé</span>
-      </li>
-      <li class="arch-node arch-node--home">
-        <span class="arch-k" data-i18n="Maison">Maison</span>
-        <strong>Proxmox VE</strong>
-        <span class="arch-d" data-i18n="~20 conteneurs LXC">~20 conteneurs LXC</span>
-      </li>
-    </ol>
+    <Trajets />
+
     <div class="arch-notes">
       <p><span class="arch-sym" aria-hidden="true">↺</span><span data-i18n="Si la maison ne répond plus, le VPS démarre ses conteneurs de secours. Le SSO, lui, y tourne en permanence.">Si la maison ne répond plus, le VPS démarre ses conteneurs de secours. Le SSO, lui, y tourne en permanence.</span></p>
       <p><span class="arch-sym" aria-hidden="true">→</span><a class="sw-link" href="/tutoriels/#exposer-sans-port"><span data-i18n="Comment je publie un service sans ouvrir de port, pas à pas">Comment je publie un service sans ouvrir de port, pas à pas</span></a></p>
@@ -188,32 +156,6 @@ const tech = ['Proxmox', 'LXC', 'Docker', 'Caddy', 'Cloudflare', 'NetBird', 'Wir
         </li>
       ))}
     </ul>
-
-    <h3 class="flow-title" data-i18n="La chaîne média, de la demande au film">La chaîne média, de la demande au film</h3>
-    <ol class="flow">
-      {pipeline.map((s) => (
-        <li class:list={['flow-step', { 'flow-step--end': s.end, 'flow-step--split': s.side }]}>
-          <span class="flow-n">{s.n}</span>
-          <div class="flow-cards">
-            <div class="flow-card">
-              <span class="flow-role" data-i18n={s.role}>{s.role}</span>
-              <strong>{s.name}</strong>
-              <p data-i18n={s.note}>{s.note}</p>
-            </div>
-            {s.side && (
-              <>
-                <span class="flow-swap" aria-hidden="true">⇄</span>
-                <div class="flow-card">
-                  <span class="flow-role" data-i18n={s.side.role}>{s.side.role}</span>
-                  <strong>{s.side.name}</strong>
-                  <p data-i18n={s.side.note}>{s.side.note}</p>
-                </div>
-              </>
-            )}
-          </div>
-        </li>
-      ))}
-    </ol>
   </section>
 
   <!-- 03 — Haute disponibilité -->

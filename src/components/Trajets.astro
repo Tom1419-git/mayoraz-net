@@ -1,0 +1,229 @@
+---
+// Plan animé de l'infra : une ligne passe de lieu en lieu, une lumière la suit.
+// Sans JavaScript ou avec « réduire les animations » : une liste complète, tout est écrit.
+import { trajets } from '../data/trajets';
+import { icones, affiches } from '../data/trajets-icones';
+
+const deux = (n: number) => String(n).padStart(2, '0');
+---
+<div class="tj" id="trajets">
+  <script is:inline>
+    document.getElementById('trajets').dataset.mode = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'liste' : 'carte';
+  </script>
+
+  <div class="tj-choix" role="group" aria-labelledby="arch-title">
+    {trajets.map((t, i) => (
+      <button type="button" class="sw-btn tj-choisir" data-trajet={t.id} aria-pressed={i === 0 ? 'true' : 'false'}>
+        <svg class="tj-etat" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path class="e-lire" d="M3.5 1.500v13l10-6.500z"/><path class="e-pause" d="M3 2h3.500v12H3zM9.5 2H13v12H9.500z"/><path class="e-revoir" d="M8 2.500a5.5 5.5 0 1 0 5.5 5.500h-2A3.5 3.5 0 1 1 8 4.500V7l4-3.500L8 0z"/></svg>
+        <span data-i18n={t.bouton}>{t.bouton}</span>
+      </button>
+    ))}
+  </div>
+
+  {trajets.map((t, i) => (
+    <div class:list={['tj-cadre', { 'est-choisi': i === 0 }]} data-trajet={t.id} style={`--n:${t.etapes.length}`}>
+      <div class="tj-carte">
+        <div class="tj-lieux" aria-hidden="true">
+          {t.lieux.map((l) => <div class="tj-lieu"><span data-i18n={l}>{l}</span></div>)}
+        </div>
+        <svg class="tj-ligne" aria-hidden="true"><path class="l-fond" /><path class="l-halo" /><path class="l-vive" /><g class="l-point"><circle r="13" /><circle r="5.5" /></g></svg>
+        <ol class="tj-etapes">
+          {t.etapes.map((e, j) => (
+            <li class="tj-etape" style={`--i:${j + 1};--l:${e.lieu + 1}`}>
+              <button type="button" class="tj-arret" aria-describedby={`tj-${t.id}-${j + 1}`}>
+                <span class="tj-icone"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" set:html={icones[e.icone]} /></span>
+                <span class="tj-nom">
+                  <strong data-i18n={e.nom}>{e.nom}</strong>
+                  <span class="tj-role"><span data-i18n={e.role}>{e.role}</span><span class="tj-ou"><i> · </i><span data-i18n={t.lieux[e.lieu]}>{t.lieux[e.lieu]}</span></span></span>
+                </span>
+              </button>
+              <div class="tj-texte" id={`tj-${t.id}-${j + 1}`}>
+                <span class="tj-no" aria-hidden="true">{deux(j + 1)}<i>/{deux(t.etapes.length)}</i></span>
+                <p data-i18n={e.texte}>{e.texte}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div class="tj-bas">
+        <p class="tj-invite" data-i18n="Lancez le trajet et suivez la lumière. Vous pouvez aussi toucher une étape.">Lancez le trajet et suivez la lumière. Vous pouvez aussi toucher une étape.</p>
+        <button type="button" class="tj-affiche">
+          <svg viewBox="0 0 120 160" aria-hidden="true" set:html={affiches[t.id]} />
+          <svg class="a-couleur" viewBox="0 0 120 160" aria-hidden="true" set:html={affiches[t.id]} />
+          <svg class="tj-etat" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path class="e-lire" d="M3.5 1.500v13l10-6.500z"/><path class="e-pause" d="M3 2h3.500v12H3zM9.5 2H13v12H9.500z"/><path class="e-revoir" d="M8 2.500a5.5 5.5 0 1 0 5.5 5.500h-2A3.5 3.5 0 1 1 8 4.500V7l4-3.500L8 0z"/></svg>
+          <span class="sr-only e-lire" data-i18n="Lancer le trajet">Lancer le trajet</span>
+          <span class="sr-only e-pause" data-i18n="Mettre en pause">Mettre en pause</span>
+          <span class="sr-only e-revoir" data-i18n="Revoir le trajet">Revoir le trajet</span>
+        </button>
+      </div>
+    </div>
+  ))}
+  <p class="sr-only" role="status"></p>
+</div>
+
+<script>
+  const racine = document.getElementById('trajets') as HTMLElement;
+  const calme = matchMedia('(prefers-reduced-motion: reduce)');
+  const statut = racine.querySelector('[role=status]') as HTMLElement;
+  const ROULE = 800; // ms entre deux étapes
+  const LIT = 2300;  // ms pour lire une étape
+
+  type P = { x: number; y: number };
+  const doux = (x: number) => (x < 0.5 ? 2 * x * x : 1 - (2 - 2 * x) ** 2 / 2);
+
+  /** Tracé d'une étape à la suivante : tout droit, ou un changement de lieu en deux virages. */
+  function troncon(a: P, b: P, couche: boolean, demi: number) {
+    if (couche ? a.y === b.y : a.x === b.x) return `L${b.x} ${b.y}`;
+    if (couche) {
+      const x = b.x - demi - 16;
+      const s = Math.sign(b.y - a.y) * 12;
+      return `L${x - 12} ${a.y}Q${x} ${a.y} ${x} ${a.y + s}L${x} ${b.y - s}Q${x} ${b.y} ${x + 12} ${b.y}L${b.x} ${b.y}`;
+    }
+    const y = (a.y + b.y) / 2;
+    const r = Math.min(8, y - a.y);
+    const s = Math.sign(b.x - a.x) * r;
+    return `L${a.x} ${y - r}Q${a.x} ${y} ${a.x + s} ${y}L${b.x - s} ${y}Q${b.x} ${y} ${b.x} ${y + r}L${b.x} ${b.y}`;
+  }
+
+  let choisi: Plan;
+
+  class Plan {
+    temps = -1; // -1 : pas encore lancé
+    joue = false;
+    visible = true;
+    etape = -1;
+    private avant = 0;
+    private image = 0;
+    private longueurs: number[] = [];
+    private etapes: HTMLElement[];
+    private carte: HTMLElement;
+    private fond: SVGPathElement;
+    private vives: SVGPathElement[];
+    private point: SVGGElement;
+
+    constructor(public cadre: HTMLElement, public bouton: HTMLElement) {
+      const un = <T extends Element>(s: string) => cadre.querySelector(s) as T;
+      this.etapes = [...cadre.querySelectorAll<HTMLElement>('.tj-etape')];
+      this.carte = un('.tj-carte');
+      this.fond = un('.l-fond');
+      this.vives = [un('.l-halo'), un('.l-vive')];
+      this.point = un('.l-point');
+      bouton.addEventListener('click', () => { const neuf = choisi !== this; choisir(this); this.basculer(neuf); });
+      un<HTMLElement>('.tj-affiche').addEventListener('click', () => this.basculer(false));
+      this.etapes.forEach((e, i) => e.querySelector('button')!.addEventListener('click', () => {
+        this.joue = false;
+        this.temps = i * (ROULE + LIT);
+        this.dessiner();
+      }));
+      new ResizeObserver(() => this.mesurer()).observe(this.carte);
+      // Hors de l'écran, tout s'arrête ; de retour, le trajet reprend là où il était.
+      new IntersectionObserver(([e]) => { this.visible = e.isIntersecting; this.degager(); this.suivre(); }).observe(cadre);
+    }
+
+    get fin() { return (this.etapes.length - 1) * (ROULE + LIT); }
+
+    basculer(debut: boolean) {
+      if (calme.matches) { this.temps = this.fin; this.joue = false; return this.dessiner(); }
+      if (debut || this.temps < 0 || this.temps >= this.fin) this.temps = 0;
+      else if (this.joue) { this.joue = false; return this.dessiner(); }
+      this.joue = true;
+      this.dessiner();
+      this.montrer();
+      this.suivre();
+    }
+
+    arreter() { this.joue = false; this.dessiner(); }
+
+    /** Le bouton « retour en haut » du site s'efface tant que le trajet est à l'écran. */
+    private degager() {
+      if (choisi === this) document.documentElement.classList.toggle('trajet-ouvert', this.visible && this.temps >= 0 && !calme.matches);
+    }
+
+    private montrer() {
+      const r = this.cadre.getBoundingClientRect();
+      if (r.top < 64 || r.bottom > innerHeight) this.cadre.scrollIntoView({ behavior: 'smooth', block: r.height > innerHeight - 76 || r.top < 64 ? 'start' : 'end' });
+    }
+
+    private suivre() {
+      cancelAnimationFrame(this.image);
+      if (!this.joue || !this.visible) return;
+      this.avant = 0;
+      const pas = (t: number) => {
+        this.temps = Math.min(this.fin, this.temps + (this.avant ? Math.min(t - this.avant, 100) : 0));
+        this.avant = t;
+        if (this.temps >= this.fin) this.joue = false;
+        this.dessiner();
+        if (this.joue) this.image = requestAnimationFrame(pas);
+      };
+      this.image = requestAnimationFrame(pas);
+    }
+
+    mesurer() {
+      const base = this.carte.getBoundingClientRect();
+      if (!base.width) return;
+      const boites = this.etapes.map((e) => e.querySelector('.tj-icone')!.getBoundingClientRect());
+      const pts = boites.map((b) => ({ x: Math.round(b.left - base.left + b.width / 2), y: Math.round(b.top - base.top + b.height / 2) }));
+      const couche = pts[1].x - pts[0].x > 60;
+      let d = `M${pts[0].x} ${pts[0].y}`;
+      this.longueurs = [0];
+      for (let i = 1; i < pts.length; i++) {
+        d += troncon(pts[i - 1], pts[i], couche, boites[i].width / 2);
+        this.fond.setAttribute('d', d);
+        this.longueurs.push(this.fond.getTotalLength());
+      }
+      this.vives.forEach((v) => v.setAttribute('d', d));
+      const haut = Math.max(...this.etapes.map((e) => (e.querySelector('.tj-texte') as HTMLElement).offsetHeight));
+      this.cadre.style.setProperty('--haut', `${haut}px`);
+      this.dessiner();
+    }
+
+    dessiner() {
+      const parti = this.temps >= 0;
+      const i = parti ? Math.min(this.etapes.length - 1, Math.floor(this.temps / (ROULE + LIT))) : -1;
+      const reste = this.temps - i * (ROULE + LIT) - LIT;
+      const de = this.longueurs[i] ?? 0;
+      const l = de + (reste > 0 ? doux(reste / ROULE) * (this.longueurs[i + 1] - de) : 0);
+      const total = this.longueurs.at(-1) ?? 0;
+      this.vives.forEach((v) => { v.style.strokeDasharray = `${l} ${total + 10}`; });
+      if (parti && total) { const p = this.fond.getPointAtLength(l); this.point.setAttribute('transform', `translate(${p.x} ${p.y})`); }
+      const fini = this.temps >= this.fin;
+      const etat = this.joue ? 'pause' : fini ? 'revoir' : 'lire';
+      this.cadre.dataset.etat = this.bouton.dataset.etat = etat;
+      this.cadre.classList.toggle('est-parti', parti);
+      this.cadre.classList.toggle('roule', reste > 0);
+      if (i === this.etape) return;
+      this.etape = i;
+      this.degager();
+      this.cadre.style.setProperty('--vu', String(parti ? i / (this.etapes.length - 1) : 0));
+      this.etapes.forEach((e, j) => {
+        e.classList.toggle('est-faite', j <= i);
+        e.classList.toggle('est-la', j === i);
+        const b = e.querySelector('button')!;
+        if (j === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+      });
+      statut.textContent = fini ? this.etapes[i].querySelector('p')!.textContent : '';
+    }
+  }
+
+  const plans = [...racine.querySelectorAll<HTMLElement>('.tj-cadre')].map((c) =>
+    new Plan(c, racine.querySelector(`.tj-choisir[data-trajet=${c.dataset.trajet}]`) as HTMLElement));
+  choisi = plans[0];
+
+  function choisir(plan: Plan) {
+    if (plan === choisi) return;
+    choisi.arreter();
+    choisi = plan;
+    plans.forEach((p) => {
+      p.cadre.classList.toggle('est-choisi', p === plan);
+      p.bouton.setAttribute('aria-pressed', String(p === plan));
+      if (p !== plan) p.bouton.dataset.etat = 'lire';
+    });
+    plan.mesurer();
+  }
+
+  calme.addEventListener('change', () => {
+    racine.dataset.mode = calme.matches ? 'liste' : 'carte';
+    plans.forEach((p) => { p.arreter(); p.mesurer(); });
+  });
+  document.fonts?.ready.then(() => choisi.mesurer());
+</script>
