@@ -1,12 +1,20 @@
 # Redirections suite à la restructuration du portfolio et aux URLs propres (Clean URLs)
 
+# Page Projets C# retirée : anciennes adresses, téléchargements compris
+/projets-csharp /autres-projets/ 301
+/projets-csharp/* /autres-projets/ 301
+/en/csharp-projects /en/other-projects/ 301
+/en/csharp-projects/* /en/other-projects/ 301
+/de/csharp-projekte /de/weitere-projekte/ 301
+/de/csharp-projekte/* /de/weitere-projekte/ 301
+/it/progetti-csharp /it/altri-progetti/ 301
+/it/progetti-csharp/* /it/altri-progetti/ 301
+
 # Redirection des anciens fichiers HTML du portfolio (avant qu'ils ne deviennent des dossiers /index.html)
 /a-propos/a-propos.html /a-propos/ 301
 /jeu/jeu.html /jeu/ 301
 /jeu/jeu /jeu/ 301
 /autres-projets/autres-projets.html /autres-projets/ 301
-/projets-csharp/intro-csharp.html /projets-csharp/ 301
-/projets-csharp/mastermind/Mastermind.exe /projets-csharp/ 301
 /contact/contact.html /contact/ 301
 /builds-pc/intro-buildpc.html /builds-pc/ 301
 /sites-web/index.html /sites-web/ 301
@@ -30,7 +38,6 @@
 /homelab /homelab/ 301
 /jeu /jeu/ 301
 /jeu-trex /jeu-trex/ 301
-/projets-csharp /projets-csharp/ 301
 /sites-web /sites-web/ 301
 /sites-web/garage-darbellay /sites-web/garage-darbellay/ 301
 /sites-web/bionimaux /sites-web/bionimaux/ 301
@@ -58,7 +65,6 @@
 /en/websites/bionimaux /en/websites/bionimaux/ 301
 /en/web-design-lausanne /en/web-design-lausanne/ 301
 /en/pc-builds /en/pc-builds/ 301
-/en/csharp-projects /en/csharp-projects/ 301
 /en/other-projects /en/other-projects/ 301
 /en/other-projects/zikasso /en/other-projects/zikasso/ 301
 /en/other-projects/tikube /en/other-projects/tikube/ 301
@@ -78,7 +84,6 @@
 /de/websites/bionimaux /de/websites/bionimaux/ 301
 /de/website-erstellen-lassen /de/website-erstellen-lassen/ 301
 /de/pc-eigenbau /de/pc-eigenbau/ 301
-/de/csharp-projekte /de/csharp-projekte/ 301
 /de/weitere-projekte /de/weitere-projekte/ 301
 /de/weitere-projekte/zikasso /de/weitere-projekte/zikasso/ 301
 /de/weitere-projekte/tikube /de/weitere-projekte/tikube/ 301
@@ -98,7 +103,6 @@
 /it/siti-web/bionimaux /it/siti-web/bionimaux/ 301
 /it/creazione-siti-web /it/creazione-siti-web/ 301
 /it/pc-assemblati /it/pc-assemblati/ 301
-/it/progetti-csharp /it/progetti-csharp/ 301
 /it/altri-progetti /it/altri-progetti/ 301
 /it/altri-progetti/zikasso /it/altri-progetti/zikasso/ 301
 /it/altri-progetti/tikube /it/altri-progetti/tikube/ 301

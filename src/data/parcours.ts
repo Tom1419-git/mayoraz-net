@@ -1,6 +1,6 @@
 // Plan de réseau de l'accueil : un arrêt par projet, dans l'ordre du temps.
 // Début du homelab (juillet 2025) donné par Thomas, connexion unique d'après le Carnet.
-// Autres dates reprises des pages du site (autres-projets, projets-csharp, projects.ts) et des dépôts.
+// Autres dates reprises des pages du site (autres-projets, projects.ts) et des dépôts.
 // Un texte ajouté ici doit aussi l'être dans src/data/langues/{en,de,it}.json.
 
 export type Ligne = 'etml' | 'clients' | 'perso';

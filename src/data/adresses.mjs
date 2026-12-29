@@ -16,7 +16,6 @@ export const PAGES = [
   // Écrite à part elle aussi (src/data/analyse.ts).
   p('/analyse-site-internet/', '/free-website-check/', '/website-check/', '/analisi-sito-web/', { aPart: true }),
   p('/builds-pc/', '/pc-builds/', '/pc-eigenbau/', '/pc-assemblati/'),
-  p('/projets-csharp/', '/csharp-projects/', '/csharp-projekte/', '/progetti-csharp/'),
   p('/autres-projets/', '/other-projects/', '/weitere-projekte/', '/altri-progetti/'),
   p('/autres-projets/zikasso/', '/other-projects/zikasso/', '/weitere-projekte/zikasso/', '/altri-progetti/zikasso/'),
   p('/autres-projets/tikube/', '/other-projects/tikube/', '/weitere-projekte/tikube/', '/altri-progetti/tikube/'),
