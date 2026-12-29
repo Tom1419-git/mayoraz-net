@@ -32,7 +32,7 @@ export const trajets: Trajet[] = [
       { lieu: 1, icone: 'aiguillage', nom: 'Caddy', role: 'Aiguillage', texte: "Il envoie chaque adresse vers le bon service. À côté, CrowdSec bloque les attaques." },
       { lieu: 1, icone: 'cle', nom: 'Authentik', role: 'Connexion', texte: "Un seul compte pour toutes les applications. Déjà connecté, on passe sans rien taper." },
       { lieu: 1, icone: 'tunnel', nom: 'NetBird', role: 'WireGuard', texte: "Un tunnel chiffré, dans un réseau privé maillé, relie le VPS à la maison." },
-      { lieu: 2, icone: 'serveur', nom: 'Proxmox VE', role: '~20 LXC', texte: "Le service demandé répond depuis son conteneur, sur le serveur maison." },
+      { lieu: 2, icone: 'serveur', nom: 'Proxmox VE', role: '~15 LXC', texte: "Le service demandé répond depuis son conteneur, sur le serveur maison." },
       { lieu: 0, icone: 'page', nom: 'Page ouverte', role: 'Réponse', texte: "La réponse refait le chemin en sens inverse, et la page s'affiche." },
     ],
   },
