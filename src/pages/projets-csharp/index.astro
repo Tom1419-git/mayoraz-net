@@ -2,7 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import WorkList from '../../components/WorkList.astro';
 
-const description = "Mes projets C# de l'apprentissage à l'ETML : jeux console (Puissance 4, Mastermind) à télécharger en .exe et un « couteau suisse » de codification.";
+const description = "Mon projet C# de l'apprentissage à l'ETML : un jeu de Puissance 4 en console, à télécharger en .exe.";
 
 const projects = [
   {
@@ -10,18 +10,6 @@ const projects = [
     text: "Jeu de Puissance 4 classique développé en C# pour la console. Deux joueurs s'affrontent pour aligner 4 jetons de leur couleur horizontalement, verticalement ou en diagonale. Le jeu inclut une grille interactive, la détection des victoires et la gestion des tours.",
     tags: [{ label: 'C#' }, { label: 'Console App', i18n: true }, { label: 'Jeu', i18n: true }, { label: 'Logique', i18n: true }],
     link: { href: '/projets-csharp/puissance4/Puissance4.exe', label: 'Télécharger .exe', download: true },
-  },
-  {
-    title: 'Mastermind', kind: 'Application Console', date: 'Juin 2025', status: 'TERMINÉ',
-    text: "Implémentation complète du jeu Mastermind en C#. Le joueur doit deviner une combinaison secrète de couleurs en un nombre limité d'essais. L'application fournit des indices après chaque tentative et gère différents niveaux de difficulté.",
-    tags: [{ label: 'C#' }, { label: 'Console App', i18n: true }, { label: 'Algorithmique', i18n: true }, { label: 'Jeu', i18n: true }],
-    link: { href: '/projets-csharp/mastermind/Mastermind.exe', label: 'Télécharger .exe', download: true },
-  },
-  {
-    title: 'Couteau Suisse', kind: 'Application Console', date: 'Octobre 2025', status: 'TERMINÉ', category: 'UtilitiesApplication',
-    text: "Une application console qui regroupe plusieurs « lames » : conversion en morse avec lecture audio, conversions entre décimal, binaire et octal avec le détail des calculs, et stéganographie dans du texte. Contrainte du projet : aucune fonction intégrée (pas de Split, Trim, ToUpper…), tout est écrit à la main.",
-    tags: [{ label: 'C#' }, { label: '.NET' }, { label: 'Console App', i18n: true }, { label: 'Cryptographie', i18n: true }],
-    link: { href: 'https://github.com/Tom1419-git/CodificationMorse114', label: 'Code sur GitHub', external: true },
   },
 ];
 
@@ -34,7 +22,7 @@ const listLd = {
   "numberOfItems": projects.length,
   "itemListElement": projects.map((p, i) => ({
     "@type": "ListItem", "position": i + 1,
-    "item": { "@type": "SoftwareApplication", "name": p.title, "applicationCategory": (p as { category?: string }).category ?? "Game", "operatingSystem": "Windows" }
+    "item": { "@type": "SoftwareApplication", "name": p.title, "applicationCategory": "Game", "operatingSystem": "Windows" }
   }))
 };
 ---
