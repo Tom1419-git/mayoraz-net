@@ -25,8 +25,12 @@
 
 .tj-cadre { position: relative; background: var(--card); border: 1px solid var(--line-strong); border-radius: var(--radius); overflow: hidden; scroll-margin: 76px 0 12px; }
 .tj-cadre + .tj-cadre { margin-top: 24px; }
-.tj[data-mode] .tj-cadre:not(.est-choisi) { display: none; }
 .tj[data-mode] .tj-cadre { margin-top: 0; }
+.tj[data-mode="liste"] .tj-cadre:not(.est-choisi) { display: none; }
+/* Les trois trajets occupent la même place : passer de l'un à l'autre ne déplace pas la page */
+.tj[data-mode="carte"] .tj-scene { display: grid; grid-template-columns: minmax(0, 1fr); scroll-margin: 76px 0 12px; }
+.tj[data-mode="carte"] .tj-cadre { grid-area: 1 / 1; }
+.tj[data-mode="carte"] .tj-cadre:not(.est-choisi) { visibility: hidden; }
 .tj-carte { position: relative; --boite: 34px; --voie: 40px; }
 .tj-lieux { position: absolute; inset: 0 auto 0 8px; display: grid; grid-template-columns: repeat(3, var(--voie)); }
 .tj-lieu:nth-child(even) { background: var(--tint); }
@@ -64,7 +68,7 @@
 .tj[data-mode="carte"] .tj-carte, .tj[data-mode="carte"] .tj-etapes { position: static; }
 .tj[data-mode="carte"] .tj-ligne { height: auto; bottom: max(122px, calc(var(--haut, 100px) + 32px)); }
 .tj[data-mode="carte"] .tj-lieux { bottom: max(123px, calc(var(--haut, 100px) + 33px)); }
-.tj[data-mode="carte"] .tj-arret { position: relative; }
+.tj[data-mode="carte"] .tj-arret { position: relative; min-height: calc(var(--trajet, 400px) / var(--n)); }
 .tj[data-mode="carte"] .tj-texte { position: absolute; left: 102px; right: 16px; bottom: 16px; min-height: 90px; display: flex; flex-direction: column; justify-content: center; gap: 4px; opacity: 0; transform: translateY(8px); transition: opacity .15s, transform .15s; pointer-events: none; }
 .tj[data-mode="carte"] .est-la .tj-texte { opacity: 1; transform: none; transition: opacity .4s .1s, transform .4s .1s; }
 .tj-invite { color: var(--muted); }
@@ -88,7 +92,7 @@ html.trajet-ouvert #backToTop { opacity: 0; visibility: hidden; }
   .tj-choisir { padding: 11px 13px; gap: 7px; font-size: .88rem; }
 }
 @media (max-width: 380px) {
-  .tj-arret { min-height: 56px; }
+  .tj { --trajet: 448px; }
   .tj-role > .tj-ou { display: block; }
   .tj-role i { display: none; }
 }
@@ -96,7 +100,7 @@ html.trajet-ouvert #backToTop { opacity: 0; visibility: hidden; }
   .tj[data-mode="carte"] .tj-carte { --boite: 46px; }
   .tj[data-mode="carte"] .tj-etapes { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); grid-template-rows: repeat(3, 132px); padding: 0 8px 0 156px; }
   .tj[data-mode="carte"] .tj-etape { grid-column: var(--i); grid-row: var(--l); padding-top: 22px; }
-  .tj[data-mode="carte"] .tj-arret { grid-template-columns: 1fr; gap: 8px; width: auto; }
+  .tj[data-mode="carte"] .tj-arret { grid-template-columns: 1fr; gap: 8px; width: auto; min-height: 0; }
   .tj[data-mode="carte"] .tj-icone { margin-left: 0; }
   .tj[data-mode="carte"] .tj-ou { display: none; }
   .tj[data-mode="carte"] .tj-lieux { inset: 0 0 auto 0; grid-template-columns: 1fr; grid-template-rows: repeat(3, 132px); }

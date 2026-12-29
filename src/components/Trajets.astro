@@ -20,6 +20,7 @@ const deux = (n: number) => String(n).padStart(2, '0');
     ))}
   </div>
 
+  <div class="tj-scene">
   {trajets.map((t, i) => (
     <div class:list={['tj-cadre', { 'est-choisi': i === 0 }]} data-trajet={t.id} style={`--n:${t.etapes.length}`}>
       <div class="tj-carte">
@@ -58,6 +59,7 @@ const deux = (n: number) => String(n).padStart(2, '0');
       </div>
     </div>
   ))}
+  </div>
   <p class="sr-only" role="status"></p>
 </div>
 
@@ -67,6 +69,11 @@ const deux = (n: number) => String(n).padStart(2, '0');
   const statut = racine.querySelector('[role=status]') as HTMLElement;
   const ROULE = 800; // ms entre deux étapes
   const LIT = 2300;  // ms pour lire une étape
+  const SOUFFLE = 2500; // ms avant le trajet suivant, quand tout s'enchaîne seul
+
+  // Tant que le visiteur n'a rien touché, les trajets se lancent et s'enchaînent seuls.
+  let auto = !calme.matches;
+  let visible = false;
 
   type P = { x: number; y: number };
   const doux = (x: number) => (x < 0.5 ? 2 * x * x : 1 - (2 - 2 * x) ** 2 / 2);
@@ -90,7 +97,6 @@ const deux = (n: number) => String(n).padStart(2, '0');
   class Plan {
     temps = -1; // -1 : pas encore lancé
     joue = false;
-    visible = true;
     etape = -1;
     private avant = 0;
     private image = 0;
@@ -108,50 +114,52 @@ const deux = (n: number) => String(n).padStart(2, '0');
       this.fond = un('.l-fond');
       this.vives = [un('.l-halo'), un('.l-vive')];
       this.point = un('.l-point');
-      bouton.addEventListener('click', () => { const neuf = choisi !== this; choisir(this); this.basculer(neuf); });
-      un<HTMLElement>('.tj-affiche').addEventListener('click', () => this.basculer(false));
+      bouton.addEventListener('click', () => { auto = false; const neuf = choisi !== this; choisir(this); this.basculer(neuf); });
+      un<HTMLElement>('.tj-affiche').addEventListener('click', () => { auto = false; this.basculer(false); });
       this.etapes.forEach((e, i) => e.querySelector('button')!.addEventListener('click', () => {
-        this.joue = false;
+        auto = this.joue = false;
         this.temps = i * (ROULE + LIT);
         this.dessiner();
       }));
       new ResizeObserver(() => this.mesurer()).observe(this.carte);
-      // Hors de l'écran, tout s'arrête ; de retour, le trajet reprend là où il était.
-      new IntersectionObserver(([e]) => { this.visible = e.isIntersecting; this.degager(); this.suivre(); }).observe(cadre);
     }
 
     get fin() { return (this.etapes.length - 1) * (ROULE + LIT); }
 
     basculer(debut: boolean) {
       if (calme.matches) { this.temps = this.fin; this.joue = false; return this.dessiner(); }
+      if (this.joue && !debut) return this.arreter();
+      this.lancer(debut);
+      this.montrer();
+    }
+
+    lancer(debut: boolean) {
       if (debut || this.temps < 0 || this.temps >= this.fin) this.temps = 0;
-      else if (this.joue) { this.joue = false; return this.dessiner(); }
       this.joue = true;
       this.dessiner();
-      this.montrer();
       this.suivre();
     }
 
     arreter() { this.joue = false; this.dessiner(); }
-
-    /** Le bouton « retour en haut » du site s'efface tant que le trajet est à l'écran. */
-    private degager() {
-      if (choisi === this) document.documentElement.classList.toggle('trajet-ouvert', this.visible && !calme.matches);
-    }
 
     private montrer() {
       const r = this.cadre.getBoundingClientRect();
       if (r.top < 64 || r.bottom > innerHeight) this.cadre.scrollIntoView({ behavior: 'smooth', block: r.height > innerHeight - 76 || r.top < 64 ? 'start' : 'end' });
     }
 
-    private suivre() {
+    suivre() {
       cancelAnimationFrame(this.image);
-      if (!this.joue || !this.visible) return;
+      if (!this.joue || !visible) return;
       this.avant = 0;
       const pas = (t: number) => {
-        this.temps = Math.min(this.fin, this.temps + (this.avant ? Math.min(t - this.avant, 100) : 0));
+        // Une image en retard (économie d'énergie) n'arrête rien ; un onglet laissé de côté ne saute pas d'étape.
+        this.temps += this.avant ? Math.min(t - this.avant, 500) : 0;
         this.avant = t;
-        if (this.temps >= this.fin) this.joue = false;
+        if (this.temps >= this.fin + (auto ? SOUFFLE : 0)) {
+          this.joue = false;
+          if (auto && !this.cadre.contains(document.activeElement)) return enchainer();
+          auto = false; // le clavier est dans ce trajet : on ne le retire pas sous les doigts
+        }
         this.dessiner();
         if (this.joue) this.image = requestAnimationFrame(pas);
       };
@@ -172,15 +180,15 @@ const deux = (n: number) => String(n).padStart(2, '0');
         this.longueurs.push(this.fond.getTotalLength());
       }
       this.vives.forEach((v) => v.setAttribute('d', d));
-      const haut = Math.max(...this.etapes.map((e) => (e.querySelector('.tj-texte') as HTMLElement).offsetHeight));
-      this.cadre.style.setProperty('--haut', `${haut}px`);
+      const haut = Math.max(...[...racine.querySelectorAll<HTMLElement>('.tj-texte')].map((e) => e.offsetHeight));
+      racine.style.setProperty('--haut', `${haut}px`);
       this.dessiner();
     }
 
     dessiner() {
       const parti = this.temps >= 0;
       const i = parti ? Math.min(this.etapes.length - 1, Math.floor(this.temps / (ROULE + LIT))) : -1;
-      const reste = this.temps - i * (ROULE + LIT) - LIT;
+      const reste = Math.min(this.temps, this.fin) - i * (ROULE + LIT) - LIT;
       const de = this.longueurs[i] ?? 0;
       const l = de + (reste > 0 ? doux(reste / ROULE) * (this.longueurs[i + 1] - de) : 0);
       const total = this.longueurs.at(-1) ?? 0;
@@ -200,7 +208,7 @@ const deux = (n: number) => String(n).padStart(2, '0');
         const b = e.querySelector('button')!;
         if (j === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
       });
-      statut.textContent = fini ? this.etapes[i].querySelector('p')!.textContent : '';
+      statut.textContent = fini && !auto ? this.etapes[i].querySelector('p')!.textContent : '';
     }
   }
 
@@ -220,7 +228,25 @@ const deux = (n: number) => String(n).padStart(2, '0');
     plan.mesurer();
   }
 
+  /** Le trajet suivant, puis de nouveau le premier. */
+  function enchainer() {
+    const suivant = plans[(plans.indexOf(choisi) + 1) % plans.length];
+    choisir(suivant);
+    suivant.lancer(true);
+  }
+
+  // Départ quand le trajet est bien visible ; hors de l'écran, tout s'arrête et reprend au retour.
+  new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting;
+    document.documentElement.classList.toggle('trajet-ouvert', visible && !calme.matches);
+    const bien = e.intersectionRect.height >= 0.6 * Math.min(e.boundingClientRect.height, innerHeight - 64);
+    if (auto && !choisi.joue && visible && bien) choisi.lancer(false);
+    else choisi.suivre();
+  }, { threshold: [0, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8] }).observe(racine.querySelector('.tj-scene')!);
+  addEventListener('pageshow', () => choisi.suivre());
+
   calme.addEventListener('change', () => {
+    auto = false;
     racine.dataset.mode = calme.matches ? 'liste' : 'carte';
     plans.forEach((p) => { p.arreter(); p.mesurer(); });
   });
