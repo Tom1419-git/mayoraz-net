@@ -40,7 +40,7 @@ const homelabSchema = {
 const services = [
   { k: 'Médias', tuto: 'chaine-media', title: 'Films et séries',
     text: "Jellyfin et toute la chaîne d'automatisation, avec nettoyage automatique des pistes audio et des sous-titres.",
-    tags: ['Jellyfin', 'Sonarr', 'Radarr', 'Prowlarr', 'Bazarr', 'Jellyseerr', 'Tdarr'] },
+    tags: ['Jellyfin', 'Sonarr', 'Radarr', 'Prowlarr', 'Bazarr', 'Jellyseerr'] },
   { k: 'Photos', title: 'Immich',
     text: "Les photos de la famille, hors des clouds des géants, avec leur propre sauvegarde chiffrée.",
     tags: ['Immich', 'restic'] },
@@ -57,7 +57,7 @@ const pipeline = [
   { n: '01', role: 'Demande', name: 'Jellyseerr', note: "On choisit un film ou une série, depuis le canapé." },
   { n: '02', role: 'Recherche', name: 'Sonarr · Radarr', note: "Ils trouvent la bonne version selon des profils de qualité.",
     side: { role: 'Indexeurs', name: 'Prowlarr', note: "Un seul endroit pour gérer toutes les sources." } },
-  { n: '03', role: 'Préparation', name: 'Tdarr · Bazarr', note: "Pistes audio inutiles retirées, sous-titres récupérés et nettoyés, tout seuls." },
+  { n: '03', role: 'Préparation', name: 'ffmpeg · Bazarr', note: "Pistes audio inutiles retirées, sous-titres récupérés et nettoyés, tout seuls." },
   { n: '04', role: 'Lecture', name: 'Jellyfin', note: "Sur la télé, le téléphone ou le navigateur, derrière le SSO.", end: true },
 ];
 
