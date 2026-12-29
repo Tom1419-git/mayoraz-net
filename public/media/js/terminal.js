@@ -104,7 +104,7 @@ document.addEventListener('astro:page-load', () => {
                 printLine(`=> Réseau : Cisco, Routage, Switching, VLAN, VPN`);
                 printLine(`=> Virtualisation : VMware, Hyper-V, Proxmox`);
                 printLine(`=> Scripting : PowerShell, Bash, Python`);
-                printLine(`=> Web : HTML, CSS, JS, C#`);
+                printLine(`=> Web : HTML, CSS, JS`);
                 break;
 
             case 'clear':
