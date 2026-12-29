@@ -48,7 +48,8 @@ def changed_urls(entries: list, since_sha: str) -> list:
 
     Le sitemap porte la date du dernier commit qui a touché la page (et ses
     composants). Tout ce qui est plus récent que le commit d'avant a donc changé
-    dans ce push. Sans commit de référence exploitable, on renvoie tout.
+    dans ce push. Sans commit de référence, on renvoie tout. S'il est donné mais
+    introuvable (envoi forcé), on ne renvoie rien : --all force un envoi complet.
     """
     if not since_sha or set(since_sha) == {"0"}:
         print("pas de commit de référence : notification de toutes les URLs")
@@ -61,8 +62,8 @@ def changed_urls(entries: list, since_sha: str) -> list:
         since = None
     ref = parse_date(since.stdout.strip()) if since and since.returncode == 0 else None
     if ref is None:
-        print(f"commit de référence {since_sha[:8]} illisible : notification de toutes les URLs")
-        return [u for u, _ in entries]
+        print(f"commit de référence {since_sha[:8]} illisible (historique réécrit) : aucune URL notifiée")
+        return []
     urls = [u for u, d in entries if (parse_date(d) or ref) > ref]
     print(f"pages touchées depuis {since_sha[:8]} ({ref.isoformat()}) : {len(urls)}/{len(entries)}")
     return urls
