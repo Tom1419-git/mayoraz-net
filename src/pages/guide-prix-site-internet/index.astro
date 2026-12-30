@@ -75,7 +75,6 @@ const solutions = [
 
 const totaux = [
   ['Infomaniak Site Creator Lite, fait par vous', '152,80 CHF hors TVA, plus vos heures', '37,80, puis deux fois 46,80 et deux fois 10,70 pour le nom de domaine.'],
-  [`Mon site vitrine sans suivi`, `environ ${vitrine + 21} CHF`, `${vitrine}, puis deux fois le nom de domaine, compté ici à 10,70.`],
   [`Mon site vitrine avec suivi`, `${vitrine + 2 * suivi} CHF`, `${vitrine}, puis deux fois ${suivi}.`],
   ['localsearch MyWEBSITE, pack S', 'de 1486 à 1834 CHF', '790, plus deux ou trois fois 348 : la page ne dit pas si les frais annuels sont dus la première année.'],
 ];
@@ -168,6 +167,7 @@ const ld = [
         {totaux.map(([nom, total, calcul]) => <tr><th scope="row">{nom}</th><td data-label="Total sur trois ans">{total}</td><td data-label="Calcul">{calcul}</td></tr>)}
       </tbody>
     </table>
+    <p>Sans suivi, vous payez vous-même votre nom de domaine.</p>
     <p>Aucun de ces totaux ne compte les gros changements demandés plus tard. webromand n’est pas dans ce tableau, faute de prix publié pour les années suivantes.</p>
   </section>
 
