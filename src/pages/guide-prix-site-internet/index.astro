@@ -9,9 +9,10 @@ const publie = '2026-12-30';
 const maj = '2026-12-30';
 const majTexte = '30 décembre 2026';
 
-// Visuels du guide : à renseigner quand ils seront prêts (chemins dans /public).
-// partage : 1200 x 630 ; illustration : image large sans texte.
-const visuels: { partage?: string; illustration?: string } = {};
+// Visuels générés (ne pas les présenter comme des photos) : l'image de partage porte le titre,
+// l'illustration sans texte est montrée dans la page et proposée à Google.
+const partage = { src: '/media/img/guide-prix-partage.png', alt: 'Combien coûte un site internet pour un artisan ? Croquis d’une page web sur un établi.' };
+const illustration = { src: '/media/img/guide-prix-illustration.webp', alt: 'Croquis d’une mise en page de site sur un établi, avec mètre pliant et crayon.' };
 
 const [vitrine, complet, gere] = offre.fr.formules.map((f) => f.prix);
 const titre = 'Prix d’un site internet pour artisan en Suisse romande';
@@ -108,6 +109,7 @@ const ld = [
     inLanguage: 'fr',
     datePublished: publie,
     dateModified: maj,
+    image: `https://mayoraz-net.ch${illustration.src}`,
     mainEntityOfPage: url,
     author: { '@type': 'Person', '@id': 'https://mayoraz-net.ch/#person', name: 'Thomas Mayoraz' },
   },
@@ -122,7 +124,7 @@ const ld = [
   },
 ];
 ---
-<Layout title={titre} description={description} cssFile="/media/css/guide.css" image={visuels.partage ?? visuels.illustration} partage={Boolean(visuels.partage)}>
+<Layout title={titre} description={description} cssFile="/media/css/guide.css" image={illustration.src} imageAlt={illustration.alt} imagePartage={partage}>
   <section class="sw-section page-intro">
     <p class="sw-eyebrow">// Guide pour artisans et petits commerces</p>
     <h1 class="sw-title page-title">Combien coûte un site internet<br><span class="hero-dim">pour un artisan en Suisse romande ?</span></h1>
@@ -134,7 +136,7 @@ const ld = [
     </div>
   </section>
 
-  {visuels.illustration && <img class="gd-illustration" src={visuels.illustration} alt="" loading="lazy" decoding="async" />}
+  <img class="gd-illustration" src={illustration.src} alt={illustration.alt} width="1600" height="640" decoding="async" />
 
   <nav class="gd-sommaire" aria-label="Sommaire">
     <h2>Sommaire</h2>

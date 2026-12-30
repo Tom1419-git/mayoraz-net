@@ -17,6 +17,8 @@ export interface Props {
 	imageAlt?: string;
 	/** L'image principale sert aussi d'image de partage (WhatsApp, LinkedIn), en 1200 × 630. */
 	partage?: boolean;
+	/** Image de partage propre à la page (1200 × 630, texte permis), différente de l'image proposée à Google. */
+	imagePartage?: { src: string; alt: string };
 	/** Langue écrite dans la page. */
 	lang?: Langue;
 }
@@ -29,12 +31,13 @@ const {
 	image,
 	imageAlt = "",
 	partage = false,
+	imagePartage,
 	lang = 'fr'
 } = Astro.props;
 const tr = traduire(lang);
 const imageAbsolue = image && new URL(image, Astro.site).href;
-const ogImage = partage && imageAbsolue ? imageAbsolue : "https://mayoraz-net.ch/media/img/og-suisse.jpg?v=20261229";
-const ogAlt = partage && imageAlt ? imageAlt : "Thomas Mayoraz. Je construis des sites et des serveurs.";
+const ogImage = imagePartage ? new URL(imagePartage.src, Astro.site).href : partage && imageAbsolue ? imageAbsolue : "https://mayoraz-net.ch/media/img/og-suisse.jpg?v=20261229";
+const ogAlt = imagePartage ? imagePartage.alt : partage && imageAlt ? imageAlt : "Thomas Mayoraz. Je construis des sites et des serveurs.";
 // Les liens sont écrits vers les pages françaises ; scripts/langues.mjs les envoie vers la bonne langue.
 const versions = versionsDe(Astro.url.pathname);
 const indexable = versions && !versions.cachee;
