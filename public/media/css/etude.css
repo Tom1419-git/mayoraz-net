@@ -26,6 +26,13 @@
     .et-deux, .et-captures { grid-template-columns: minmax(0, 1fr); }
 }
 
+/* Mesures datées */
+.et-mesures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0 0 20px; }
+.et-mesures div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius); }
+.et-mesures dt { font-size: 0.86rem; color: var(--muted); line-height: 1.4; }
+.et-mesures dd { margin: 0 0 6px; font-size: 1.5rem; font-weight: 600; letter-spacing: -0.03em; color: var(--head); }
+@media (max-width: 560px) { .et-mesures { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
 /* Pages des logiciels open source (/autres-projets/<projet>/) */
 .lo-logo { display: block; width: 76px; height: 76px; margin-bottom: 26px; border-radius: 18px; }
 .lo-logo--tikube { padding: 11px; background: #ffd9bd; }

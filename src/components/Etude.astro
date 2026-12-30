@@ -37,7 +37,7 @@ const ld = [
 ---
 <Layout title={e.titre} description={e.description} cssFile="/media/css/etude.css" image={p.image} imageAlt={p.imageAlt} partage>
   <section class="sw-section page-intro">
-    <p class="sw-eyebrow">// <a href="/sites-web/" data-i18n="Sites web">Sites web</a> — <span data-i18n={p.subtitle}>{p.subtitle}</span></p>
+    <p class="sw-eyebrow">// <a href="/sites-web/" data-i18n="Sites web">Sites web</a> · <span data-i18n={p.subtitle}>{p.subtitle}</span></p>
     <h1 class="sw-title page-title">{p.title}<br><span class="hero-dim" data-i18n={e.accroche}>{e.accroche}</span></h1>
     <p class="sw-lead" data-i18n={e.intro}>{e.intro}</p>
     <div class="et-actions">
@@ -60,6 +60,13 @@ const ld = [
   </section>
 
   <section class="et-bloc et-deux">
+    <h2 class="sw-title" data-i18n="Les choix">Les choix</h2>
+    <ul class="et-points">
+      {e.choix.map(([titre, texte]) => <li><h3 data-i18n={titre}>{titre}</h3><p data-i18n={texte}>{texte}</p></li>)}
+    </ul>
+  </section>
+
+  <section class="et-bloc et-deux">
     <h2 class="sw-title" data-i18n="La réalisation">La réalisation</h2>
     <ul class="et-points">
       {e.points.map(([titre, texte]) => <li><h3 data-i18n={titre}>{titre}</h3><p data-i18n={texte}>{texte}</p></li>)}
@@ -75,6 +82,18 @@ const ld = [
           <figcaption data-i18n={c.legende}>{c.legende}</figcaption>
         </figure>
       ))}
+    </div>
+  </section>
+
+  <section class="et-bloc et-deux">
+    <h2 class="sw-title" data-i18n="Les mesures">Les mesures</h2>
+    <div>
+      <p data-i18n={e.mesures.date}>{e.mesures.date}</p>
+      <dl class="et-mesures">
+        {e.mesures.valeurs.map(([nom, valeur]) => <div><dt data-i18n={nom}>{nom}</dt><dd data-i18n={valeur}>{valeur}</dd></div>)}
+      </dl>
+      {e.mesures.note && <p data-i18n={e.mesures.note}>{e.mesures.note}</p>}
+      <p data-i18n="Ces notes mesurent la technique de la page, pas les ventes ni les visites. Elles varient un peu d’un passage à l’autre.">Ces notes mesurent la technique de la page, pas les ventes ni les visites. Elles varient un peu d’un passage à l’autre.</p>
     </div>
   </section>
 

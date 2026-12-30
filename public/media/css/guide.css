@@ -1,0 +1,38 @@
+/* Guide des prix (/guide-prix-site-internet/) : reprend les couleurs et les titres de main.css. */
+.gd-maj { margin: 14px 0 0; font-family: var(--font-mono); font-size: 0.82rem; color: var(--muted); }
+.gd-reponse { margin-top: 28px; max-width: 72ch; padding: 22px 24px; background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--accent-fill); border-radius: var(--radius); }
+.gd-reponse h2, .gd-sommaire h2 { margin: 0 0 10px; font-size: 1.15rem; font-weight: 600; letter-spacing: -0.02em; color: var(--head); }
+.gd-reponse p { margin: 0; line-height: 1.65; color: var(--text); }
+.gd-reponse .gd-note { margin-top: 12px; font-size: 0.92rem; color: var(--muted); }
+.gd-illustration { display: block; width: 100%; height: auto; margin-bottom: 32px; border: 1px solid var(--line); border-radius: var(--radius); }
+.gd-sommaire { padding: 8px 0 40px; }
+.gd-sommaire ol { margin: 0; padding-left: 1.3em; line-height: 1.9; }
+.gd-sommaire a { color: var(--head); }
+.gd-bloc { padding: 48px 0; border-top: 1px solid var(--line); scroll-margin-top: 80px; }
+.gd-bloc .sw-title { margin: 0 0 24px; }
+.gd-bloc h3 { margin: 24px 0 6px; font-size: 1.1rem; font-weight: 600; letter-spacing: -0.02em; color: var(--head); }
+.gd-bloc p, .gd-bloc li, .gd-bloc dd { max-width: 72ch; color: var(--text); line-height: 1.65; }
+.gd-bloc p { margin: 0 0 14px; }
+.gd-tableau { width: 100%; margin: 0 0 20px; border-collapse: collapse; font-size: 0.94rem; }
+.gd-tableau th, .gd-tableau td { padding: 14px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); line-height: 1.55; color: var(--text); }
+.gd-tableau thead th { font-family: var(--font-mono); font-size: 0.76rem; font-weight: 500; color: var(--muted); border-bottom-color: var(--line-strong); }
+.gd-tableau tbody th { font-weight: 600; color: var(--head); width: 22%; }
+.gd-tableau small { display: block; margin-top: 4px; font-size: 0.82rem; font-weight: 400; color: var(--muted); }
+.gd-mots { margin: 0; }
+.gd-mots dt { margin-top: 20px; font-weight: 600; color: var(--head); }
+.gd-mots dt:first-child { margin-top: 0; }
+.gd-mots dd { margin: 4px 0 0; }
+.gd-points, .gd-questions, .gd-sources { margin: 0; padding-left: 1.2em; }
+.gd-points li, .gd-questions li, .gd-sources li { margin-bottom: 10px; }
+.gd-points strong { color: var(--head); }
+.gd-questions li::marker { color: var(--accent-ink); font-weight: 600; }
+/* Téléphone et petite tablette : chaque ligne devient une fiche, sans défilement horizontal. */
+@media (max-width: 860px) {
+    .gd-tableau, .gd-tableau tbody, .gd-tableau tr, .gd-tableau th, .gd-tableau td { display: block; width: auto; }
+    .gd-tableau thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .gd-tableau tr { margin-bottom: 16px; padding: 16px 18px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+    .gd-tableau th, .gd-tableau td { padding: 0; border: 0; }
+    .gd-tableau tbody th { width: auto; font-size: 1.05rem; }
+    .gd-tableau td { margin-top: 12px; }
+    .gd-tableau td::before { content: attr(data-label); display: block; font-family: var(--font-mono); font-size: 0.74rem; color: var(--muted); }
+}

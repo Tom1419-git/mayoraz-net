@@ -14,7 +14,7 @@ import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import { chromium } from 'playwright';
-import { LANGUES, PAGES } from '../src/data/adresses.mjs';
+import { FRANCAIS_SEUL, LANGUES, PAGES } from '../src/data/adresses.mjs';
 
 const DIST = 'dist';
 const LARGEURS = (process.argv[2] ?? '320,360,390,430,768,1024,1440').split(',').map(Number);
@@ -93,7 +93,7 @@ const debut = Date.now();
 await new Promise((ok) => serveur.listen(0, '127.0.0.1', ok));
 const base = `http://127.0.0.1:${serveur.address().port}`;
 const navigateur = await chromium.launch();
-const adresses = PAGES.flatMap((p) => LANGUES.map((l) => p[l]));
+const adresses = [...PAGES.flatMap((p) => LANGUES.map((l) => p[l])), ...FRANCAIS_SEUL];
 const total = adresses.length;
 const redirections = new Set(fs.readFileSync(path.join(DIST, '_redirects'), 'utf8').split('\n').map((l) => l.split(' ')[0]));
 const defauts = new Map();

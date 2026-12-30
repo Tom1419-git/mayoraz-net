@@ -31,5 +31,8 @@ export const PAGES = [
   p('/jeu-trex/', '/admin-run/', '/admin-run/', '/admin-run/', { cachee: true }),
 ];
 
+/** Pages écrites en français seulement : ni traduction ni hreflang. Le menu de langue mène alors aux accueils. */
+export const FRANCAIS_SEUL = ['/guide-prix-site-internet/'];
+
 /** Les quatre adresses de la page dont on donne une adresse, dans n'importe quelle langue. */
 export const versionsDe = (chemin) => PAGES.find((page) => LANGUES.some((l) => page[l] === chemin));

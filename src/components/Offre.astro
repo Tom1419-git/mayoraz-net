@@ -76,6 +76,7 @@ const ld = [
     <p class="cs-suite"><strong>{t.evolutif[0]}</strong> {t.evolutif[1]}</p>
     <p class="cs-suite"><strong>{t.hebergement[0]}</strong> {t.hebergement[1]}</p>
     <p class="cs-suite"><strong>{t.ensuite[0]}</strong>{t.ensuite[1]}</p>
+    {t.guide && <p class="cs-suite"><a class="sw-link" href="/guide-prix-site-internet/">{t.guide} →</a></p>}
   </section>
 
   <section class="cs-bloc">
@@ -83,6 +84,7 @@ const ld = [
     <div class="project-grid">
       {clients.map((p) => <ProjectCard project={p} variant="full" lang={lang} />)}
     </div>
+    <p class="cs-suite">{t.detailProjets} {clients.map((p, i) => <>{i > 0 && ' · '}<a class="sw-link" href={p.page}>{p.title}</a></>)}</p>
   </section>
 
   <section class="cs-bloc">
