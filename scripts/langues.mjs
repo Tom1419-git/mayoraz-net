@@ -8,7 +8,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { FRANCAIS_SEUL, LANGUES, PAGES, SITE } from '../src/data/adresses.mjs';
+import { LANGUES, PAGES, SITE } from '../src/data/adresses.mjs';
 
 const DIST = 'dist';
 const fichier = (adresse) => path.join(DIST, adresse, 'index.html');
@@ -149,8 +149,6 @@ function versLangue(html, page, langue, dico) {
             .replace(/(<option value="FR"[^>]*?) selected/, '$1')
             .replace(`<option value="${langue.toUpperCase()}"`, `<option value="${langue.toUpperCase()}" selected`);
     }
-    // Liens vers une page qui n'existe qu'en français : retirés des autres langues.
-    html = html.replace(/<a\b[^>]*\sdata-fr-seul[^>]*>[\s\S]*?<\/a>/g, '');
     // Captures d'une interface traduite : la version anglaise remplace la française.
     html = html.replace(/(\/media\/img\/projets\/[a-z-]+)-fr\.(webp|jpg)/g, '$1-en.$2');
     // Liens internes vers la même langue. Les <link hreflang> et le menu de langue gardent les leurs.
@@ -177,7 +175,7 @@ export function fabriquerLangues() {
         // Cloudflare sert la page 404 la plus proche : /de/404.html sous /de/.
         ecrire(path.join(DIST, '404.html'), path.join(DIST, langue, '404.html'), null);
         fs.writeFileSync(path.join(DIST, `search-index-${langue}.json`), JSON.stringify({
-            pages: index.pages.filter((p) => !FRANCAIS_SEUL.includes(p.url)).map((p) => ({ ...p, url: lien(p.url, langue), title: dico[p.title] ?? p.title })),
+            pages: index.pages.map((p) => ({ ...p, url: lien(p.url, langue), title: dico[p.title] ?? p.title })),
         }));
     }
     for (const source of [...PAGES.map((p) => fichier(p.fr)), path.join(DIST, '404.html')]) {

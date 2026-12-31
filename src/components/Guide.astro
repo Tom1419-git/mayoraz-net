@@ -1,0 +1,143 @@
+---
+// Guide des prix, commun aux quatre langues. Les textes sont dans src/data/guide.ts.
+import Layout from '../layouts/Layout.astro';
+import { guide, adresses, publie, maj } from '../data/guide';
+import { offre, adresses as offres, type Langue } from '../data/offre';
+
+interface Props { lang: Langue }
+const { lang } = Astro.props;
+const t = guide[lang];
+const site = 'https://mayoraz-net.ch';
+const url = site + adresses[lang];
+
+// Visuels générés (ne pas les présenter comme des photos). L'image de partage porte un titre en
+// français : elle ne sert qu'à la page française. L'illustration est sans texte.
+const partage = lang === 'fr' ? { src: '/media/img/guide-prix-partage.png', alt: 'Combien coûte un site internet pour un artisan ? Croquis d’une page web sur un établi.' } : undefined;
+const illustration = { src: '/media/img/guide-prix-illustration.webp', alt: t.illustrationAlt };
+const ids = ['solutions', 'trois-ans', 'choisir', 'propriete', 'pieges', 'questions', 'sans-site', 'sources'];
+
+const ld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: t.titre,
+    description: t.description,
+    inLanguage: lang,
+    datePublished: publie,
+    dateModified: maj,
+    image: `${site}${illustration.src}`,
+    mainEntityOfPage: url,
+    author: { '@type': 'Person', '@id': `${site}/#person`, name: 'Thomas Mayoraz' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: t.accueil, item: `${site}${lang === 'fr' ? '/' : `/${lang}/`}` },
+      { '@type': 'ListItem', position: 2, name: offre[lang].service, item: site + offres[lang] },
+      { '@type': 'ListItem', position: 3, name: t.titre, item: url },
+    ],
+  },
+];
+---
+<Layout title={t.titre} description={t.description} cssFile="/media/css/guide.css" image={illustration.src} imageAlt={illustration.alt} imagePartage={partage} lang={lang}>
+  <section class="sw-section page-intro">
+    <p class="sw-eyebrow">// {t.surtitre}</p>
+    <h1 class="sw-title page-title">{t.h1[0]}<br><span class="hero-dim">{t.h1[1]}</span></h1>
+    <p class="gd-maj">{t.signature} <time datetime={maj}>{t.majTexte}</time>.</p>
+    <div class="gd-reponse">
+      <h2>{t.reponseTitre}</h2>
+      <p set:html={t.reponse} />
+      <p class="gd-note">{t.note}</p>
+    </div>
+  </section>
+
+  <img class="gd-illustration" src={illustration.src} alt={illustration.alt} width="1600" height="640" decoding="async" />
+
+  <nav class="gd-sommaire" aria-label={t.sommaireTitre}>
+    <h2>{t.sommaireTitre}</h2>
+    <ol>{t.sommaire.map((texte, i) => <li><a href={`#${ids[i]}`}>{texte}</a></li>)}</ol>
+  </nav>
+
+  <section class="gd-bloc" id="solutions">
+    <h2 class="sw-title">{t.sommaire[0]}</h2>
+    <table class="gd-tableau">
+      <thead><tr><th scope="col">{t.solution}</th>{t.colonnes.map((c) => <th scope="col">{c}</th>)}</tr></thead>
+      <tbody>
+        {t.solutions.map((s) => (
+          <tr>
+            <th scope="row">{s.nom}<small>{s.detail}</small></th>
+            {s.cases.map((texte, i) => <td data-label={t.colonnes[i]}>{texte}</td>)}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p>{t.solutionsNote}</p>
+  </section>
+
+  <section class="gd-bloc" id="trois-ans">
+    <h2 class="sw-title">{t.sommaire[1]}</h2>
+    <p>{t.troisIntro}</p>
+    <table class="gd-tableau">
+      <thead><tr>{t.totauxColonnes.map((c) => <th scope="col">{c}</th>)}</tr></thead>
+      <tbody>
+        {t.totaux.map(([nom, total, calcul]) => <tr><th scope="row">{nom}</th><td data-label={t.totauxColonnes[1]}>{total}</td><td data-label={t.totauxColonnes[2]}>{calcul}</td></tr>)}
+      </tbody>
+    </table>
+    {t.troisNotes.map((x) => <p>{x}</p>)}
+  </section>
+
+  <section class="gd-bloc" id="choisir">
+    <h2 class="sw-title">{t.sommaire[2]}</h2>
+    {t.choix.map(([titre, texte]) => <><h3>{titre}</h3><p>{texte}</p></>)}
+  </section>
+
+  <section class="gd-bloc" id="propriete">
+    <h2 class="sw-title">{t.sommaire[3]}</h2>
+    <dl class="gd-mots">
+      {t.mots.map(([mot, texte]) => <><dt>{mot}</dt><dd>{texte}</dd></>)}
+    </dl>
+  </section>
+
+  <section class="gd-bloc" id="pieges">
+    <h2 class="sw-title">{t.sommaire[4]}</h2>
+    <ul class="gd-points">
+      {t.pieges.map(([titre, texte]) => <li><strong>{titre}</strong> {texte}</li>)}
+      <li><strong>{t.promesse[0]}</strong> {t.promesse[1]} <a class="sw-link" href={t.liensGoogle.seo} target="_blank" rel="noopener">{t.promesse[2]}</a>.</li>
+    </ul>
+  </section>
+
+  <section class="gd-bloc" id="questions">
+    <h2 class="sw-title">{t.sommaire[5]}</h2>
+    <ol class="gd-questions">{t.questions.map((q) => <li>{q}</li>)}</ol>
+  </section>
+
+  <section class="gd-bloc" id="sans-site">
+    <h2 class="sw-title">{t.sommaire[6]}</h2>
+    <p>{t.sansSite[0]}</p>
+    <p>{t.sansSite[1][0]} <a class="sw-link" href={t.liensGoogle.fiche} target="_blank" rel="noopener">{t.sansSite[1][1]}</a>. {t.sansSite[1][2]}</p>
+    <p>{t.sansSite[2]}</p>
+  </section>
+
+  <section class="gd-bloc" id="sources">
+    <h2 class="sw-title">{t.sommaire[7]}</h2>
+    <p>{t.sourcesIntro}</p>
+    <ul class="gd-sources">
+      {t.sources.map((s) => <li><a class="sw-link" href={s.url} target="_blank" rel="noopener">{s.nom}</a>{s.suite}</li>)}
+      <li><a class="sw-link" href="/creation-site-internet/">{t.mesPrix}</a>.</li>
+    </ul>
+    <p>{t.projets[0]} <a class="sw-link" href="/sites-web/garage-darbellay/">Garage Darbellay</a> {t.projets[1]} <a class="sw-link" href="/sites-web/bionimaux/">Bionimaux</a>. {t.erreur[0]} <a class="sw-link" href="/contact/">{t.erreur[1]}</a>.</p>
+  </section>
+
+  <aside class="site-ask">
+    <div>
+      <h2>{t.fin[0]}</h2>
+      <p>{t.fin[1]}</p>
+    </div>
+    <a href="/creation-site-internet/" class="sw-btn sw-btn--accent">{t.fin[2]} <span aria-hidden="true">→</span></a>
+  </aside>
+
+  <Fragment slot="scripts">
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(ld)} />
+  </Fragment>
+</Layout>

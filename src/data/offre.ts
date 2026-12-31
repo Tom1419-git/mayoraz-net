@@ -43,8 +43,8 @@ interface Texte {
   enLigne: string;
   /** Phrase avant les liens vers les pages des projets clients. */
   detailProjets: string;
-  /** Lien vers le guide des prix, qui n'existe qu'en français. */
-  guide?: string;
+  /** Lien vers le guide des prix (src/data/guide.ts). */
+  guide: string;
   deroulement: string;
   etapes: [string, string][];
   qui: string;
@@ -183,6 +183,7 @@ export const offre: Record<Langue, Texte> = {
     ensuite: [`Optional yearly plan: CHF ${suivi}`, ', from the second year. I take care of your domain name, monitor the website, make two small changes a year and send you a yearly review. Without the plan, you manage your domain name yourself. For an online shop or a special request, I give you a quote before we start.'],
     enLigne: 'Websites already online',
     detailProjets: 'The need, the choices and the measurements for each site:',
+    guide: 'Still comparing? The guide to website prices in French-speaking Switzerland',
     deroulement: 'How it works',
     etapes: [
       ['You write to me', 'Tell me about your business, where you are based and your current website, if you have one.'],
@@ -272,6 +273,7 @@ export const offre: Record<Langue, Texte> = {
     ensuite: [`Betreuung auf Wunsch: CHF ${suivi} pro Jahr`, ', ab dem zweiten Jahr. Ich kümmere mich um Ihren Domainnamen, überwache die Website, nehme zwei kleine Änderungen pro Jahr vor und schicke Ihnen einen Jahresrückblick. Ohne Betreuung verwalten Sie Ihren Domainnamen selbst. Für einen Onlineshop oder besondere Wünsche erhalten Sie eine Offerte, bevor es losgeht.'],
     enLigne: 'Websites, die bereits online sind',
     detailProjets: 'Bedarf, Entscheide und Messwerte zu jeder Website:',
+    guide: 'Sie vergleichen noch? Der Ratgeber zu den Website-Preisen in der Westschweiz',
     deroulement: 'So läuft es ab',
     etapes: [
       ['Sie schreiben mir', 'Was Sie machen, in welcher Gemeinde Sie sind und welche Website Sie heute haben, falls es eine gibt.'],
@@ -361,6 +363,7 @@ export const offre: Record<Langue, Texte> = {
     ensuite: [`Assistenza facoltativa: CHF ${suivi} all’anno`, ', dal secondo anno. Mi occupo del Suo nome di dominio, tengo sotto controllo il sito, faccio due piccole modifiche all’anno e Le invio un resoconto annuale. Senza assistenza, gestisce Lei il Suo nome di dominio. Per un negozio online o un’esigenza particolare, Le preparo un preventivo prima di iniziare.'],
     enLigne: 'Siti già online',
     detailProjets: 'Esigenza, scelte e misure di ogni sito:',
+    guide: 'Sta ancora confrontando? La guida ai prezzi dei siti web in Svizzera romanda',
     deroulement: 'Come funziona',
     etapes: [
       ['Lei mi scrive', 'Mi parli della Sua attività, del Suo comune e del Suo sito attuale, se ne ha uno.'],

@@ -15,6 +15,8 @@ export const PAGES = [
   p('/creation-site-internet/', '/web-design-lausanne/', '/website-erstellen-lassen/', '/creazione-siti-web/', { aPart: true }),
   // Écrite à part elle aussi (src/data/analyse.ts).
   p('/analyse-site-internet/', '/free-website-check/', '/website-check/', '/analisi-sito-web/', { aPart: true }),
+  // Écrite à part (src/data/guide.ts).
+  p('/guide-prix-site-internet/', '/website-prices/', '/website-kosten/', '/prezzi-sito-web/', { aPart: true }),
   p('/builds-pc/', '/pc-builds/', '/pc-eigenbau/', '/pc-assemblati/'),
   p('/autres-projets/', '/other-projects/', '/weitere-projekte/', '/altri-progetti/'),
   p('/autres-projets/zikasso/', '/other-projects/zikasso/', '/weitere-projekte/zikasso/', '/altri-progetti/zikasso/'),
@@ -30,9 +32,6 @@ export const PAGES = [
   p('/contact/merci/', '/contact/thank-you/', '/kontakt/danke/', '/contatti/grazie/', { cachee: true }),
   p('/jeu-trex/', '/admin-run/', '/admin-run/', '/admin-run/', { cachee: true }),
 ];
-
-/** Pages écrites en français seulement : ni traduction ni hreflang. Le menu de langue mène alors aux accueils. */
-export const FRANCAIS_SEUL = ['/guide-prix-site-internet/'];
 
 /** Les quatre adresses de la page dont on donne une adresse, dans n'importe quelle langue. */
 export const versionsDe = (chemin) => PAGES.find((page) => LANGUES.some((l) => page[l] === chemin));
