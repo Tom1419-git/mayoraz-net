@@ -6,7 +6,7 @@
 import { offre, suivi, type Langue } from './offre';
 
 export const publie = '2026-12-30';
-export const maj = '2026-12-30';
+export const maj = '2026-12-31';
 
 export const adresses: Record<Langue, string> = {
   fr: '/guide-prix-site-internet/',
@@ -17,6 +17,8 @@ export const adresses: Record<Langue, string> = {
 
 const [vitrine, complet, gere] = offre.fr.formules.map((f) => f.prix);
 const trois = vitrine + 2 * suivi;
+// Sans suivi : la première année est comprise, puis le client paie son domaine .ch (tarif Infomaniak, voir Sources).
+const sansSuivi = Math.round(vitrine + 2 * 10.7);
 
 const creator = 'https://www.infomaniak.com/fr/creer-un-site/site-creator/tarifs';
 const domaine = 'https://www.infomaniak.com/fr/domaines/tarifs/ch';
@@ -72,7 +74,7 @@ export const guide: Record<Langue, Guide> = {
     surtitre: 'Guide pour artisans et petits commerces',
     h1: ['Combien coûte un site internet', 'pour un artisan en Suisse romande ?'],
     signature: 'Par Thomas Mayoraz. Mis à jour le',
-    majTexte: '30 décembre 2026',
+    majTexte: '31 décembre 2026',
     reponseTitre: 'La réponse courte',
     reponse: `Si vous le faites vous-même avec un outil en ligne, comptez <strong>environ 40 à 80 CHF par an</strong>, nom de domaine compris et hors TVA, plus vos heures. Si vous le confiez à quelqu’un, les prix de départ que j’ai lus vont de <strong>${vitrine} à 890 CHF la première année</strong> pour un site simple, ou 790 CHF de mise en place plus 348 CHF de frais annuels. Ces offres ne contiennent pas la même chose : comparez ce qui est compris, pas seulement le premier chiffre.`,
     note: 'À savoir : je vends ce service. Mes prix figurent ici à côté de ceux des autres, avec les sources.',
@@ -104,9 +106,10 @@ export const guide: Record<Langue, Guide> = {
     totaux: [
       ['Infomaniak Site Creator Lite, fait par vous', '152,80 CHF hors TVA, plus vos heures', '37,80, puis deux fois 46,80 et deux fois 10,70 pour le nom de domaine.'],
       ['Mon site vitrine avec suivi', `${trois} CHF`, `${vitrine}, puis deux fois ${suivi}.`],
+      ['Mon site vitrine sans suivi', `environ ${sansSuivi} CHF`, `${vitrine}, puis deux fois le nom de domaine à 10,70.`],
       ['localsearch MyWEBSITE, pack S', 'de 1486 à 1834 CHF', '790, plus deux ou trois fois 348 : la page ne dit pas si les frais annuels sont dus la première année.'],
     ],
-    troisNotes: ['Sans suivi, vous payez vous-même votre nom de domaine.', 'Aucun de ces totaux ne compte les gros changements demandés plus tard. webromand n’est pas dans ce tableau, faute de prix publié pour les années suivantes.'],
+    troisNotes: [offre.fr.sansSuivi, 'Aucun de ces totaux ne compte les gros changements demandés plus tard. webromand n’est pas dans ce tableau, faute de prix publié pour les années suivantes.'],
     choix: [
       ['Le faire vous-même', 'C’est le bon choix si vous avez quelques soirées, si vous aimez essayer et si une présentation simple suffit. C’est de loin le moins cher en argent. La difficulté n’est pas l’outil, mais d’écrire les textes, de choisir les photos et de tenir le site à jour.'],
       ['Un indépendant', 'C’est le bon choix si vous voulez un seul interlocuteur et un prix contenu. La limite : une seule personne, donc des délais et des absences possibles. Demandez ce qui se passe si elle arrête, et vérifiez que vous pouvez repartir avec votre nom de domaine et votre site.'],
@@ -163,7 +166,7 @@ export const guide: Record<Langue, Guide> = {
     surtitre: 'A guide for tradespeople and small shops',
     h1: ['How much does a website cost', 'for a tradesperson in French-speaking Switzerland?'],
     signature: 'By Thomas Mayoraz. Updated on',
-    majTexte: '30 December 2026',
+    majTexte: '31 December 2026',
     reponseTitre: 'The short answer',
     reponse: `If you do it yourself with an online tool, expect <strong>about CHF 40 to 80 a year</strong>, domain name included and excluding VAT, plus your hours. If you have someone do it, the starting prices I read range from <strong>CHF ${vitrine} to 890 for the first year</strong> for a simple website, or CHF 790 in setup costs plus CHF 348 in yearly fees. These offers do not contain the same things: compare what is included, not just the first figure.`,
     note: 'Please note: I sell this service. My prices appear here next to other people’s, with the sources.',
@@ -195,9 +198,10 @@ export const guide: Record<Langue, Guide> = {
     totaux: [
       ['Infomaniak Site Creator Lite, done by you', 'CHF 152.80 excluding VAT, plus your hours', '37.80, then twice 46.80 and twice 10.70 for the domain name.'],
       ['My simple website with the yearly plan', `CHF ${trois}`, `${vitrine}, then twice ${suivi}.`],
+      ['My simple website without the yearly plan', `about CHF ${sansSuivi}`, `${vitrine}, then twice 10.70 for the domain name.`],
       ['localsearch MyWEBSITE, S pack', 'CHF 1486 to 1834', '790, plus two or three times 348: the page does not say whether the yearly fee is due in the first year.'],
     ],
-    troisNotes: ['Without the yearly plan, you pay for your domain name yourself.', 'None of these totals includes larger changes requested later. webromand is not in this table because it publishes no price for the following years.'],
+    troisNotes: [offre.en.sansSuivi, 'None of these totals includes larger changes requested later. webromand is not in this table because it publishes no price for the following years.'],
     choix: [
       ['Doing it yourself', 'This is the right choice if you have a few evenings to spare, you like trying things out and a simple presentation is enough. It is by far the cheapest in money. The hard part is not the tool: it is writing the text, choosing the photos and keeping the website up to date.'],
       ['A freelancer', 'This is the right choice if you want a single contact and a moderate price. The limit: it is one person, so there may be delays and absences. Ask what happens if they stop, and check that you can leave with your domain name and your website.'],
@@ -254,7 +258,7 @@ export const guide: Record<Langue, Guide> = {
     surtitre: 'Ratgeber für Handwerksbetriebe und kleine Geschäfte',
     h1: ['Was kostet eine Website', 'für einen Handwerksbetrieb in der Westschweiz?'],
     signature: 'Von Thomas Mayoraz. Aktualisiert am',
-    majTexte: '30. Dezember 2026',
+    majTexte: '31. Dezember 2026',
     reponseTitre: 'Die kurze Antwort',
     reponse: `Wenn Sie die Website mit einem Online-Werkzeug selber machen, rechnen Sie mit <strong>rund CHF 40 bis 80 pro Jahr</strong>, Domainname inbegriffen und ohne MWST, dazu kommen Ihre Arbeitsstunden. Wenn Sie jemanden beauftragen, reichen die Einstiegspreise, die ich gelesen habe, für eine einfache Website von <strong>CHF ${vitrine} bis 890 im ersten Jahr</strong>, oder CHF 790 für die Einrichtung plus CHF 348 Jahresgebühr. Diese Angebote enthalten nicht dasselbe: Vergleichen Sie, was inbegriffen ist, und nicht nur die erste Zahl.`,
     note: 'Gut zu wissen: Ich verkaufe diese Dienstleistung. Meine Preise stehen hier neben denen der anderen, mit Quellen.',
@@ -286,9 +290,10 @@ export const guide: Record<Langue, Guide> = {
     totaux: [
       ['Infomaniak Site Creator Lite, von Ihnen selbst erstellt', 'CHF 152.80 ohne MWST, plus Ihre Arbeitsstunden', '37.80, dann zweimal 46.80 und zweimal 10.70 für den Domainnamen.'],
       ['Meine einfache Website mit Betreuung', `CHF ${trois}`, `${vitrine}, dann zweimal ${suivi}.`],
+      ['Meine einfache Website ohne Betreuung', `rund CHF ${sansSuivi}`, `${vitrine}, dann zweimal 10.70 für den Domainnamen.`],
       ['localsearch MyWEBSITE, Paket S', 'CHF 1486 bis 1834', '790, plus zwei- oder dreimal 348: Die Seite sagt nicht, ob die Jahresgebühr schon im ersten Jahr fällig ist.'],
     ],
-    troisNotes: ['Ohne Betreuung bezahlen Sie Ihren Domainnamen selbst.', 'Keines dieser Totale enthält grössere Änderungen, die später verlangt werden. webromand fehlt in dieser Tabelle, weil für die folgenden Jahre kein Preis veröffentlicht ist.'],
+    troisNotes: [offre.de.sansSuivi, 'Keines dieser Totale enthält grössere Änderungen, die später verlangt werden. webromand fehlt in dieser Tabelle, weil für die folgenden Jahre kein Preis veröffentlicht ist.'],
     choix: [
       ['Selber machen', 'Das ist die richtige Wahl, wenn Sie ein paar Abende Zeit haben, gern ausprobieren und eine einfache Vorstellung genügt. In Geld ist es mit Abstand am günstigsten. Schwierig ist nicht das Werkzeug, sondern die Texte zu schreiben, die Fotos auszuwählen und die Website aktuell zu halten.'],
       ['Eine selbstständige Person', 'Das ist die richtige Wahl, wenn Sie eine einzige Ansprechperson und einen überschaubaren Preis möchten. Die Grenze: Es ist nur eine Person, Verzögerungen und Abwesenheiten sind also möglich. Fragen Sie, was geschieht, wenn sie aufhört, und prüfen Sie, ob Sie Domainname und Website mitnehmen können.'],
@@ -345,7 +350,7 @@ export const guide: Record<Langue, Guide> = {
     surtitre: 'Guida per artigiani e piccoli negozi',
     h1: ['Quanto costa un sito web', 'per un artigiano nella Svizzera romanda?'],
     signature: 'Di Thomas Mayoraz. Aggiornato il',
-    majTexte: '30 dicembre 2026',
+    majTexte: '31 dicembre 2026',
     reponseTitre: 'La risposta breve',
     reponse: `Se lo fa Lei con uno strumento online, conti <strong>da 40 a 80 CHF circa all’anno</strong>, nome di dominio incluso e IVA esclusa, più le Sue ore. Se lo affida a qualcuno, i prezzi di partenza che ho letto vanno da <strong>${vitrine} a 890 CHF il primo anno</strong> per un sito semplice, oppure 790 CHF di attivazione più 348 CHF di costi annuali. Queste offerte non contengono le stesse cose: confronti che cosa è incluso, non solo la prima cifra.`,
     note: 'Da sapere: vendo questo servizio. I miei prezzi figurano qui accanto a quelli degli altri, con le fonti.',
@@ -377,9 +382,10 @@ export const guide: Record<Langue, Guide> = {
     totaux: [
       ['Infomaniak Site Creator Lite, fatto da Lei', '152.80 CHF IVA esclusa, più le Sue ore', '37.80, poi due volte 46.80 e due volte 10.70 per il nome di dominio.'],
       ['Il mio sito semplice con assistenza', `${trois} CHF`, `${vitrine}, poi due volte ${suivi}.`],
+      ['Il mio sito semplice senza assistenza', `circa ${sansSuivi} CHF`, `${vitrine}, poi due volte 10.70 per il nome di dominio.`],
       ['localsearch MyWEBSITE, pacchetto S', 'da 1486 a 1834 CHF', '790, più due o tre volte 348: la pagina non dice se i costi annuali sono dovuti già il primo anno.'],
     ],
-    troisNotes: ['Senza assistenza, paga Lei il Suo nome di dominio.', 'Nessuno di questi totali comprende le modifiche importanti richieste in seguito. webromand non compare in questa tabella perché non pubblica un prezzo per gli anni successivi.'],
+    troisNotes: [offre.it.sansSuivi, 'Nessuno di questi totali comprende le modifiche importanti richieste in seguito. webromand non compare in questa tabella perché non pubblica un prezzo per gli anni successivi.'],
     choix: [
       ['Farlo da sé', 'È la scelta giusta se ha qualche serata a disposizione, se Le piace provare e se Le basta una presentazione semplice. In denaro è di gran lunga la soluzione meno cara. La difficoltà non è lo strumento, ma scrivere i testi, scegliere le foto e tenere aggiornato il sito.'],
       ['Un indipendente', 'È la scelta giusta se desidera un unico interlocutore e un prezzo contenuto. Il limite: è una sola persona, quindi sono possibili ritardi e assenze. Chieda che cosa succede se smette, e verifichi di poter ripartire con il Suo nome di dominio e il Suo sito.'],

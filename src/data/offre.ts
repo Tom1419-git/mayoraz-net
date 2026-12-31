@@ -40,6 +40,7 @@ interface Texte {
   /** Cloudflare est américain : ne pas écrire que tout est suisse, seulement le nom de domaine. */
   hebergement: [string, string];
   ensuite: [string, string];
+  sansSuivi: string;
   enLigne: string;
   /** Phrase avant les liens vers les pages des projets clients. */
   detailProjets: string;
@@ -54,6 +55,14 @@ interface Texte {
   faq: { q: string; a: string }[];
   fin: [string, string];
 }
+
+/** Ce qui reste sans le suivi (site vitrine seulement). Repris dans la FAQ et dans le guide des prix. */
+const sansSuivi: Record<Langue, string> = {
+  fr: `Le suivi à ${suivi} CHF par an est facultatif. Sans lui, l'hébergement de votre site vitrine reste gratuit. Vous payez vous-même votre nom de domaine, et la surveillance et les modifications ne sont plus comprises.`,
+  en: `The CHF ${suivi} yearly plan is optional. Without it, hosting for your simple website remains free. You pay for your domain name yourself, and monitoring and changes are no longer included.`,
+  de: `Die Betreuung für CHF ${suivi} pro Jahr ist freiwillig. Ohne sie bleibt das Hosting Ihrer einfachen Website kostenlos. Ihren Domainnamen bezahlen Sie selbst, und Überwachung und Änderungen sind nicht mehr inbegriffen.`,
+  it: `L’assistenza a CHF ${suivi} all’anno è facoltativa. Senza di essa, l’hosting del Suo sito semplice resta gratuito. Paga Lei il Suo nome di dominio, e il controllo del sito e le modifiche non sono più compresi.`,
+};
 
 export const offre: Record<Langue, Texte> = {
   fr: {
@@ -94,7 +103,8 @@ export const offre: Record<Langue, Texte> = {
     conseil: 'Recommandée',
     evolutif: ['Prix évolutif selon votre projet.', 'Vous connaissez le montant avant de commencer.'],
     hebergement: ['Hébergement et nom de domaine.', 'En général, votre site est hébergé chez Cloudflare et votre nom de domaine est pris chez Infomaniak, en Suisse. Vous avez déjà un site ou un CMS ? Je m’adapte.'],
-    ensuite: [`Suivi facultatif : ${suivi} CHF par an`, ", dès la deuxième année. Je m'occupe de votre nom de domaine, je surveille le site, je fais deux petites modifications par an et je vous envoie un bilan. Sans suivi, vous gérez votre nom de domaine vous-même. Une boutique en ligne ou un besoin particulier : je vous fais un devis avant de commencer."],
+    ensuite: [`Suivi facultatif : ${suivi} CHF par an`, ", dès la deuxième année. Je m'occupe de votre nom de domaine, je surveille le site, je fais deux petites modifications par an et je vous envoie un bilan. Une boutique en ligne ou un besoin particulier : je vous fais un devis avant de commencer."],
+    sansSuivi: sansSuivi.fr,
     enLigne: 'Sites déjà en ligne',
     detailProjets: 'Le besoin, les choix et les mesures de chaque site :',
     guide: 'Vous comparez encore ? Le guide des prix d’un site en Suisse romande',
@@ -116,7 +126,7 @@ export const offre: Record<Langue, Texte> = {
       },
       {
         q: `Le suivi à ${suivi} CHF par an est-il obligatoire ?`,
-        a: 'Non. Il est utile si vous voulez que je m’occupe de votre nom de domaine, que je surveille le site et que je fasse deux petites modifications par an. Un bilan de l’année est aussi compris. Sans suivi, vous gérez votre nom de domaine vous-même. Les changements plus importants font l’objet d’un devis séparé.',
+        a: `Non. ${sansSuivi.fr} Il est utile si vous voulez que je m’occupe de votre nom de domaine, que je surveille le site et que je fasse deux petites modifications par an. Un bilan de l’année est aussi compris. Les changements plus importants font l’objet d’un devis séparé.`,
       },
       {
         q: 'Où mon site est-il hébergé ?',
@@ -180,7 +190,8 @@ export const offre: Record<Langue, Texte> = {
     conseil: 'Recommended',
     evolutif: ['The price depends on your project.', 'You know the amount before we start.'],
     hebergement: ['Hosting and domain name.', 'Your website is usually hosted with Cloudflare and your domain name is registered with Infomaniak, in Switzerland. Already have a website or a CMS? I can work with it.'],
-    ensuite: [`Optional yearly plan: CHF ${suivi}`, ', from the second year. I take care of your domain name, monitor the website, make two small changes a year and send you a yearly review. Without the plan, you manage your domain name yourself. For an online shop or a special request, I give you a quote before we start.'],
+    ensuite: [`Optional yearly plan: CHF ${suivi}`, ', from the second year. I take care of your domain name, monitor the website, make two small changes a year and send you a yearly review. For an online shop or a special request, I give you a quote before we start.'],
+    sansSuivi: sansSuivi.en,
     enLigne: 'Websites already online',
     detailProjets: 'The need, the choices and the measurements for each site:',
     guide: 'Still comparing? The guide to website prices in French-speaking Switzerland',
@@ -202,7 +213,7 @@ export const offre: Record<Langue, Texte> = {
       },
       {
         q: `Is the CHF ${suivi} yearly plan compulsory?`,
-        a: 'No. It is useful if you want me to take care of your domain name, monitor the website and make two small changes a year. A yearly review is also included. Without the plan, you manage your domain name yourself. Larger changes are quoted separately.',
+        a: `No. ${sansSuivi.en} It is useful if you want me to take care of your domain name, monitor the website and make two small changes a year. A yearly review is also included. Larger changes are quoted separately.`,
       },
       {
         q: 'Where is my website hosted?',
@@ -270,7 +281,8 @@ export const offre: Record<Langue, Texte> = {
     conseil: 'Empfohlen',
     evolutif: ['Der Preis richtet sich nach Ihrem Projekt.', 'Sie kennen den Betrag, bevor es losgeht.'],
     hebergement: ['Hosting und Domainname.', 'Ihre Website wird in der Regel bei Cloudflare gehostet, Ihr Domainname wird bei Infomaniak in der Schweiz registriert. Sie haben bereits eine Website oder ein CMS? Ich passe mich an.'],
-    ensuite: [`Betreuung auf Wunsch: CHF ${suivi} pro Jahr`, ', ab dem zweiten Jahr. Ich kümmere mich um Ihren Domainnamen, überwache die Website, nehme zwei kleine Änderungen pro Jahr vor und schicke Ihnen einen Jahresrückblick. Ohne Betreuung verwalten Sie Ihren Domainnamen selbst. Für einen Onlineshop oder besondere Wünsche erhalten Sie eine Offerte, bevor es losgeht.'],
+    ensuite: [`Betreuung auf Wunsch: CHF ${suivi} pro Jahr`, ', ab dem zweiten Jahr. Ich kümmere mich um Ihren Domainnamen, überwache die Website, nehme zwei kleine Änderungen pro Jahr vor und schicke Ihnen einen Jahresrückblick. Für einen Onlineshop oder besondere Wünsche erhalten Sie eine Offerte, bevor es losgeht.'],
+    sansSuivi: sansSuivi.de,
     enLigne: 'Websites, die bereits online sind',
     detailProjets: 'Bedarf, Entscheide und Messwerte zu jeder Website:',
     guide: 'Sie vergleichen noch? Der Ratgeber zu den Website-Preisen in der Westschweiz',
@@ -292,7 +304,7 @@ export const offre: Record<Langue, Texte> = {
       },
       {
         q: `Ist die Betreuung für CHF ${suivi} pro Jahr obligatorisch?`,
-        a: 'Nein. Sie lohnt sich, wenn ich mich um Ihren Domainnamen kümmern, die Website überwachen und zwei kleine Änderungen pro Jahr vornehmen soll. Ein Jahresrückblick ist ebenfalls inbegriffen. Ohne Betreuung verwalten Sie Ihren Domainnamen selbst. Für grössere Änderungen erhalten Sie eine separate Offerte.',
+        a: `Nein. ${sansSuivi.de} Sie lohnt sich, wenn ich mich um Ihren Domainnamen kümmern, die Website überwachen und zwei kleine Änderungen pro Jahr vornehmen soll. Ein Jahresrückblick ist ebenfalls inbegriffen. Für grössere Änderungen erhalten Sie eine separate Offerte.`,
       },
       {
         q: 'Wo wird meine Website gehostet?',
@@ -360,7 +372,8 @@ export const offre: Record<Langue, Texte> = {
     conseil: 'Consigliato',
     evolutif: ['Il prezzo dipende dal Suo progetto.', 'Conosce l’importo prima di iniziare.'],
     hebergement: ['Hosting e nome di dominio.', 'Di norma, il Suo sito è ospitato da Cloudflare e il Suo nome di dominio è registrato presso Infomaniak, in Svizzera. Ha già un sito o un CMS? Mi adatto.'],
-    ensuite: [`Assistenza facoltativa: CHF ${suivi} all’anno`, ', dal secondo anno. Mi occupo del Suo nome di dominio, tengo sotto controllo il sito, faccio due piccole modifiche all’anno e Le invio un resoconto annuale. Senza assistenza, gestisce Lei il Suo nome di dominio. Per un negozio online o un’esigenza particolare, Le preparo un preventivo prima di iniziare.'],
+    ensuite: [`Assistenza facoltativa: CHF ${suivi} all’anno`, ', dal secondo anno. Mi occupo del Suo nome di dominio, tengo sotto controllo il sito, faccio due piccole modifiche all’anno e Le invio un resoconto annuale. Per un negozio online o un’esigenza particolare, Le preparo un preventivo prima di iniziare.'],
+    sansSuivi: sansSuivi.it,
     enLigne: 'Siti già online',
     detailProjets: 'Esigenza, scelte e misure di ogni sito:',
     guide: 'Sta ancora confrontando? La guida ai prezzi dei siti web in Svizzera romanda',
@@ -382,7 +395,7 @@ export const offre: Record<Langue, Texte> = {
       },
       {
         q: `L’assistenza a CHF ${suivi} all’anno è obbligatoria?`,
-        a: 'No. È utile se desidera che mi occupi del Suo nome di dominio, tenga sotto controllo il sito e faccia due piccole modifiche all’anno. È incluso anche un resoconto annuale. Senza assistenza, gestisce Lei il Suo nome di dominio. Per le modifiche più importanti preparo un preventivo separato.',
+        a: `No. ${sansSuivi.it} È utile se desidera che mi occupi del Suo nome di dominio, tenga sotto controllo il sito e faccia due piccole modifiche all’anno. È incluso anche un resoconto annuale. Per le modifiche più importanti preparo un preventivo separato.`,
       },
       {
         q: 'Dov’è ospitato il mio sito?',
