@@ -57,7 +57,7 @@ interface Texte {
 
 export const offre: Record<Langue, Texte> = {
   fr: {
-    titre: 'Création de site internet à Lausanne, dès 600 CHF | Thomas Mayoraz',
+    titre: 'Création de site internet à Lausanne, dès 600 CHF',
     description: 'Création de sites internet pour commerces, artisans et associations à Lausanne et en Suisse romande. Dès 600 CHF, première année comprise, maquette gratuite.',
     service: 'Création de site internet',
     zones: ['Lausanne', 'Vaud', 'Valais', 'Suisse romande'],
@@ -232,7 +232,7 @@ export const offre: Record<Langue, Texte> = {
   },
 
   de: {
-    titre: 'Website erstellen lassen in Lausanne, ab CHF 600 | Thomas Mayoraz',
+    titre: 'Website erstellen lassen in Lausanne, ab CHF 600',
     description: 'Websites für Geschäfte, Handwerksbetriebe und Vereine in Lausanne und der Westschweiz. Ab CHF 600, erstes Jahr inbegriffen, kostenloser Entwurf.',
     service: 'Erstellung von Websites',
     zones: ['Lausanne', 'Waadt', 'Wallis', 'Westschweiz'],
@@ -321,7 +321,7 @@ export const offre: Record<Langue, Texte> = {
   },
 
   it: {
-    titre: 'Creazione di siti web a Losanna, da CHF 600 | Thomas Mayoraz',
+    titre: 'Creazione di siti web a Losanna, da CHF 600',
     description: 'Siti web per negozi, artigiani e associazioni a Losanna e nella Svizzera romanda. Da CHF 600, primo anno incluso, bozza gratuita.',
     service: 'Creazione di siti web',
     zones: ['Losanna', 'Vaud', 'Vallese', 'Svizzera romanda'],

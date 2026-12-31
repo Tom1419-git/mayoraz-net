@@ -1,6 +1,6 @@
 # Thomas Mayoraz
 
-> Apprenti informaticien (voie infrastructure, maturité pro) à l'ETML Lausanne, Suisse. Conceveur et exploitant d'un homelab exploité comme une petite infra de production (Proxmox, une quinzaine de conteneurs LXC en service) supervisé par Vektor, un assistant d'exploitation IA qu'il a développé. Portfolio : https://mayoraz-net.ch
+> Apprenti informaticien (voie infrastructure, maturité pro) à l'ETML Lausanne, Suisse. Concepteur et exploitant d'un homelab exploité comme une petite infra de production (Proxmox, une quinzaine de conteneurs LXC en service) supervisé par Vektor, un assistant d'exploitation IA qu'il a développé. Portfolio : https://mayoraz-net.ch
 
 ## Pages principales
 
