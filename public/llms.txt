@@ -20,6 +20,7 @@
 - [Zikasso](https://mayoraz-net.ch/autres-projets/zikasso/): service de musique personnel posé sur Navidrome : écoute, playlists, comptes, partage, installable sur téléphone. Interface en français et en anglais. Écrit en Rust.
 - [Tikube](https://mayoraz-net.ch/autres-projets/tikube/): création, lancement et sauvegarde de mondes Minecraft Java depuis une page web, avec mods et mise en veille d'un monde vide. Interface en français. Projet non officiel, sans lien avec Mojang ou Microsoft. Écrit en Python.
 - [Infracarnet](https://mayoraz-net.ch/autres-projets/infracarnet/): mémoire d'une infra, pour soi et pour son IA : fiches, journal, tâches et carte dans de simples fichiers texte. Interface en français et en anglais. Écrit en Python.
+- [Alpine TV Home](https://mayoraz-net.ch/autres-projets/alpine-tv-home/): écran d’accueil pour Android TV, avec une photo des Alpes qui suit le soleil et la météo. Basé sur le lanceur CleanYourTV ; code sous licence MIT, photos sous CC BY-SA.
 - [Builds PC](https://mayoraz-net.ch/builds-pc/): mon PC, choisi pièce par pièce et monté moi-même.
 
 ## Autres langues

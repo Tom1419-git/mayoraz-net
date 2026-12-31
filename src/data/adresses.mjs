@@ -22,6 +22,7 @@ export const PAGES = [
   p('/autres-projets/zikasso/', '/other-projects/zikasso/', '/weitere-projekte/zikasso/', '/altri-progetti/zikasso/'),
   p('/autres-projets/tikube/', '/other-projects/tikube/', '/weitere-projekte/tikube/', '/altri-progetti/tikube/'),
   p('/autres-projets/infracarnet/', '/other-projects/infracarnet/', '/weitere-projekte/infracarnet/', '/altri-progetti/infracarnet/'),
+  p('/autres-projets/alpine-tv-home/', '/other-projects/alpine-tv-home/', '/weitere-projekte/alpine-tv-home/', '/altri-progetti/alpine-tv-home/'),
   p('/homelab/', '/homelab/', '/homelab/', '/homelab/'),
   p('/tutoriels/', '/tutorials/', '/anleitungen/', '/guide/'),
   p('/jeu/', '/quiz/', '/quiz/', '/quiz/'),

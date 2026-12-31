@@ -1,0 +1,134 @@
+---
+// Alpine TV Home : page sobre, écrite d'après le README et le dépôt public seulement.
+// Les images sont des aperçus du dépôt, sous la licence de leur photo (voir « Crédits des images »).
+import Layout from '../../../layouts/Layout.astro';
+
+const t = {
+  "title": "Alpine TV Home : un accueil alpin pour Android TV",
+  "desc": "Un écran d’accueil pour Android TV : une photo des Alpes qui suit le vrai soleil et la vraie météo, avec une horloge lisible. Code public sur GitHub.",
+  "accroche": "Une fenêtre sur les Alpes, sur sa TV.",
+  "intro": "Un écran d’accueil pour Android TV : une photo des Alpes dont la lumière suit le vrai soleil et la vraie météo, avec une horloge qui reste lisible.",
+  "alt": "Aperçu de l’accueil au coucher du soleil : le Cervin et son reflet, l’heure et deux rangées d’applications",
+  "base_t": "Base",
+  "base_v": "Lanceur CleanYourTV, de Gathin",
+  "plat": "Plateforme",
+  "meteo": "Météo",
+  "lic_v": "MIT (code), CC BY-SA (photos)",
+  "p1t": "Deux photos au choix",
+  "p1": "Le Cervin au Riffelsee, ou le lac de Braies dans les Dolomites.",
+  "p2t": "Une lumière continue",
+  "p2": "Du lever à la nuit, la photo suit la hauteur réelle du soleil, calculée sur la TV.",
+  "p3t": "La météo dans l’image",
+  "p3": "Pluie, neige, brouillard et orage sont dessinés d’après les données d’Open-Meteo.",
+  "p4t": "Une horloge lisible",
+  "p4": "La couleur du texte et un voile discret s’adaptent au fond.",
+  "p5t": "Applications et musique",
+  "p5": "Deux rangées d’applications et un bloc pour la musique en cours.",
+  "p6t": "Un écran de veille assorti",
+  "p6": "À la mise en veille, la même scène sans les applications, assombrie la nuit.",
+  "p7t": "Retour possible",
+  "p7": "Le lanceur d’origine de la TV reste installé, et on peut y revenir.",
+  "apercus": "Ces images sont des aperçus générés avec le même calcul de lumière que l’application. Les tuiles sont des exemples neutres.",
+  "c1": "De nuit, avec la musique en cours en haut à gauche.",
+  "c2": "La seconde photo, le lac de Braies, en plein jour.",
+  "c3": "L’écran de veille, avec la musique en cours.",
+  "inst": "Il faut un Android TV avec le débogage réseau (ADB) activé. Le guide du dépôt part d’un Mac.",
+  "lg": "Pour les TV LG (webOS), une application à part affiche la même scène. Elle ne remplace pas l’écran d’accueil et n’a pas été testée sur une vraie TV LG à sa publication.",
+  "cred_t": "Crédits des images",
+  "cred": "Aperçus dérivés de deux photos de Wikimedia Commons, recadrées, réduites, étalonnées et habillées par l’écran d’accueil. Ils gardent la licence de leur photo.",
+  "data": "Données météo :",
+  "kind_text": "Un écran d’accueil alpin pour ma TV : une photo du Cervin ou du lac de Braies dont la lumière suit le soleil et la météo. Basé sur le lanceur CleanYourTV, code public.",
+  "search": "Alpine TV Home, accueil Android TV"
+};
+const site = 'https://mayoraz-net.ch';
+const url = `${site}/autres-projets/alpine-tv-home/`;
+const depot = 'https://github.com/Tom1419-git/alpine-tv-home';
+const img = (n: string) => `/media/img/projets/alpine-tv-home-${n}.webp`;
+const points = [1, 2, 3, 4, 5, 6, 7].map((n) => [t[`p${n}t` as keyof typeof t], t[`p${n}` as keyof typeof t]]);
+const captures = [['apps-nuit', t.c1], ['braies-midi', t.c2], ['veille-musique', t.c3]];
+const ld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareSourceCode',
+    name: 'Alpine TV Home',
+    description: t.desc,
+    url,
+    image: `${site}${img('apps-coucher')}`,
+    codeRepository: depot,
+    programmingLanguage: ['Java'],
+    license: 'https://opensource.org/license/mit',
+    author: { '@type': 'Person', '@id': `${site}/#person`, name: 'Thomas Mayoraz' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${site}/` },
+      { '@type': 'ListItem', position: 2, name: 'Autres projets', item: `${site}/autres-projets/` },
+      { '@type': 'ListItem', position: 3, name: 'Alpine TV Home', item: url },
+    ],
+  },
+];
+---
+<Layout title={t.title} description={t.desc} cssFile="/media/css/etude.css" image={img('apps-coucher')} imageAlt={t.alt}>
+  <section class="sw-section page-intro">
+    <p class="sw-eyebrow">// <a href="/autres-projets/" data-i18n="Autres projets">Autres projets</a> · <span>Android TV</span></p>
+    <h1 class="sw-title page-title">Alpine TV Home<br><span class="hero-dim" data-i18n={t.accroche}>{t.accroche}</span></h1>
+    <p class="sw-lead" data-i18n={t.intro}>{t.intro}</p>
+    <div class="et-actions">
+      <a href={depot} class="sw-btn sw-btn--primary" target="_blank" rel="noopener"><span data-i18n="Voir sur GitHub">Voir sur GitHub</span> <span aria-hidden="true">↗</span><span class="sr-only" data-i18n="(nouvel onglet)">(nouvel onglet)</span></a>
+    </div>
+  </section>
+
+  <img class="et-image" src={img('apps-coucher')} alt={t.alt} data-i18n={t.alt} width="1600" height="900" fetchpriority="high" />
+
+  <dl class="et-faits">
+    <div><dt data-i18n="Licence">Licence</dt><dd data-i18n={t.lic_v}>{t.lic_v}</dd></div>
+    <div><dt data-i18n={t.plat}>{t.plat}</dt><dd>Android TV</dd></div>
+    <div><dt data-i18n={t.base_t}>{t.base_t}</dt><dd data-i18n={t.base_v}>{t.base_v}</dd></div>
+    <div><dt data-i18n={t.meteo}>{t.meteo}</dt><dd>Open-Meteo</dd></div>
+  </dl>
+
+  <section class="et-bloc et-deux">
+    <h2 class="sw-title" data-i18n="Ce que ça fait">Ce que ça fait</h2>
+    <ul class="et-points">
+      {points.map(([titre, texte]) => <li><h3 data-i18n={titre}>{titre}</h3><p data-i18n={texte}>{texte}</p></li>)}
+    </ul>
+  </section>
+
+  <section class="et-bloc">
+    <h2 class="sw-title" data-i18n="En images">En images</h2>
+    <p data-i18n={t.apercus}>{t.apercus}</p>
+    <div class="et-captures">
+      {captures.map(([n, legende]) => (
+        <figure>
+          <img src={img(n)} alt="" width="1600" height="900" loading="lazy" decoding="async" />
+          <figcaption data-i18n={legende}>{legende}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <section class="et-bloc et-deux">
+    <h2 class="sw-title" data-i18n="Installer">Installer</h2>
+    <div>
+      <p data-i18n={t.inst}>{t.inst}</p>
+      <p data-i18n={t.lg}>{t.lg}</p>
+      <p><a class="sw-link" href={`${depot}#readme`} target="_blank" rel="noopener"><span data-i18n="Lire le guide complet">Lire le guide complet</span> ↗<span class="sr-only" data-i18n="(nouvel onglet)">(nouvel onglet)</span></a></p>
+    </div>
+  </section>
+
+  <section class="et-bloc et-deux">
+    <h2 class="sw-title" data-i18n={t.cred_t}>{t.cred_t}</h2>
+    <div>
+      <p data-i18n={t.cred}>{t.cred}</p>
+      <p><a class="sw-link" href="https://commons.wikimedia.org/wiki/File:Matterhorn_reflection_in_the_Riffelsee_at_sunrise.jpg" target="_blank" rel="noopener">Matterhorn reflection in the Riffelsee at sunrise</a>, Deralpinbergsteiger, <a class="sw-link" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</p>
+      <p><a class="sw-link" href="https://commons.wikimedia.org/wiki/File:Lago_di_Braies_-_Morning.jpg" target="_blank" rel="noopener">Lago di Braies - Morning</a>, Eric Kilby, <a class="sw-link" href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a>.</p>
+      <p><span data-i18n={t.data}>{t.data}</span> <a class="sw-link" href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com (CC BY 4.0)</a>.</p>
+    </div>
+  </section>
+
+  <Fragment slot="scripts">
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(ld)} />
+  </Fragment>
+</Layout>

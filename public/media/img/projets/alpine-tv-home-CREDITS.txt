@@ -1,0 +1,6 @@
+Images alpine-tv-home-*.webp : aperçus du dépôt https://github.com/Tom1419-git/alpine-tv-home, réduits pour ce site.
+Elles ne sont pas sous la licence MIT du site : chacune garde la licence de sa photo d'origine.
+apps-coucher, apps-nuit, veille-musique : « Matterhorn reflection in the Riffelsee at sunrise », Deralpinbergsteiger, CC BY-SA 4.0,
+https://commons.wikimedia.org/wiki/File:Matterhorn_reflection_in_the_Riffelsee_at_sunrise.jpg
+braies-midi : « Lago di Braies - Morning », Eric Kilby, CC BY-SA 2.0,
+https://commons.wikimedia.org/wiki/File:Lago_di_Braies_-_Morning.jpg
