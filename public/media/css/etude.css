@@ -39,3 +39,4 @@
 .lo-logo--infracarnet { padding: 11px; background: #fff; border: 1px solid var(--line); }
 .lo-code { margin: 0 0 18px; padding: 18px 20px; overflow-x: auto; border: 1px solid var(--line-strong); border-radius: var(--radius); font-family: var(--font-mono); font-size: .86rem; line-height: 1.75; }
 #installer { scroll-margin-top: 90px; }
+.et-deux p.lo-note { margin-top: 24px; font-size: .9rem; }

@@ -23,6 +23,8 @@ export interface Logiciel extends WebProject {
   installer: string;
   commandes: string;
   aSavoir: string[];
+  comparaison: [string, string][];
+  questions: [string, string][];
 }
 
 const depot = (slug: string) => `https://github.com/Tom1419-git/${slug}`;
@@ -41,10 +43,10 @@ export const logiciels: Logiciel[] = [
     tags: ['Rust', 'Navidrome', 'Docker'],
     href: depot('zikasso'),
     page: '/autres-projets/zikasso/',
-    titre: 'Zikasso, un service de musique à installer chez soi | Thomas Mayoraz',
-    description: 'Zikasso transforme un dossier de musique en service d’écoute personnel : comptes, playlists, paroles et thèmes. Open source, à installer avec Docker.',
+    titre: 'Zikasso : serveur de musique chez soi, avec Navidrome',
+    description: 'Serveur de musique open source à héberger chez soi : interface web sur Navidrome, comptes pour les proches, SSO, playlists partagées et paroles. Avec Docker.',
     accroche: 'Écoutez votre musique chez vous.',
-    intro: 'Zikasso transforme un dossier de musique en vrai service d’écoute, pour vous et vos proches. Il s’ouvre dans un navigateur, sur ordinateur ou sur téléphone.',
+    intro: 'Zikasso est un serveur de musique open source à installer chez soi : une application web posée sur Navidrome, pour vous et vos proches. Elle s’ouvre dans un navigateur, sur ordinateur ou sur téléphone.',
     technique: 'Rust · Navidrome',
     langages: ['Rust', 'JavaScript'],
     interface: 'Français et anglais',
@@ -66,6 +68,17 @@ export const logiciels: Logiciel[] = [
     ],
     installer: 'Il faut Git et Docker avec Compose. Le guide du dépôt explique chaque étape, à la main ou avec l’aide d’une IA.',
     commandes: 'git clone https://github.com/Tom1419-git/zikasso.git\ncd zikasso\ncp .env.example .env\ndocker compose up -d',
+    comparaison: [
+      ['Navidrome seul', 'Il a déjà son interface web, plusieurs comptes et de nombreuses applications compatibles. C’est plus léger : si cela vous suffit, prenez-le. Zikasso ajoute par-dessus sa propre interface, le SSO intégré et les playlists à plusieurs.'],
+      ['Jellyfin', 'Le bon choix si vous voulez aussi vos films et vos séries au même endroit. Zikasso ne s’occupe que de musique.'],
+      ['Un abonnement comme Spotify', 'Un abonnement apporte un catalogue. Zikasso n’en a pas : il lit les fichiers de musique que vous possédez déjà.'],
+    ],
+    questions: [
+      ['Est-ce que c’est gratuit ?', 'Oui, le code est sous licence MIT. Il reste à votre charge la machine qui reste allumée et son électricité.'],
+      ['J’ai déjà un Navidrome, puis-je le garder ?', 'Il n’est pas touché, mais Zikasso installe le sien : les comptes et les playlists de votre Navidrome ne sont pas repris.'],
+      ['Est-ce que ça marche sur un Raspberry Pi ?', 'Ce n’est pas encore essayé, comme les autres machines ARM et Docker sur Windows ou Mac. Les essais se font sur Linux 64 bits.'],
+      ['Peut-on écouter hors de la maison ?', 'Oui, en passant par un proxy HTTPS ou un VPN. N’ouvrez pas le port de Zikasso directement sur Internet.'],
+    ],
     aSavoir: [
       'Zikasso ne fournit aucune musique et n’est pas lié à Navidrome. Les artistes, titres et pochettes des captures sont inventés.',
     ],
@@ -83,10 +96,10 @@ export const logiciels: Logiciel[] = [
     href: depot('tikube'),
     page: '/autres-projets/tikube/',
     demo: '/demos/tikube/',
-    titre: 'Tikube, gérer ses mondes Minecraft Java | Thomas Mayoraz',
-    description: 'Tikube crée, lance et sauvegarde des mondes Minecraft Java depuis une page web, sur sa propre machine. Open source, non officiel, à installer avec Docker.',
+    titre: 'Tikube : panel Minecraft Java en français, chez soi',
+    description: 'Héberger un serveur Minecraft Java chez soi, depuis une page web en français : modpacks, mise en veille, sauvegardes. Open source, non officiel, avec Docker.',
     accroche: 'Vos mondes, sur votre machine.',
-    intro: 'Tikube crée, lance et sauvegarde des mondes Minecraft Java sur votre propre machine. Tout se fait depuis une page web, et vos amis peuvent avoir leur propre compte.',
+    intro: 'Tikube est un panneau web en français pour héberger un serveur Minecraft Java chez soi : on y crée, lance et sauvegarde ses mondes, et les amis peuvent avoir leur propre compte.',
     technique: 'Python · rclone',
     langages: ['Python', 'JavaScript'],
     interface: 'Français',
@@ -108,6 +121,17 @@ export const logiciels: Logiciel[] = [
     ],
     installer: 'Il faut une machine Linux 64 bits avec au moins 6 Go de mémoire et 15 Go de disque libres, Git et Docker avec Compose. Le guide du dépôt explique la suite.',
     commandes: 'git clone https://github.com/Tom1419-git/tikube.git\ncd tikube\ndocker compose up -d --build\ndocker compose logs panel',
+    comparaison: [
+      ['Minepanel', 'Plus complet : plusieurs serveurs à la fois, Java et Bedrock, plusieurs langues. Il pilote Docker pour créer ses serveurs. Tikube fait moins, un seul monde à la fois, mais tient dans un conteneur qui n’a pas accès à Docker.'],
+      ['Crafty Controller, Pterodactyl', 'Des panneaux établis. Crafty gère Java et Bedrock, Pterodactyl héberge de nombreux jeux. À préférer si vous avez plusieurs serveurs à faire tourner en même temps.'],
+      ['Un hébergeur de jeux', 'Rien à installer ni à maintenir, contre un abonnement. Tikube demande une machine à vous et un peu de soin.'],
+    ],
+    questions: [
+      ['Est-ce que c’est gratuit ?', 'Oui, le code est sous licence MIT. La machine et son électricité restent à votre charge, et chaque joueur doit avoir Minecraft.'],
+      ['Quelle machine faut-il ?', 'Linux 64 bits, au moins 6 Go de mémoire et 15 Go de disque libres. Un gros modpack demande plutôt 12 à 16 Go de mémoire.'],
+      ['Les amis peuvent-ils jouer depuis chez eux ?', 'Oui, en ouvrant le port 25565 vers la machine, puis en les ajoutant dans la page Joueurs.'],
+      ['Minecraft Bedrock est-il pris en charge ?', 'Non, seulement l’édition Java, avec un seul monde en marche à la fois.'],
+    ],
     aSavoir: [
       'Un seul monde tourne à la fois, et seule l’édition Java est prise en charge. Les mondes et les joueurs des captures sont inventés.',
       'Tikube est un projet indépendant : il n’est ni officiel, ni approuvé par Mojang ou Microsoft, ni lié à eux.',
@@ -126,10 +150,10 @@ export const logiciels: Logiciel[] = [
     href: depot('infracarnet'),
     page: '/autres-projets/infracarnet/',
     demo: '/demos/infracarnet/',
-    titre: 'Infracarnet, la mémoire d’une infra | Thomas Mayoraz',
-    description: 'Infracarnet garde la mémoire d’une infra, pour soi et pour son IA : fiches, journal, tâches et carte dans des fichiers texte. Open source, avec Docker.',
+    titre: 'Infracarnet : documenter son homelab, pour soi et son IA',
+    description: 'Outil open source pour documenter son homelab ou ses serveurs : fiches, journal et tâches en fichiers texte, lus par Claude Code ou un assistant MCP.',
     accroche: 'La mémoire de votre infra.',
-    intro: 'Infracarnet est le carnet que votre IA lit en arrivant et remplit en partant. Vous lisez la même chose dans une page web.',
+    intro: 'Infracarnet sert à documenter son homelab ou ses serveurs : un carnet que votre IA, Claude Code par exemple, lit en arrivant et remplit en partant. Vous lisez la même chose dans une page web.',
     technique: 'Python, sans dépendance',
     langages: ['Python', 'JavaScript'],
     interface: 'Français et anglais',
@@ -151,6 +175,17 @@ export const logiciels: Logiciel[] = [
     ],
     installer: 'Il faut Git et Docker avec Compose. Le guide du dépôt explique chaque étape, à la main ou avec l’aide d’une IA.',
     commandes: 'git clone https://github.com/Tom1419-git/infracarnet.git\ncd infracarnet\ncp .env.example .env\ndocker compose up -d --build\ndocker compose logs',
+    comparaison: [
+      ['Un fichier CLAUDE.md', 'Pour une ou deux machines, il suffit. Infracarnet devient utile quand il faut des fiches, un journal avec retour en arrière, des tâches et une page à consulter soi-même.'],
+      ['Un wiki comme BookStack ou Wiki.js', 'Plus adapté aux longs textes écrits à plusieurs. Infracarnet n’a qu’un utilisateur, et vise des notes courtes qu’une IA peut lire et écrire.'],
+      ['Homelable', 'Dessine votre réseau, le scanne et surveille son état, avec aussi un serveur MCP. Infracarnet ne scanne et ne surveille rien : il garde ce qui a été fait, pourquoi, et ce qui reste à faire.'],
+    ],
+    questions: [
+      ['Faut-il une IA pour s’en servir ?', 'Non. La page web et les commandes fonctionnent seules. L’IA est un lecteur et un rédacteur de plus.'],
+      ['Quels assistants sont pris en charge ?', 'Claude Code charge le résumé tout seul par un hook. Un assistant qui parle MCP passe par la commande mcp, avec un mode lecture seule. Pour les autres, on copie le texte depuis la page.'],
+      ['Où vont mes données ?', 'Elles restent sur votre machine, en fichiers texte. Ce que votre IA lit part chez son fournisseur : n’y écrivez que ce que vous accepteriez de lui dire.'],
+      ['Docker est-il obligatoire ?', 'Non. Sur Linux ou macOS, Git et Python 3.9 ou plus récent suffisent. Sur Windows, passez par Docker ou WSL.'],
+    ],
     aSavoir: [
       'Infracarnet montre ce qui est écrit dans le carnet : il ne surveille pas les machines. L’infra des captures est entièrement inventée.',
     ],

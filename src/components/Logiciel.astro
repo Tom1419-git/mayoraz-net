@@ -32,6 +32,13 @@ const ld = [
       { '@type': 'ListItem', position: 3, name: l.title, item: url },
     ],
   },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: l.questions.map(([question, reponse]) => ({
+      '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: reponse },
+    })),
+  },
 ];
 ---
 <Layout title={l.titre} description={l.description} cssFile="/media/css/etude.css" image={l.image} imageAlt={l.imageAlt} partage>
@@ -87,6 +94,23 @@ const ld = [
       <pre class="lo-code" tabindex="0"><code>{l.commandes}</code></pre>
       <p><a class="sw-link" href={`${l.href}#readme`} target="_blank" rel="noopener"><span data-i18n="Lire le guide complet">Lire le guide complet</span> ↗<span class="sr-only" data-i18n="(nouvel onglet)">(nouvel onglet)</span></a></p>
     </div>
+  </section>
+
+  <section class="et-bloc et-deux">
+    <h2 class="sw-title" data-i18n="Et par rapport à d’autres ?">Et par rapport à d’autres ?</h2>
+    <div>
+      <ul class="et-points">
+        {l.comparaison.map(([titre, texte]) => <li><h3 data-i18n={titre}>{titre}</h3><p data-i18n={texte}>{texte}</p></li>)}
+      </ul>
+      <p class="lo-note" data-i18n="Comparaison faite d’après la documentation publique de ces projets, relue en janvier 2027.">Comparaison faite d’après la documentation publique de ces projets, relue en janvier 2027.</p>
+    </div>
+  </section>
+
+  <section class="et-bloc et-deux">
+    <h2 class="sw-title" data-i18n="Questions fréquentes">Questions fréquentes</h2>
+    <ul class="et-points">
+      {l.questions.map(([question, reponse]) => <li><h3 data-i18n={question}>{question}</h3><p data-i18n={reponse}>{reponse}</p></li>)}
+    </ul>
   </section>
 
   <section class="et-bloc et-deux">

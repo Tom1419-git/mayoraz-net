@@ -154,6 +154,8 @@ function versLangue(html, page, langue, dico) {
     // Liens internes vers la même langue. Les <link hreflang> et le menu de langue gardent les leurs.
     html = html.replace(/(<a\b[^>]*?\shref=")([^"]*)"/g, (t, avant, href) => `${avant}${lien(href, langue)}"`);
     html = html.replace(/data-merci="([^"]*)"/, (t, href) => `data-merci="${lien(href, langue)}"`);
+    // Guide des logiciels : README anglais hors du français.
+    html = html.replace(/(github\.com\/Tom1419-git\/(?:zikasso|tikube|infracarnet))#readme"/g, '$1/blob/main/README.en.md"');
     // Année d'apprentissage : même écriture que le script de la page « À propos ».
     const annee = { en: '3rd', de: '3.', it: '3°' };
     html = html.replace('<strong id="dynamic-year">3e<', `<strong id="dynamic-year">${annee[langue]}<`);
